@@ -1,0 +1,7 @@
+# Phiên bản Java
+
+Chương trình quản lý hồ sơ bệnh nhân bằng ngôn ngữ Java, áp dụng các kiến thức lập trình hướng đối tượng.
+
+## Trạng thái
+
+Chưa triển khai.
