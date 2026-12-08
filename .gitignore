@@ -1,0 +1,43 @@
+# Cấu hình môi trường lập trình
+.vscode/
+.vs/
+.idea/
+*.user
+*.suo
+
+# Phiên bản C#
+/CSharp/**/bin/
+/CSharp/**/obj/
+
+# Phiên bản Java
+*.class
+/Java/**/out/
+/Java/**/target/
+
+# Phiên bản C++
+*.exe
+*.o
+*.obj
+*.out
+*.pdb
+/Cpp/**/build/
+
+# Phiên bản Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# Tệp tạm thời
+*.tmp
+*.log
+*.bak
+
+# Tệp hệ điều hành
+.DS_Store
+Thumbs.db
+
+# Thông tin cấu hình riêng tư
+.env
+.env.*
