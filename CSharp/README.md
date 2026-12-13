@@ -36,11 +36,11 @@ dotnet run --project CSharp/CSharp.csproj
 
 ## Hiện trạng kỹ thuật
 
-- `Program` dùng một đối tượng `PhongKham`; danh sách đơn thuốc riêng ở `Program` do `PhongKham` chưa có API quản lý đơn thuốc công khai.
+- `PhongKham` là lớp tĩnh; `Program` gọi trực tiếp các thành viên qua tên lớp, không tạo đối tượng; danh sách đơn thuốc riêng ở `Program` do `PhongKham` chưa có API quản lý đơn thuốc công khai.
 - `DanhSach<T>` không có `where T`; `LayTaiViTri()` lấy phần tử, `HienThi()` kiểm tra interface trước khi gọi.
 - `DonThuoc` nạp chồng toán tử `*`, không phải `+`.
 - Ngày lưu dưới dạng chuỗi; tiền chưa thống nhất giữa `decimal` và `double`.
 - `Input` còn trường hợp nhập sai ngày có thể phát sinh ngoại lệ; `LayTaiViTri()` có thể lỗi nếu danh sách rỗng.
 - Phiếu khám chưa có đơn được gán vẫn có đối tượng `DonThuoc` rỗng theo constructor hiện tại. Chưa có quy tắc kiểm soát việc dùng lại một đơn thuốc.
-- Chưa có đọc/ghi `data.txt`. Mọi dữ liệu mất khi thoát chương trình.
+- Chưa có file `data.txt` .
 

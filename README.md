@@ -8,10 +8,8 @@ Chương trình Console mô phỏng nghiệp vụ quản lý bệnh nhân, bác 
 
 | STT | Họ và tên | Phân công |
 | --- | --- | --- |
-| 1 | ... | Bệnh nhân, bác sĩ, lịch hẹn, phòng khám, interface và Input |
-| 2 | ... | Danh sách tổng quát, thuốc, đơn thuốc, phiếu khám và menu |
-
-Chi tiết: [Phân công công việc](PHAN_CONG_CONG_VIEC.md).
+| 1 | Nguyễn Văn Chí | Bệnh nhân, bác sĩ, lịch hẹn, phòng khám, interface và Input |
+| 2 | Trần Ngọc Bền | Danh sách tổng quát, thuốc, đơn thuốc, phiếu khám và menu |
 
 ## 2. Tiến độ
 
@@ -48,7 +46,7 @@ Các chức năng trên đã có mã xử lý/menu tương ứng nhưng vẫn c�
 | `DonThuoc` | Danh sách chi tiết, tổng tiền thuốc |
 | `PhieuKham` | Kết quả khám, đơn thuốc và chi phí |
 | `DanhSach<T>` | Đóng gói List<T>, thêm/xóa/tìm/hiển thị |
-| `PhongKham` | Điều phối các nghiệp vụ, quản lý các danh sách |
+| `PhongKham` | Lớp tĩnh điều phối các nghiệp vụ, quản lý các danh sách |
 | `IHienThi` | Interface duy nhất, khai báo HienThi() |
 | `Input` | Hỗ trợ nhập và kiểm tra dữ liệu |
 | `Program` | Menu Console và điểm khởi chạy |
@@ -60,7 +58,7 @@ Các chức năng trên đã có mã xử lý/menu tương ứng nhưng vẫn c�
 - Đa hình: `Nhap()`, `HienThi()` được ghi đè; gọi qua `IHienThi`.
 - Generic: `DanhSach<T>` không sử dụng ràng buộc `where T`.
 - Nạp chồng toán tử: `DonThuoc.operator *` thêm chi tiết vào đơn.
-- Thành viên tĩnh: `Input.DELIMITER`, các thành viên tĩnh trong `Program`.
+- Lớp tĩnh: `PhongKham` với các danh sách và phương thức tĩnh dùng chung. Thành viên tĩnh: `Input.DELIMITER` và các thành viên tĩnh trong `Program`.
 
 ## 5. Cấu trúc repository
 
@@ -85,11 +83,10 @@ Quanlyhosobenhnhan_OOP/
 ├── Java/
 ├── Python/
 ├── .gitignore
-├── PHAN_CONG_CONG_VIEC.md
 └── README.md
 ```
 
-`data.txt` có thể đặt ở thư mục gốc làm bộ dữ liệu giả lập chung nếu nhóm đã có file này. Bản C# hiện tại chưa đọc file tự động.
+Bản C# hiện tại chưa đọc file `data.txt`.
 
 ## 6. Hướng dẫn chạy C#
 
@@ -109,6 +106,3 @@ Chạy `dotnet run` sau khi build thành công. Xem [hướng dẫn C#](CSharp/R
 
 Các thành viên tự viết, đọc hiểu và kiểm tra mã nguồn. Tên lớp, phương thức, thuộc tính sử dụng tiếng Việt không dấu. Tài liệu và nội dung commit bằng tiếng Việt. Không đưa dữ liệu bệnh nhân thật, `bin/` hoặc `obj/` lên repository.
 
-## 8. Bản quyền
-
-Dự án phục vụ học tập và nghiên cứu của nhóm. Chưa phải phần mềm quản lý phòng khám dùng trong thực tế.
