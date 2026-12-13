@@ -5,55 +5,54 @@ using System.Text;
 
 namespace QuanLyHoSoBenhNhan
 {
-    public class PhongKham
+    public static class PhongKham
     {
-        private DanhSach<BenhNhan> dsBenhNhan = new DanhSach<BenhNhan>();
-        private DanhSach<BacSi> dsBacSi = new DanhSach<BacSi>();
-        private DanhSach<LichHen> dsLichHen = new DanhSach<LichHen>();
-        private DanhSach<Thuoc> dsThuoc = new DanhSach<Thuoc>();
-        private DanhSach<PhieuKham> dsPhieuKham = new DanhSach<PhieuKham>();
-        public DanhSach<BenhNhan> DsBenhNhan
+        private static DanhSach<BenhNhan> dsBenhNhan = new DanhSach<BenhNhan>();
+        private static DanhSach<BacSi> dsBacSi = new DanhSach<BacSi>();
+        private static DanhSach<LichHen> dsLichHen = new DanhSach<LichHen>();
+        private static DanhSach<Thuoc> dsThuoc = new DanhSach<Thuoc>();
+        private static DanhSach<PhieuKham> dsPhieuKham = new DanhSach<PhieuKham>();
+        public static DanhSach<BenhNhan> DsBenhNhan
         {
-            get { return this.dsBenhNhan; }
+            get { return dsBenhNhan; }
         }
-        public DanhSach<BacSi> DsBacSi
+        public static DanhSach<BacSi> DsBacSi
         {
-            get { return this.dsBacSi; }
+            get { return dsBacSi; }
         }
-        public DanhSach<LichHen> DsLichHen
+        public static DanhSach<LichHen> DsLichHen
         {
-            get { return this.dsLichHen; }
+            get { return dsLichHen; }
         }
-        public DanhSach<Thuoc> DsThuoc
+        public static DanhSach<Thuoc> DsThuoc
         {
-            get { return this.dsThuoc; }
+            get { return dsThuoc; }
         }
-        public DanhSach<PhieuKham> DsPhieuKham
+        public static DanhSach<PhieuKham> DsPhieuKham
         {
-            get { return this.dsPhieuKham; }
+            get { return dsPhieuKham; }
         }
-        public PhongKham(){}
 
-        public BenhNhan? TimBenhNhan(string ma)
+        public static BenhNhan? TimBenhNhan(string ma)
         {
-            for (int i = 0; i < this.DsBenhNhan.SoLuong(); i++)
+            for (int i = 0; i < DsBenhNhan.SoLuong(); i++)
             {
-                BenhNhan bn = this.DsBenhNhan.LayTaiViTri(i);
+                BenhNhan bn = DsBenhNhan.LayTaiViTri(i);
                 if (bn.Ma == ma)
                     return bn;
             }
             return null;
         }
-        public bool ThemBenhNhan(BenhNhan bn)
+        public static bool ThemBenhNhan(BenhNhan bn)
         {
-            if (this.TimBenhNhan(bn.Ma) != null)
+            if (TimBenhNhan(bn.Ma) != null)
                 return false;
-            this.DsBenhNhan.Them(bn);
+            DsBenhNhan.Them(bn);
             return true;
         }
-        public bool CapNhatBenhNhan(string ma, BenhNhan thongTinMoi)
+        public static bool CapNhatBenhNhan(string ma, BenhNhan thongTinMoi)
         {
-            BenhNhan? bn = this.TimBenhNhan(ma);
+            BenhNhan? bn = TimBenhNhan(ma);
             if (bn == null)
                 return false;
             bn.HoTen = thongTinMoi.HoTen;
@@ -66,147 +65,147 @@ namespace QuanLyHoSoBenhNhan
             bn.SoBHYT = thongTinMoi.SoBHYT;
             return true;
         }
-        public void HienThiBenhNhan()
+        public static void HienThiBenhNhan()
         {
-            this.DsBenhNhan.HienThi();
+            DsBenhNhan.HienThi();
         }
-        public BacSi? TimBacSi(string ma)
+        public static BacSi? TimBacSi(string ma)
         {
-            for (int i = 0; i < this.DsBacSi.SoLuong(); i++)
+            for (int i = 0; i < DsBacSi.SoLuong(); i++)
             {
-                BacSi bs = this.DsBacSi.LayTaiViTri(i);
+                BacSi bs = DsBacSi.LayTaiViTri(i);
                 if (bs.Ma == ma)
                     return bs;
             }
             return null;
         }
-        public bool ThemBacSi(BacSi bs)
+        public static bool ThemBacSi(BacSi bs)
         {
-            if (bs.PhiKham < 0 || bs.SoNamKinhNghiem < 0 || this.TimBacSi(bs.Ma) != null)
+            if (bs.PhiKham < 0 || bs.SoNamKinhNghiem < 0 || TimBacSi(bs.Ma) != null)
                 return false;
-            this.DsBacSi.Them(bs);
+            DsBacSi.Them(bs);
             return true;
         }
-        public void HienThiBacSi()
+        public static void HienThiBacSi()
         {
-            this.DsBacSi.HienThi();
+            DsBacSi.HienThi();
         }
-        public LichHen? TimLichHen(string ma)
+        public static LichHen? TimLichHen(string ma)
         {
-            for (int i = 0; i < this.DsLichHen.SoLuong(); i++)
+            for (int i = 0; i < DsLichHen.SoLuong(); i++)
             {
-                LichHen lh = this.DsLichHen.LayTaiViTri(i);
+                LichHen lh = DsLichHen.LayTaiViTri(i);
                 if (lh.MaLichHen == ma)
                     return lh;
             }
             return null;
         }
-        public bool DatLichHen(LichHen lh)
+        public static bool DatLichHen(LichHen lh)
         {
-            if (!lh.DatLich() || lh.BenhNhan == null || lh.BacSi == null || this.TimLichHen(lh.MaLichHen) != null)
+            if (!lh.DatLich() || lh.BenhNhan == null || lh.BacSi == null || TimLichHen(lh.MaLichHen) != null)
                 return false;
-            BenhNhan? bn = this.TimBenhNhan(lh.BenhNhan.Ma);
-            BacSi? bs = this.TimBacSi(lh.BacSi.Ma);
+            BenhNhan? bn = TimBenhNhan(lh.BenhNhan.Ma);
+            BacSi? bs = TimBacSi(lh.BacSi.Ma);
             if (bn == null || bs == null)
                 return false;
-            for (int i = 0; i < this.DsLichHen.SoLuong(); i++)
+            for (int i = 0; i < DsLichHen.SoLuong(); i++)
             {
-                LichHen lich = this.DsLichHen.LayTaiViTri(i);
+                LichHen lich = DsLichHen.LayTaiViTri(i);
                 if (lich.TrangThai != LichHen.DA_HUY && lich.NgayHen == lh.NgayHen
                     && (lich.BacSi?.Ma == bs.Ma || lich.BenhNhan?.Ma == bn.Ma))
                     return false;
             }
             lh.BenhNhan = bn;
             lh.BacSi = bs;
-            this.DsLichHen.Them(lh);
+            DsLichHen.Them(lh);
             return true;
         }
-        public bool DatLichHen(string ma, string maBenhNhan, string maBacSi, string ngayHen, string lyDo)
+        public static bool DatLichHen(string ma, string maBenhNhan, string maBacSi, string ngayHen, string lyDo)
         {
-            BenhNhan? bn = this.TimBenhNhan(maBenhNhan);
-            BacSi? bs = this.TimBacSi(maBacSi);
+            BenhNhan? bn = TimBenhNhan(maBenhNhan);
+            BacSi? bs = TimBacSi(maBacSi);
             if (bn == null || bs == null)
                 return false;
-            return this.DatLichHen(new LichHen(ma, bn, bs, ngayHen, lyDo));
+            return DatLichHen(new LichHen(ma, bn, bs, ngayHen, lyDo));
         }
-        public bool DatLichHen()
+        public static bool DatLichHen()
         {
             Input input = new Input();
             string ma = input.NhapChuoi("Nhap", "ma lich hen");
             string maBenhNhan = input.NhapChuoi("Nhap", "ma benh nhan");
             string maBacSi = input.NhapChuoi("Nhap", "ma bac si");
-            if(this.TimBenhNhan(maBenhNhan) == null || this.TimBacSi(maBacSi) == null)
+            if(TimBenhNhan(maBenhNhan) == null || TimBacSi(maBacSi) == null)
                 return false;
             string ngayHen = input.NhapNgay("Nhap ngay hen");
             string lyDo = input.NhapChuoi("Nhap", "ly do kham");
-            return this.DatLichHen(ma, maBenhNhan, maBacSi, ngayHen, lyDo);
+            return DatLichHen(ma, maBenhNhan, maBacSi, ngayHen, lyDo);
         }
-        public bool HuyLichHen(string ma)
+        public static bool HuyLichHen(string ma)
         {
-            LichHen? lh = this.TimLichHen(ma);
+            LichHen? lh = TimLichHen(ma);
             return lh != null && lh.HuyLich();
         }
-        public bool HoanThanhLichHen(string ma)
+        public static bool HoanThanhLichHen(string ma)
         {
-            LichHen? lh = this.TimLichHen(ma);
+            LichHen? lh = TimLichHen(ma);
             return lh != null && lh.HoanThanh();
         }
-        public void HienThiLichHen()
+        public static void HienThiLichHen()
         {
-            this.DsLichHen.HienThi();
+            DsLichHen.HienThi();
         }
-        public Thuoc? TimThuoc(string ma)
+        public static Thuoc? TimThuoc(string ma)
         {
-            for (int i = 0; i < this.DsThuoc.SoLuong(); i++)
+            for (int i = 0; i < DsThuoc.SoLuong(); i++)
             {
-                Thuoc thuoc = this.DsThuoc.LayTaiViTri(i);
+                Thuoc thuoc = DsThuoc.LayTaiViTri(i);
                 if (thuoc.MaThuoc == ma)
                     return thuoc;
             }
             return null;
         }
-        public bool ThemThuoc(Thuoc thuoc)
+        public static bool ThemThuoc(Thuoc thuoc)
         {
             if (string.IsNullOrWhiteSpace(thuoc.MaThuoc) || string.IsNullOrWhiteSpace(thuoc.TenThuoc)
-                || thuoc.DonGia < 0 || this.TimThuoc(thuoc.MaThuoc) != null)
+                || thuoc.DonGia < 0 || TimThuoc(thuoc.MaThuoc) != null)
                 return false;
-            this.DsThuoc.Them(thuoc);
+            DsThuoc.Them(thuoc);
             return true;
         }
-        public void HienThiThuoc()
+        public static void HienThiThuoc()
         {
-            this.DsThuoc.HienThi();
+            DsThuoc.HienThi();
         }
-        public PhieuKham? TimPhieuKham(string ma)
+        public static PhieuKham? TimPhieuKham(string ma)
         {
-            for (int i = 0; i < this.DsPhieuKham.SoLuong(); i++)
+            for (int i = 0; i < DsPhieuKham.SoLuong(); i++)
             {
-                PhieuKham pk = this.DsPhieuKham.LayTaiViTri(i);
+                PhieuKham pk = DsPhieuKham.LayTaiViTri(i);
                 if (pk.MaPhieuKham == ma)
                     return pk;
             }
             return null;
         }
-        public bool LapPhieuKham(PhieuKham pk)
+        public static bool LapPhieuKham(PhieuKham pk)
         {
-            if (string.IsNullOrWhiteSpace(pk.MaPhieuKham) || this.TimPhieuKham(pk.MaPhieuKham) != null
+            if (string.IsNullOrWhiteSpace(pk.MaPhieuKham) || TimPhieuKham(pk.MaPhieuKham) != null
                 || pk.BenhNhan == null || pk.BacSi == null || pk.ChiPhi < 0 )
                 return false;
-            BenhNhan? bn = this.TimBenhNhan(pk.BenhNhan.Ma);
-            BacSi? bs = this.TimBacSi(pk.BacSi.Ma);
+            BenhNhan? bn = TimBenhNhan(pk.BenhNhan.Ma);
+            BacSi? bs = TimBacSi(pk.BacSi.Ma);
             if (bn == null || bs == null)
                 return false;
             pk.BenhNhan = bn;
             pk.BacSi = bs;
-            this.DsPhieuKham.Them(pk);
+            DsPhieuKham.Them(pk);
             return true;
         }
-        public void XemLichSuKham(string maBenhNhan)
+        public static void XemLichSuKham(string maBenhNhan)
         {
             bool timThay = false;
-            for (int i = 0; i < this.DsPhieuKham.SoLuong(); i++)
+            for (int i = 0; i < DsPhieuKham.SoLuong(); i++)
             {
-                PhieuKham pk = this.DsPhieuKham.LayTaiViTri(i);
+                PhieuKham pk = DsPhieuKham.LayTaiViTri(i);
                 if (pk.BenhNhan != null && pk.BenhNhan.Ma == maBenhNhan)
                 {
                     pk.HienThi();
@@ -217,11 +216,11 @@ namespace QuanLyHoSoBenhNhan
             if (!timThay)
                 Console.WriteLine("Không tìm thấy lịch sử khám.");
         }
-        public double ThongKeDoanhThu()
+        public static double ThongKeDoanhThu()
         {
             double tongTien = 0;
-            for (int i = 0; i < this.DsPhieuKham.SoLuong(); i++)
-                tongTien += this.DsPhieuKham.LayTaiViTri(i).TinhChiPhi();
+            for (int i = 0; i < DsPhieuKham.SoLuong(); i++)
+                tongTien += DsPhieuKham.LayTaiViTri(i).TinhChiPhi();
                     return tongTien;
         }
 
