@@ -1,88 +1,114 @@
-# ĐỒ ÁN LẬP TRÌNH HƯỚNG ĐỐI TƯỢNG
+# HỆ THỐNG QUẢN LÝ HỒ SƠ BỆNH NHÂN
 
-## HỆ THỐNG QUẢN LÝ HỒ SƠ BỆNH NHÂN
+Đồ án môn **Lập trình hướng đối tượng (OOP)** — Khoa Công nghệ thông tin, Trường Đại học Công nghệ Kỹ thuật Thành phố Hồ Chí Minh.
 
-### 1. Thông tin đồ án
+Chương trình Console mô phỏng nghiệp vụ quản lý bệnh nhân, bác sĩ, lịch hẹn, thuốc, đơn thuốc và phiếu khám tại phòng khám. Mục tiêu là thực hành thiết kế lớp, kế thừa, đa hình, đóng gói, interface và Generic bằng các ngôn ngữ lập trình khác nhau.
 
-- Trường: Đại học Công nghệ Kỹ thuật Thành phố Hồ Chí Minh.
-- Khoa: Công nghệ thông tin.
-- Môn học: Lập trình hướng đối tượng.
-
-### 2. Thành viên nhóm
+## 1. Thành viên
 
 | STT | Họ và tên | Phân công |
-|---|---|---|
-| 1 | | |
-| 2 | | |
+| --- | --- | --- |
+| 1 | ... | Bệnh nhân, bác sĩ, lịch hẹn, phòng khám, interface và Input |
+| 2 | ... | Danh sách tổng quát, thuốc, đơn thuốc, phiếu khám và menu |
 
-### 3. Giới thiệu
+Chi tiết: [Phân công công việc](PHAN_CONG_CONG_VIEC.md).
 
-Đồ án xây dựng chương trình quản lý hồ sơ bệnh nhân tại phòng khám, hỗ trợ quản lý thông tin bệnh nhân, bác sĩ, lịch hẹn, kết quả khám bệnh và đơn thuốc.
+## 2. Tiến độ
 
-Chương trình được xây dựng theo phương pháp lập trình hướng đối tượng, sử dụng giao diện dòng lệnh và các cấu trúc dữ liệu cơ bản.
+| Ngôn ngữ | Thư mục | Trạng thái |
+| --- | --- | --- |
+| C# | [CSharp](CSharp/) | Đang phát triển; đã có mã nguồn các lớp và menu, chưa xác nhận build/test |
+| Java | [Java](Java/) | Chưa nghiệm thu; không thuộc phạm vi bản mã C# này |
+| C++ | [Cpp](Cpp/) | Chưa triển khai trong bản cập nhật này |
+| Python | [Python](Python/) | Chưa triển khai trong bản cập nhật này |
 
-### 4. Mục tiêu
+Hoàn thiện C# trước khi triển khai các phiên bản còn lại theo cùng mô hình đối tượng.
 
-- Áp dụng tính đóng gói.
-- Áp dụng tính kế thừa.
-- Áp dụng tính đa hình.
-- Áp dụng tính trừu tượng.
-- Sử dụng lớp tĩnh và thành viên tĩnh hoặc cơ chế tương đương.
-- Sử dụng giao diện (Interface) hoặc cơ chế tương đương.
-- Sử dụng nạp chồng toán tử ở ngôn ngữ hỗ trợ.
-- Sử dụng lập trình tổng quát (Generic).
-- Rèn luyện kỹ năng làm việc nhóm và quản lý mã nguồn.
+## 3. Chức năng trong bản C# hiện tại
 
-### 5. Các phiên bản
+- Thêm, hiển thị, tìm kiếm và cập nhật thông tin bệnh nhân.
+- Thêm, hiển thị và tìm kiếm bác sĩ.
+- Đặt, hiển thị, hủy và hoàn thành lịch hẹn.
+- Thêm và hiển thị danh mục thuốc.
+- Lập và hiển thị đơn thuốc; tính tiền từng chi tiết và tổng đơn.
+- Lập, hiển thị phiếu khám; chọn đơn thuốc đã tạo; xem lịch sử khám và thống kê doanh thu.
 
-| Phiên bản | Ngôn ngữ | Thư mục | Trạng thái |
-|---|---|---|---|
-| 1 | C# | [CSharp](./CSharp) | Chưa triển khai |
-| 2 | Java | [Java](./Java) | Chưa triển khai |
-| 3 | C++ | [Cpp](./Cpp) | Chưa triển khai |
-| 4 | Python | [Python](./Python) | Chưa triển khai |
+Các chức năng trên đã có mã xử lý/menu tương ứng nhưng vẫn cần hoàn thiện và kiểm thử. Chưa có chức năng đọc/ghi dữ liệu, cơ sở dữ liệu hoặc giao diện đồ họa.
 
-### 6. Thiết kế các lớp
+## 4. Thiết kế lớp
 
-| STT | Tên lớp | Vai trò |
-|---|---|---|
-| 1 | Nguoi | Lớp trừu tượng |
-| 2 | BenhNhan | Quản lý thông tin bệnh nhân |
-| 3 | BacSi | Quản lý thông tin bác sĩ |
-| 4 | LichHen | Quản lý lịch hẹn khám |
-| 5 | PhieuKham | Quản lý kết quả khám bệnh |
-| 6 | Thuoc | Quản lý thông tin thuốc |
-| 7 | ChiTietDonThuoc | Thông tin thuốc trong đơn |
-| 8 | DonThuoc | Quản lý đơn thuốc |
-| 9 | DanhSach | Lớp tổng quát |
-| 10 | PhongKham | Quản lý các nghiệp vụ phòng khám |
+| Lớp / thành phần | Trách nhiệm |
+| --- | --- |
+| `Nguoi` | Lớp trừu tượng chứa thông tin chung |
+| `BenhNhan` | Kế thừa Nguoi, lưu hồ sơ bệnh nhân |
+| `BacSi` | Kế thừa Nguoi, lưu thông tin bác sĩ |
+| `LichHen` | Lưu thông tin và trạng thái lịch hẹn |
+| `Thuoc` | Thông tin danh mục thuốc |
+| `ChiTietDonThuoc` | Thuốc, số lượng, cách dùng và thành tiền |
+| `DonThuoc` | Danh sách chi tiết, tổng tiền thuốc |
+| `PhieuKham` | Kết quả khám, đơn thuốc và chi phí |
+| `DanhSach<T>` | Đóng gói List<T>, thêm/xóa/tìm/hiển thị |
+| `PhongKham` | Điều phối các nghiệp vụ, quản lý các danh sách |
+| `IHienThi` | Interface duy nhất, khai báo HienThi() |
+| `Input` | Hỗ trợ nhập và kiểm tra dữ liệu |
+| `Program` | Menu Console và điểm khởi chạy |
 
-Ngoài ra, chương trình sử dụng giao diện IHienThi hoặc cơ chế tương đương và điểm bắt đầu chương trình. Hai thành phần này không tính vào 10 lớp nghiệp vụ.
+### Kiến thức OOP
 
-### 7. Chức năng chính
+- Đóng gói: trường private/protected, property get/set.
+- Trừu tượng và kế thừa: `Nguoi`, `BenhNhan`, `BacSi`.
+- Đa hình: `Nhap()`, `HienThi()` được ghi đè; gọi qua `IHienThi`.
+- Generic: `DanhSach<T>` không sử dụng ràng buộc `where T`.
+- Nạp chồng toán tử: `DonThuoc.operator *` thêm chi tiết vào đơn.
+- Thành viên tĩnh: `Input.DELIMITER`, các thành viên tĩnh trong `Program`.
 
-- Quản lý hồ sơ bệnh nhân.
-- Tìm kiếm bệnh nhân theo mã.
-- Quản lý thông tin bác sĩ.
-- Đặt và hủy lịch hẹn.
-- Quản lý danh sách thuốc.
-- Lập đơn thuốc.
-- Lập phiếu khám bệnh.
-- Xem lịch sử khám bệnh.
-- Tính chi phí khám bệnh.
-- Thống kê doanh thu.
+## 5. Cấu trúc repository
 
-### 8. Quy định phát triển
+```text
+Quanlyhosobenhnhan_OOP/
+├── CSharp/
+│   ├── CSharp.csproj
+│   ├── BacSi.cs
+│   ├── BenhNhan.cs
+│   ├── ChiTietDonThuoc.cs
+│   ├── DanhSach.cs
+│   ├── DonThuoc.cs
+│   ├── IHienThi.cs
+│   ├── Input.cs
+│   ├── LichHen.cs
+│   ├── Nguoi.cs
+│   ├── PhieuKham.cs
+│   ├── PhongKham.cs
+│   ├── Program.cs
+│   └── README.md
+├── Cpp/
+├── Java/
+├── Python/
+├── .gitignore
+├── PHAN_CONG_CONG_VIEC.md
+└── README.md
+```
 
-- Các thành viên tự viết mã nguồn.
-- Sử dụng tiếng Việt trong tài liệu, chú thích và nội dung thông báo.
-- Tên lớp, thuộc tính và phương thức sử dụng tiếng Việt không dấu.
-- Các phiên bản thống nhất chức năng và mô hình đối tượng.
-- Mã nguồn phải dễ đọc, dễ hiểu và dễ bảo trì.
-- Kiểm tra chương trình trước khi đưa mã nguồn lên GitHub.
-- Không sao chép mã nguồn của người khác.
-- Chỉ sử dụng dữ liệu bệnh nhân giả lập.
+`data.txt` có thể đặt ở thư mục gốc làm bộ dữ liệu giả lập chung nếu nhóm đã có file này. Bản C# hiện tại chưa đọc file tự động.
 
-### 9. Bản quyền
+## 6. Hướng dẫn chạy C#
 
-Đồ án phục vụ mục đích học tập và nghiên cứu của các thành viên trong nhóm.
+Yêu cầu: .NET SDK 10 (project target `net10.0`).
+
+```bash
+git clone https://github.com/Nggvanchi/Quanlyhosobenhnhan_OOP.git
+cd Quanlyhosobenhnhan_OOP/CSharp
+dotnet --version
+dotnet build
+dotnet run
+```
+
+Chạy `dotnet run` sau khi build thành công. Xem [hướng dẫn C#](CSharp/README.md) để thử menu và nắm các giới hạn đang tồn tại.
+
+## 7. Quy định phát triển
+
+Các thành viên tự viết, đọc hiểu và kiểm tra mã nguồn. Tên lớp, phương thức, thuộc tính sử dụng tiếng Việt không dấu. Tài liệu và nội dung commit bằng tiếng Việt. Không đưa dữ liệu bệnh nhân thật, `bin/` hoặc `obj/` lên repository.
+
+## 8. Bản quyền
+
+Dự án phục vụ học tập và nghiên cứu của nhóm. Chưa phải phần mềm quản lý phòng khám dùng trong thực tế.

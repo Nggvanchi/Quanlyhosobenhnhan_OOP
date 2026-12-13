@@ -1,0 +1,77 @@
+using System;
+using System.Globalization;
+
+namespace QuanLyHoSoBenhNhan
+{
+    public abstract class Nguoi : IHienThi
+    {
+        protected string sMa = "";
+        protected string sHoTen = "";
+        protected string sNgaySinh = "";
+        protected string sGioiTinh = "";
+        protected string sSoDienThoai = "";
+        protected string sDiaChi = "";
+        public string Ma
+        {
+            get { return this.sMa; }
+            set { this.sMa = value; }
+        }
+        public string HoTen
+        {
+            get { return this.sHoTen; }
+            set { this.sHoTen = value; }
+        }
+        public string NgaySinh
+        {
+            get { return this.sNgaySinh; }
+            set { this.sNgaySinh = value; }
+        }
+        public string GioiTinh
+        {
+            get { return this.sGioiTinh; }
+            set { this.sGioiTinh = value; }
+        }
+        public string SoDienThoai
+        {
+            get { return this.sSoDienThoai; }
+            set { this.sSoDienThoai = value; }
+        }
+        public string DiaChi
+        {
+            get { return this.sDiaChi; }
+            set { this.sDiaChi = value; }
+        }
+        public Nguoi(){}
+        public Nguoi(string ma, string hoTen, string ngaySinh, string gioiTinh, string soDienThoai, string diaChi)
+        {
+            this.Ma = ma;
+            this.HoTen = hoTen;
+            this.NgaySinh = ngaySinh;
+            this.GioiTinh = gioiTinh;
+            this.SoDienThoai = soDienThoai;
+            this.DiaChi = diaChi;
+        }
+        ~Nguoi(){}
+        protected void NhapThongTin()
+        {
+            Input input = new Input();
+            this.Ma = input.NhapChuoi("Nhap", "ma");
+            this.HoTen = input.NhapChuoi("Nhap", "ho ten");
+            this.NgaySinh = input.NhapNgay("Nhap ngay sinh");
+            this.GioiTinh = input.NhapChuoi("Nhap", "gioi tinh");
+            this.SoDienThoai = input.NhapChuoi("Nhap", "so dien thoai");
+            this.DiaChi = input.NhapChuoi("Nhap", "dia chi");
+        }
+        protected void HienThiThongTin()
+        {
+            Console.WriteLine("Mã: " + this.Ma);
+            Console.WriteLine("Họ tên: " + this.HoTen);
+            Console.WriteLine("Ngày sinh: " + this.NgaySinh);
+            Console.WriteLine("Giới tính: " + this.GioiTinh);
+            Console.WriteLine("Số điện thoại: " + this.SoDienThoai);
+            Console.WriteLine("Địa chỉ: " + this.DiaChi);
+        }
+        public abstract void Nhap();
+        public abstract void HienThi();
+    }
+}
