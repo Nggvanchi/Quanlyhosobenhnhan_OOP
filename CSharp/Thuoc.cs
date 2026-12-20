@@ -50,8 +50,7 @@ namespace QuanLyHoSoBenhNhan
             this.TenThuoc = input.NhapChuoi("Nhap ten", "thuoc");
             this.DonViTinh = input.NhapChuoi("Nhap don vi tinh", "");
             this.DonGia = input.NhapSoThucDuong("Nhap don gia: ");
-            string name = this.TenThuoc;
-            this.CongDung = input.NhapChuoi("Nhap cong dung cua thuoc", name);
+            this.CongDung = input.NhapChuoi("Nhap cong dung cua thuoc", this.TenThuoc);
         }
         public void HienThi()
         {

@@ -48,7 +48,7 @@ namespace QuanLyHoSoBenhNhan
             }
             return result;
         }
-        public static DonThuoc? operator * (DonThuoc donThuoc, ChiTietDonThuoc chiTiet)
+        public static DonThuoc operator * (DonThuoc donThuoc, ChiTietDonThuoc chiTiet)
         {
             if (donThuoc != null && chiTiet != null)
                 donThuoc.ThemThuoc(chiTiet);

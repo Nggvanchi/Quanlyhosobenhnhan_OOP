@@ -76,8 +76,8 @@ namespace QuanLyHoSoBenhNhan
         public void HienThi()
         {
             Console.WriteLine("Mã lịch hẹn: " + this.MaLichHen);
-            Console.WriteLine("Bệnh nhân: " + this.BenhNhan?.HoTen);
-            Console.WriteLine("Bác sĩ: " + this.BacSi?.HoTen);
+            Console.WriteLine("Bệnh nhân: " + this.BenhNhan.HoTen);
+            Console.WriteLine("Bác sĩ: " + this.BacSi.HoTen);
             Console.WriteLine("Ngày hẹn: " + this.NgayHen);
             Console.WriteLine("Lý do khám: " + this.LyDoKham);
             Console.WriteLine("Trạng thái: " + this.TrangThai);

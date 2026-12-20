@@ -36,8 +36,8 @@ namespace QuanLyHoSoBenhNhan
             this.NhapThongTin();
             Input input = new Input();
             this.ChuyenKhoa = input.NhapChuoi("Nhap", "chuyen khoa");
-            this.SoNamKinhNghiem = input.NhapSoNguyen("Nhap so nam kinh nghiem: ");
-            this.PhiKham = input.NhapSoNguyen("Nhap phi kham (VND): ");
+            this.SoNamKinhNghiem = input.NhapSoNguyenDuong("Nhap so nam kinh nghiem: ");
+            this.PhiKham = input.NhapSoNguyenDuong("Nhap phi kham (VND): ");
         }
         public override void HienThi()
         {

@@ -90,7 +90,7 @@ namespace QuanLyHoSoBenhNhan
         public double TinhChiPhi()
         {
             double result = 0;
-            if(DonThuoc != null)
+            if (DonThuoc != null)
                 result = DonThuoc.TinhTongTien();
             return this.ChiPhi + result;
         }

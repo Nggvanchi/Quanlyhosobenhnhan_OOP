@@ -61,7 +61,7 @@ namespace QuanLyHoSoBenhNhan
         }
         public void HienThi()
         {
-            if(Thuoc == null)
+            if (Thuoc == null)
                 Console.WriteLine("Thuoc khong hop le!");
             else
             {
