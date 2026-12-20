@@ -72,7 +72,7 @@ namespace QuanLyHoSoBenhNhan
             while (true)
             {
                 Console.WriteLine(thongBao + " (dd/mm/yyyy): ");
-                string s = Console.ReadLine()!;
+                string s = NhapChuoi("","");
                 bool ok = true;
                 if (s.Length != 10) ok = false;
                 if (s[2] != DELIMITER || s[5] != DELIMITER) ok = false;

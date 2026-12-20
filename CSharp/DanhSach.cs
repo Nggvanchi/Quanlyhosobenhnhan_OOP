@@ -17,7 +17,7 @@ namespace QuanLyHoSoBenhNhan
         }
         public bool Xoa(T phanTu)
         {
-            if(phanTu == null){
+            if (phanTu == null){
                 Console.WriteLine("Du lieu khong hop le!");
                 return false;
             }
@@ -25,14 +25,14 @@ namespace QuanLyHoSoBenhNhan
         }
         public bool XoaTaiViTri(int viTri)
         {
-            if(viTri < 0 || viTri >= danhSach.Count)
+            if (viTri < 0 || viTri >= danhSach.Count)
                 return false;
             this.danhSach.RemoveAt(viTri);
             return true;
         }
         public T LayTaiViTri(int viTri)
         {
-            if(viTri < 0 || viTri >= danhSach.Count)
+            if (viTri < 0 || viTri >= danhSach.Count)
             {
                 Console.WriteLine("Vi tri khong hop le!");
                 viTri = 0;
@@ -52,9 +52,9 @@ namespace QuanLyHoSoBenhNhan
             if (this.danhSach.Count == 0)
                 Console.WriteLine("Danh sach rong!");
             else
-                foreach(T phanTu in this.danhSach)
+                foreach (T phanTu in this.danhSach)
                 {
-                    if(phanTu is IHienThi)
+                    if (phanTu is IHienThi)
                         ((IHienThi)phanTu).HienThi();
                 }
         }

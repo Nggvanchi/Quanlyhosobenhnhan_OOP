@@ -1,0 +1,40 @@
+from Input import Input
+from Nguoi import Nguoi
+
+class BenhNhan(Nguoi):
+    def __init__(self, ma="", hoTen="", ngaySinh="", gioiTinh="", soDienThoai="", diaChi="", tienSuBenh="", nhomMau="", soBHYT=""):
+        super().__init__(ma, hoTen, ngaySinh, gioiTinh, soDienThoai, diaChi)
+        self.setTienSuBenh(tienSuBenh)
+        self.setNhomMau(nhomMau)
+        self.setSoBHYT(soBHYT)
+
+    def getTienSuBenh(self):
+        return self._sTienSuBenh
+
+    def setTienSuBenh(self, value):
+        self._sTienSuBenh = value
+
+    def getNhomMau(self):
+        return self._sNhomMau
+
+    def setNhomMau(self, value):
+        self._sNhomMau = value
+
+    def getSoBHYT(self):
+        return self._sSoBHYT
+
+    def setSoBHYT(self, value):
+        self._sSoBHYT = value
+
+    def Nhap(self):
+        self.NhapThongTin()
+        input = Input()
+        self.setTienSuBenh(input.NhapChuoi("Nhap", "tien su benh"))
+        self.setNhomMau(input.NhapChuoi("Nhap", "nhom mau"))
+        self.setSoBHYT(input.NhapChuoi("Nhap", "so BHYT"))
+
+    def HienThi(self):
+        self.HienThiThongTin()
+        print("Tiền sử bệnh: ", self.getTienSuBenh(), sep="")
+        print("Nhóm máu: ", self.getNhomMau(), sep="")
+        print("Số BHYT: ", self.getSoBHYT(), sep="")
