@@ -39,12 +39,18 @@ namespace QuanLyHoSoBenhNhan
             this.NhomMau = input.NhapChuoi("Nhap", "nhom mau");
             this.SoBHYT = input.NhapChuoi("Nhap", "so BHYT");
         }
+        public override void HienThiDong()
+        {
+            this.HienThiThongTinDong("Benh nhan");
+            Console.WriteLine($"Tien su benh: {TienSuBenh}; Nhom mau: {NhomMau}; So BHYT: {SoBHYT}");
+        }
         public override void HienThi()
         {
+            Console.WriteLine("===== BENH NHAN =====");
             this.HienThiThongTin();
-            Console.WriteLine("Tiền sử bệnh: " + this.TienSuBenh);
-            Console.WriteLine("Nhóm máu: " + this.NhomMau);
-            Console.WriteLine("Số BHYT: " + this.SoBHYT);
+            Console.WriteLine("Tien su benh: " + this.TienSuBenh);
+            Console.WriteLine("Nhom mau: " + this.NhomMau);
+            Console.WriteLine("So BHYT: " + this.SoBHYT);
         }
     }
 }

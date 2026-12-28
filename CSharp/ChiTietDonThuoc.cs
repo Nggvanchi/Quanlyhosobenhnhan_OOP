@@ -35,16 +35,13 @@ namespace QuanLyHoSoBenhNhan
             set { this.dDonGia = value; }
         }
         public ChiTietDonThuoc(){}
-        public ChiTietDonThuoc(Thuoc thuoc, int soLuong, string lieuDung, string cachDung)
+        public ChiTietDonThuoc(Thuoc thuoc, int soLuong, string lieuDung, string cachDung, double donGia)
         {
             this.Thuoc = thuoc;
             this.SoLuong = soLuong;
             this.LieuDung = lieuDung;
             this.CachDung = cachDung;
-            if(Thuoc != null)
-                this.DonGia = thuoc.DonGia;
-            else
-                this.DonGia = 0;
+            this.DonGia = donGia;
         }
         ~ChiTietDonThuoc(){}
         public void Nhap(Input input, Thuoc thuoc)
@@ -53,7 +50,7 @@ namespace QuanLyHoSoBenhNhan
             this.SoLuong = input.NhapSoNguyenDuong("Nhap so luong: ");
             this.LieuDung = input.NhapChuoi("Nhap", "lieu dung");
             this.CachDung = input.NhapChuoi("Nhap", "cach dung");
-            this.DonGia = this.Thuoc.DonGia;
+            this.DonGia = thuoc.DonGia;
         }
         public double TinhThanhTien()
         {

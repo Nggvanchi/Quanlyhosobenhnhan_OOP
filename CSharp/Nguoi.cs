@@ -64,13 +64,18 @@ namespace QuanLyHoSoBenhNhan
         }
         protected void HienThiThongTin()
         {
-            Console.WriteLine("Mã: " + this.Ma);
-            Console.WriteLine("Họ tên: " + this.HoTen);
-            Console.WriteLine("Ngày sinh: " + this.NgaySinh);
-            Console.WriteLine("Giới tính: " + this.GioiTinh);
-            Console.WriteLine("Số điện thoại: " + this.SoDienThoai);
-            Console.WriteLine("Địa chỉ: " + this.DiaChi);
+            Console.WriteLine("Ma: " + this.Ma);
+            Console.WriteLine("Ho ten: " + this.HoTen);
+            Console.WriteLine("Ngay sinh: " + this.NgaySinh);
+            Console.WriteLine("Gioi tinh: " + this.GioiTinh);
+            Console.WriteLine("So dien thoai: " + this.SoDienThoai);
+            Console.WriteLine("Dia chi: " + this.DiaChi);
         }
+        protected void HienThiThongTinDong(string loaiNguoi)
+        {
+            Console.Write($"{Ma,-5} | {loaiNguoi,-8} | {HoTen,-17} | {NgaySinh,-10} | {GioiTinh,-9} | {SoDienThoai,-12} | {DiaChi,-35} | ");
+        }
+        public abstract void HienThiDong();
         public abstract void Nhap();
         public abstract void HienThi();
     }

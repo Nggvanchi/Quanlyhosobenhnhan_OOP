@@ -39,14 +39,14 @@ namespace QuanLyHoSoBenhNhan
         }
         public double TinhTongTien()
         {
-            double result = 0;
+            double ketQua = 0;
             for (int i = 0; i < DanhSach.SoLuong(); i++)
             {
                 ChiTietDonThuoc chiTiet = DanhSach.LayTaiViTri(i);
-                if(chiTiet != null)
-                    result += chiTiet.TinhThanhTien();
+                if (chiTiet != null)
+                    ketQua += chiTiet.TinhThanhTien();
             }
-            return result;
+            return ketQua;
         }
         public static DonThuoc operator * (DonThuoc donThuoc, ChiTietDonThuoc chiTiet)
         {
@@ -60,7 +60,9 @@ namespace QuanLyHoSoBenhNhan
             Console.WriteLine("Ngay ke don: " + this.NgayKeDon);
             Console.WriteLine("Danh sach don thuoc");
             if (DanhSach.SoLuong() == 0)
-                System.Console.WriteLine("Khong co thuoc trong don thuoc!");
+            {
+                Console.WriteLine("Khong co thuoc trong don thuoc!");
+            }
             else
             {
                 DanhSach.HienThi();

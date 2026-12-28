@@ -39,8 +39,14 @@ namespace QuanLyHoSoBenhNhan
             this.CaTruc = input.NhapChuoi("Nhap", "ca truc");
             this.SoNamKinhNghiem = input.NhapSoNguyen("Nhap so nam kinh nghiem: ");
         }
+        public override void HienThiDong()
+        {
+            this.HienThiThongTinDong("Dieu duong");
+            Console.WriteLine($"Khoa: {Khoa}; Ca truc: {CaTruc}; So nam kinh nghiem: {SoNamKinhNghiem}");
+        }
         public override void HienThi()
         {
+            Console.WriteLine("===== DIEU DUONG =====");
             this.HienThiThongTin();
             Console.WriteLine("Khoa: " + this.Khoa);
             Console.WriteLine("Ca truc: " + this.CaTruc);
