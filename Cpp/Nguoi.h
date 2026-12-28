@@ -2,14 +2,12 @@
 #include "IHienThi.h"
 #include "Input.h"
 #include <iostream>
-#include <memory>
 #include <stdexcept>
 #include <string>
 
 using namespace std;
 
-class Nguoi : public IHienThi
-{
+class Nguoi : public IHienThi {
 protected:
     string sMa = "";
     string sHoTen = "";
@@ -33,12 +31,13 @@ public:
     void setDiaChi(string value);
     Nguoi();
     Nguoi(string ma, string hoTen, string ngaySinh, string gioiTinh, string soDienThoai, string diaChi);
-
 protected:
     void NhapThongTin();
     void HienThiThongTin();
-
+    void HienThiThongTinDong(string loaiNguoi);
 public:
+    ~Nguoi() override;
     virtual void Nhap() = 0;
+    virtual void HienThiDong() = 0;
     virtual void HienThi() = 0;
 };

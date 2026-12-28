@@ -35,7 +35,7 @@ namespace QuanLyHoSoBenhNhan
             if (viTri < 0 || viTri >= danhSach.Count)
             {
                 Console.WriteLine("Vi tri khong hop le!");
-                viTri = 0;
+                return default(T)!;
             }
             return this.danhSach[viTri];
         }
@@ -54,8 +54,8 @@ namespace QuanLyHoSoBenhNhan
             else
                 foreach (T phanTu in this.danhSach)
                 {
-                    if (phanTu is IHienThi)
-                        ((IHienThi)phanTu).HienThi();
+                    if (phanTu is IHienThi hienThi)
+                        hienThi.HienThi();
                 }
         }
     }

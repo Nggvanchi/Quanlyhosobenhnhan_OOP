@@ -5,12 +5,12 @@ from IHienThi import IHienThi
 from Input import Input
 
 class PhieuKham(IHienThi):
-    def __init__(self, maPhieuKham="", benhNhan=..., bacSi=..., ngayKham="", trieuChung="", chuanDoan="", ketLuan="", chiPhi=0.0):
-        self._cDonThuoc = DonThuoc()
-        if benhNhan is ...:
+    def __init__(self, maPhieuKham="", benhNhan=None, bacSi=None, ngayKham="", trieuChung="", chuanDoan="", ketLuan="", chiPhi=0):
+        if benhNhan is None:
             benhNhan = BenhNhan()
-        if bacSi is ...:
+        if bacSi is None:
             bacSi = BacSi()
+
         self.setMaPhieuKham(maPhieuKham)
         self.setBenhNhan(benhNhan)
         self.setBacSi(bacSi)
@@ -19,6 +19,7 @@ class PhieuKham(IHienThi):
         self.setChuanDoan(chuanDoan)
         self.setKetLuan(ketLuan)
         self.setChiPhi(chiPhi)
+        self.setDonThuoc(DonThuoc())
 
     def getMaPhieuKham(self):
         return self._sMaPhieuKham
@@ -74,9 +75,9 @@ class PhieuKham(IHienThi):
     def setChiPhi(self, value):
         self._dChiPhi = value
 
-    def Nhap(self, input):
-        self.getBenhNhan().Nhap()
-        self.getBacSi().Nhap()
+    def Nhap(self, input, benhNhan, bacSi):
+        self.setBenhNhan(benhNhan)
+        self.setBacSi(bacSi)
         self.setMaPhieuKham(input.NhapChuoi("Nhap ma", "phieu kham"))
         self.setNgayKham(input.NhapNgay("Nhap ngay kham"))
         self.setTrieuChung(input.NhapChuoi("Nhap", "trieu chung"))
@@ -95,22 +96,22 @@ class PhieuKham(IHienThi):
 
     def HienThi(self):
         print("PHIEU KHAM")
-        print("Ma phieu kham: ", self.getMaPhieuKham(), sep="")
-        print("Ngay kham: ", self.getNgayKham(), sep="")
+        print("Ma phieu kham:", self.getMaPhieuKham())
+        print("Ngay kham:", self.getNgayKham())
         if self.getBenhNhan() is not None:
-            print("Benh nhan: ", self.getBenhNhan().getHoTen(), " - Ma: ", self.getBenhNhan().getMa(), sep="")
+            print("Benh nhan:", self.getBenhNhan().getHoTen(), "- Ma:", self.getBenhNhan().getMa())
         else:
             print("Benh nhan: chua co!")
         if self.getBacSi() is not None:
-            print("Bac si: ", self.getBacSi().getHoTen(), " - Ma: ", self.getBacSi().getMa(), sep="")
+            print("Bac si:", self.getBacSi().getHoTen(), "- Ma:", self.getBacSi().getMa())
         else:
             print("Bac si: chua co!")
-        print("Trieu chung: ", self.getTrieuChung(), sep="")
-        print("Chuan doan: ", self.getChuanDoan(), sep="")
-        print("Ket luan: ", self.getKetLuan(), sep="")
-        print("Chi phi kham: ", self.getChiPhi(), "VND", sep="")
-        if self.getDonThuoc() is not None:
+        print("Trieu chung:", self.getTrieuChung())
+        print("Chuan doan:", self.getChuanDoan())
+        print("Ket luan:", self.getKetLuan())
+        print("Chi phi kham:", self.getChiPhi(), "VND")
+        if self.getDonThuoc() is not None and self.getDonThuoc().getDanhSach().SoLuong() > 0:
             self.getDonThuoc().HienThi()
         else:
             print("Khong co don thuoc!")
-        print("Tong chi phi: ", self.TinhChiPhi(), "VND", sep="")
+        print("Tong chi phi:", self.TinhChiPhi(), "VND")

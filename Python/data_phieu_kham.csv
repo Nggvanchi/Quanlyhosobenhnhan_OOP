@@ -1,0 +1,46 @@
+﻿LoaiDong;MaPhieuKham;MaBenhNhan;MaBacSi;NgayKham;TrieuChung;ChuanDoan;KetLuan;ChiPhi;MaThuoc;SoLuong;LieuDung;CachDung;DonGia
+PHIEU_KHAM;PK001;BN001;BS003;04/05/2026;Hắt hơi, ngứa mũi vào buổi sáng;Viêm mũi dị ứng;Hắt hơi và ngứa mũi vào buổi sáng, theo dõi tình trạng dị ứng mũi;195000;;;;;
+PHIEU_KHAM;PK002;BN002;BS004;06/05/2026;Đau vùng thắt lưng sau khi ngồi lâu;Đau thắt lưng;Theo dõi mức độ đau và khả năng vận động;230000;;;;;
+CHI_TIET;PK002;;;;;;;;T001;2;1 viên/lần;Uống với nước;18500
+CHI_TIET;PK002;;;;;;;;T009;1;1 miếng/lần;Dán ngoài da tại vùng đau;78500
+PHIEU_KHAM;PK003;BN006;BS002;08/05/2026;Thỉnh thoảng hồi hộp, dễ mệt;Hồi hộp từng đợt kèm dễ mệt;Ghi nhận các đợt hồi hộp và mệt, theo dõi huyết áp và nhịp tim;240000;;;;;
+CHI_TIET;PK003;;;;;;;;T010;1;1 viên sủi/lần;Hòa tan viên sủi trong nước rồi uống;46000
+PHIEU_KHAM;PK004;BN008;BS006;12/05/2026;Mỏi mắt, khô mắt khi đọc sách;Khô mắt và cận thị;Theo dõi tình trạng khô mắt và kiểm tra thị lực;205000;;;;;
+CHI_TIET;PK004;;;;;;;;T006;1;1 giọt/lần;Nhỏ mắt;38000
+CHI_TIET;PK004;;;;;;;;T011;3;1 ống/lần;Dùng để vệ sinh vùng mắt;9800
+PHIEU_KHAM;PK005;BN009;BS007;15/05/2026;Ngứa và khô da ở mu bàn tay;Viêm da tiếp xúc;Theo dõi vùng da kích ứng và mức độ ngứa;210000;;;;;
+CHI_TIET;PK005;;;;;;;;T011;1;1 ống/lần;Dùng để vệ sinh vùng da;9800
+CHI_TIET;PK005;;;;;;;;T007;1;1 lớp kem mỏng/lần;Bôi ngoài da tại vùng khô;61500
+PHIEU_KHAM;PK006;BN011;BS009;19/05/2026;Ê răng và đau nhẹ khi nhai;Ê răng, đau khi ăn nhai;Ghi nhận tình trạng ê răng khi nhai, hẹn kiểm tra vùng răng bị đau;175000;;;;;
+PHIEU_KHAM;PK007;BN012;BS005;25/05/2026;Ho nhẹ, mệt và uống ít nước;Ho nhẹ kèm mệt, uống ít nước;Ghi nhận mức độ ho, mệt và lượng nước uống trong ngày;185000;;;;;
+CHI_TIET;PK007;;;;;;;;T002;1;5 ml/lần;Uống, đo bằng cốc chia vạch của chai;42500
+CHI_TIET;PK007;;;;;;;;T005;4;1 gói/lần pha;Pha với lượng nước ghi trên gói;6500
+PHIEU_KHAM;PK008;BN016;BS010;02/06/2026;Đau nhẹ vùng trên rốn sau khi ăn;Đau thượng vị sau ăn;Theo dõi đau vùng trên rốn sau ăn và khả năng ăn uống;250000;;;;;
+CHI_TIET;PK008;;;;;;;;T004;2;1 viên/lần;Uống với nước;69000
+CHI_TIET;PK008;;;;;;;;T010;1;1 viên sủi/lần;Hòa tan viên sủi trong nước rồi uống;46000
+PHIEU_KHAM;PK009;BN001;BS003;07/06/2026;Nghẹt mũi, rát họng nhẹ trong lần tái khám;Viêm mũi dị ứng đang cải thiện;So sánh triệu chứng với lần khám PK001;195000;;;;;
+CHI_TIET;PK009;;;;;;;;T008;2;1 viên/lần;Ngậm cho viên tan trong miệng;22000
+CHI_TIET;PK009;;;;;;;;T012;1;1 nhát xịt/lần;Xịt vào mũi;84500
+PHIEU_KHAM;PK010;BN020;BS012;14/06/2026;Đau nhẹ vùng hông, không thường xuyên;Đau vùng hông từng đợt, theo dõi triệu chứng tiết niệu;Ghi nhận vị trí và tần suất đau vùng hông, theo dõi triệu chứng tiết niệu;225000;;;;;
+CHI_TIET;PK010;;;;;;;;T001;2;1 viên/lần;Uống với nước;18500
+PHIEU_KHAM;PK011;BN022;BS008;18/06/2026;Đến khám định kỳ, không có triệu chứng mới;Tái khám nội tiết, chưa ghi nhận triệu chứng mới;Ghi nhận chưa xuất hiện triệu chứng mới tại lần tái khám nội tiết;235000;;;;;
+PHIEU_KHAM;PK012;BN024;BS011;26/06/2026;Đau và khó cử động cổ tay sau chấn thương;Hạn chế vận động cổ tay;Theo dõi mức độ đau và khả năng cử động;165000;;;;;
+CHI_TIET;PK012;;;;;;;;T009;1;1 miếng/lần;Dán ngoài da tại vùng đau;78500
+PHIEU_KHAM;PK013;BN025;BS006;05/07/2026;Mỏi mắt khi đọc chữ nhỏ;Mỏi mắt khi đọc chữ nhỏ sau phẫu thuật mắt;Ghi nhận mỏi mắt khi đọc chữ nhỏ, hẹn đánh giá lại thị lực;205000;;;;;
+CHI_TIET;PK013;;;;;;;;T006;2;1 giọt/lần;Nhỏ mắt;38000
+PHIEU_KHAM;PK014;BN028;BS011;12/07/2026;Đau mỏi cổ và vai sau giờ làm;Đau cổ vai gáy;Theo dõi mức độ đau ở cổ và vai;165000;;;;;
+CHI_TIET;PK014;;;;;;;;T003;1;1 lớp gel mỏng/lần;Bôi ngoài da tại vùng đau;55000
+CHI_TIET;PK014;;;;;;;;T009;1;1 miếng/lần;Dán ngoài da tại vùng đau;78500
+PHIEU_KHAM;PK015;BN030;BS002;22/07/2026;Đến tái khám tim mạch, thỉnh thoảng mệt nhẹ;Tái khám tim mạch, còn mệt nhẹ từng đợt;Ghi nhận các đợt mệt nhẹ và đối chiếu với lần khám tim mạch trước;240000;;;;;
+PHIEU_KHAM;PK016;BN031;BS007;03/08/2026;Da tay khô, ngứa nhẹ ở mu bàn tay;Chàm da tay;Theo dõi tình trạng khô và nứt da;210000;;;;;
+CHI_TIET;PK016;;;;;;;;T007;2;1 lớp kem mỏng/lần;Bôi ngoài da tại vùng khô;61500
+PHIEU_KHAM;PK017;BN004;BS005;15/08/2026;Ho và khàn tiếng nhẹ trong vài ngày;Viêm họng nhẹ;Theo dõi giọng nói và triệu chứng ho;185000;;;;;
+CHI_TIET;PK017;;;;;;;;T002;1;5 ml/lần;Uống, đo bằng cốc chia vạch của chai;42500
+CHI_TIET;PK017;;;;;;;;T008;1;1 viên/lần;Ngậm cho viên tan trong miệng;22000
+PHIEU_KHAM;PK018;BN036;BS010;06/09/2026;Đầy bụng, khó tiêu và tiêu chảy nhẹ;Rối loạn tiêu hóa;Theo dõi tình trạng tiêu hóa và mất nước;250000;;;;;
+CHI_TIET;PK018;;;;;;;;T005;3;1 gói/lần pha;Pha với lượng nước ghi trên gói;6500
+CHI_TIET;PK018;;;;;;;;T010;1;1 viên sủi/lần;Hòa tan viên sủi trong nước rồi uống;46000
+PHIEU_KHAM;PK019;BN002;BS011;18/09/2026;Đau lưng giảm, cử động dễ hơn;Đau thắt lưng đang cải thiện;So sánh khả năng vận động với phiếu PK002;165000;;;;;
+PHIEU_KHAM;PK020;BN010;BS001;02/10/2026;Mệt nhẹ, đau đầu khi đến khám định kỳ;Mệt nhẹ kèm đau đầu khi khám định kỳ;Ghi nhận tình trạng mệt và đau đầu, theo dõi đường huyết trong lần khám tiếp theo;180000;;;;;
+CHI_TIET;PK020;;;;;;;;T001;1;1 viên/lần;Uống với nước;18500
+CHI_TIET;PK020;;;;;;;;T010;2;1 viên sủi/lần;Hòa tan viên sủi trong nước rồi uống;46000

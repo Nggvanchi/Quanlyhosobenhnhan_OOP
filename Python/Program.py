@@ -1,68 +1,101 @@
 from BacSi import BacSi
 from BenhNhan import BenhNhan
 from ChiTietDonThuoc import ChiTietDonThuoc
-from DanhSach import DanhSach
 from DieuDuong import DieuDuong
 from DonThuoc import DonThuoc
+from DuLieu import DuLieu
 from Input import Input
 from PhieuKham import PhieuKham
-from Thuoc import Thuoc
 from PhongKham import PhongKham
-from datetime import date
+from Thuoc import Thuoc
 
-input = Input()
-danhSachDonThuoc = DanhSach()
+nhap = Input()
 
 def HienThiMenu():
     print("===== QUAN LY HO SO BENH NHAN =====")
     print("1. Them benh nhan")
-    print("2. Hien thi danh sach benh nhan")
-    print("3. Tim benh nhan")
-    print("4. Cap nhat benh nhan")
-    print("5. Them bac si")
-    print("6. Hien thi danh sach bac si")
-    print("7. Tim bac si")
-    print("8. Dat lich hen")
-    print("9. Hien thi danh sach lich hen")
-    print("10. Huy lich hen")
-    print("11. Hoan thanh lich hen")
-    print("12. Them thuoc")
-    print("13. Hien thi danh muc thuoc")
-    print("14. Lap don thuoc")
-    print("15. Hien thi danh sach don thuoc")
-    print("16. Lap phieu kham")
-    print("17. Hien thi danh sach phieu kham")
-    print("18. Xem lich su kham")
-    print("19. Thong ke doanh thu")
-    print("20. Them dieu duong")
-    print("21. Hien thi danh sach dieu duong")
-    print("22. Tim dieu duong")
-    print("23. Cap nhat ca truc dieu duong")
-    print("24. Hien thi tat ca benh nhan, bac si, dieu duong")
+    print("2. Them bac si")
+    print("3. Them dieu duong")
+    print("4. Tim kiem theo ma")
+    print("5. Hien thi tat ca")
+    print("6. Hien thi danh sach theo loai")
+    print("7. Cap nhat thong tin")
+    print("8. Them thuoc")
+    print("9. Hien thi danh muc thuoc")
+    print("10. Lap phieu kham va don thuoc")
+    print("11. Xem lich su kham")
     print("0. Thoat")
+
+def TimKiemTheoMa():
+    ma = nhap.NhapChuoi("Nhap ma", "can tim")
+    timThay = False
+    dsNguoi = PhongKham.getDsNguoi()
+    for i in range(dsNguoi.SoLuong()):
+        nguoi = dsNguoi.LayTaiViTri(i)
+        if nguoi.getMa() == ma:
+            nguoi.HienThi()
+            timThay = True
+    if not timThay:
+        print("Khong tim thay nguoi co ma nay!")
+
+def HienThiDanhSachTheoLoai():
+    while True:
+        print("===== HIEN THI DANH SACH THEO LOAI =====")
+        print("1. Danh sach benh nhan")
+        print("2. Danh sach bac si")
+        print("3. Danh sach dieu duong")
+        print("0. Quay lai")
+        choice = nhap.NhapSoNguyen("Nhap lua chon: ")
+        if choice == 0:
+            return
+        if choice == 1:
+            PhongKham.HienThiBenhNhan()
+            return
+        if choice == 2:
+            PhongKham.HienThiBacSi()
+            return
+        if choice == 3:
+            PhongKham.HienThiDieuDuong()
+            return
+        print("Vui long nhap lai!")
+
+def CapNhatThongTin():
+    while True:
+        print("===== CAP NHAT THONG TIN =====")
+        print("1. Cap nhat thong tin benh nhan")
+        print("2. Cap nhat phi kham bac si")
+        print("3. Cap nhat ca truc dieu duong")
+        print("0. Quay lai")
+        choice = nhap.NhapSoNguyen("Nhap lua chon: ")
+        if choice == 0:
+            return
+        if choice == 1:
+            CapNhatBenhNhan()
+            return
+        if choice == 2:
+            CapNhatPhiKham()
+            return
+        if choice == 3:
+            CapNhatCaTruc()
+            return
+        print("Vui long nhap lai!")
 
 def ThemBenhNhan():
     benhNhan = BenhNhan()
     benhNhan.Nhap()
     if PhongKham.ThemBenhNhan(benhNhan):
-        print("Them benh nhan thanh cong!")
+        if DuLieu.GhiDataNguoi():
+            print("Them benh nhan thanh cong!")
     else:
         print("Them benh nhan that bai!")
 
-def TimBenhNhan():
-    maBN = input.NhapChuoi("Nhap ma", "benh nhan")
-    benhNhan = PhongKham.TimBenhNhan(maBN)
-    if benhNhan is not None:
-        benhNhan.HienThi()
-    else:
-        print("Khong tim thay benh nhan!")
-
 def CapNhatBenhNhan():
-    maBN = input.NhapChuoi("Nhap ma", "benh nhan can cap nhat")
+    ma = nhap.NhapChuoi("Nhap ma", "benh nhan can cap nhat")
     thongTinMoi = BenhNhan()
     thongTinMoi.Nhap()
-    if PhongKham.CapNhatBenhNhan(maBN, thongTinMoi):
-        print("Cap nhat thanh cong!")
+    if PhongKham.CapNhatBenhNhan(ma, thongTinMoi):
+        if DuLieu.GhiDataNguoi():
+            print("Cap nhat thanh cong!")
     else:
         print("Cap nhat that bai!")
 
@@ -70,164 +103,124 @@ def ThemBacSi():
     bacSi = BacSi()
     bacSi.Nhap()
     if PhongKham.ThemBacSi(bacSi):
-        print("Them bac si thanh cong!")
+        if DuLieu.GhiDataNguoi():
+            print("Them bac si thanh cong!")
     else:
         print("Them bac si that bai!")
 
-def TimBacSi():
-    maBS = input.NhapChuoi("Nhap ma", "bac si")
-    bacSi = PhongKham.TimBacSi(maBS)
-    if bacSi is not None:
-        bacSi.HienThi()
-    else:
+def CapNhatPhiKham():
+    ma = nhap.NhapChuoi("Nhap ma", "bac si")
+    if PhongKham.TimBacSi(ma) is None:
         print("Khong tim thay bac si!")
+        return
+    phiKham = nhap.NhapSoThucDuong("Nhap phi kham moi (VND): ")
+    if PhongKham.CapNhatPhiKham(ma, phiKham):
+        if DuLieu.GhiDataNguoi():
+            print("Cap nhat phi kham thanh cong!")
+    else:
+        print("Cap nhat phi kham that bai!")
 
 def ThemDieuDuong():
     dieuDuong = DieuDuong()
     dieuDuong.Nhap()
     if PhongKham.ThemDieuDuong(dieuDuong):
-        print("Them dieu duong thanh cong!")
+        if DuLieu.GhiDataNguoi():
+            print("Them dieu duong thanh cong!")
     else:
         print("Them dieu duong that bai!")
 
-def TimDieuDuong():
-    maDD = input.NhapChuoi("Nhap ma", "dieu duong")
-    dieuDuong = PhongKham.TimDieuDuong(maDD)
-    if dieuDuong is not None:
-        dieuDuong.HienThi()
-    else:
-        print("Khong tim thay dieu duong!")
-
 def CapNhatCaTruc():
-    maDD = input.NhapChuoi("Nhap ma", "dieu duong")
-    caTruc = input.NhapChuoi("Nhap", "ca truc moi")
-    if PhongKham.CapNhatCaTruc(maDD, caTruc):
-        print("Cap nhat ca truc thanh cong!")
+    ma = nhap.NhapChuoi("Nhap ma", "dieu duong")
+    caTruc = nhap.NhapChuoi("Nhap", "ca truc moi")
+    if PhongKham.CapNhatCaTruc(ma, caTruc):
+        if DuLieu.GhiDataNguoi():
+            print("Cap nhat ca truc thanh cong!")
     else:
         print("Cap nhat ca truc that bai!")
 
-def HuyLichHen():
-    maBN = input.NhapChuoi("Nhap ma", "lich hen")
-    if PhongKham.HuyLichHen(maBN):
-        print("Huy lich thanh cong!")
-    else:
-        print("Huy lich that bai!")
-
-def HoanThanhLichHen():
-    maBN = input.NhapChuoi("Nhap ma", "lich hen")
-    if PhongKham.HoanThanhLichHen(maBN):
-        print("Hoan thanh lich hen!")
-    else:
-        print("Khong the hoan thanh lich hen!")
-
 def ThemThuoc():
     thuoc = Thuoc()
-    thuoc.Nhap(input)
+    thuoc.Nhap(nhap)
     if PhongKham.ThemThuoc(thuoc):
-        print("Them thuoc thanh cong!")
+        if DuLieu.GhiDataThuoc():
+            print("Them thuoc thanh cong!")
     else:
         print("Them thuoc that bai!")
 
-def LapDonThuoc():
-    maDon = input.NhapChuoi("Nhap ma", "don thuoc")
-    donThuoc = DonThuoc(maDon, date.today().strftime("%d/%m/%Y"))
-    soLuong = input.NhapSoNguyenDuong("Nhap so luong thuoc: ")
-    for i in range(1, soLuong + 1):
-        maThuoc = input.NhapChuoi("Nhap ma", "thuoc")
-        thuoc = PhongKham.TimThuoc(maThuoc)
-        if thuoc is None:
-            print("Khong tim thay thuoc!")
-        else:
-            chiTiet = ChiTietDonThuoc()
-            chiTiet.Nhap(input, thuoc)
-            donThuoc = donThuoc * chiTiet
-    if donThuoc.getDanhSach().SoLuong() == 0:
-        print("Don khong co thuoc!")
-    else:
-        danhSachDonThuoc.Them(donThuoc)
-        print("Lap don thuoc thanh cong!")
+def LapDonThuoc(phieuKham):
+    if PhongKham.getDsThuoc().SoLuong() == 0:
+        print("Danh muc thuoc rong. Phieu kham se khong co don thuoc.")
+        return
+    soLuong = nhap.NhapSoNguyen("Nhap so dong thuoc (0 neu khong ke): ")
+    if soLuong == 0:
+        return
+    donThuoc = DonThuoc(phieuKham.getMaPhieuKham(), phieuKham.getNgayKham())
+    for _ in range(soLuong):
+        ma = nhap.NhapChuoi("Nhap ma", "thuoc")
+        thuoc = PhongKham.TimThuoc(ma)
+        while thuoc is None:
+            print("Khong tim thay thuoc! Vui long nhap lai.")
+            ma = nhap.NhapChuoi("Nhap ma", "thuoc")
+            thuoc = PhongKham.TimThuoc(ma)
+        chiTiet = ChiTietDonThuoc()
+        chiTiet.Nhap(nhap, thuoc)
+        donThuoc = donThuoc * chiTiet
+    phieuKham.LapDonThuoc(donThuoc)
 
 def LapPhieuKham():
+    benhNhan = PhongKham.TimBenhNhan(nhap.NhapChuoi("Nhap ma", "benh nhan"))
+    if benhNhan is None:
+        print("Khong tim thay benh nhan!")
+        return
+    bacSi = PhongKham.TimBacSi(nhap.NhapChuoi("Nhap ma", "bac si"))
+    if bacSi is None:
+        print("Khong tim thay bac si!")
+        return
     phieuKham = PhieuKham()
-    phieuKham.Nhap(input)
-    if danhSachDonThuoc.SoLuong() > 0:
-        print("0. Khong chon don thuoc")
-        for i in range(0, danhSachDonThuoc.SoLuong()):
-            print((i + 1), ". ", danhSachDonThuoc.LayTaiViTri(i).getMaDonThuoc(), sep="")
-        luaChon = input.NhapSoNguyen("Chon don thuoc: ")
-        if luaChon > danhSachDonThuoc.SoLuong():
-            print("Lua chon khong hop le!")
-            return
-        if luaChon > 0:
-            phieuKham.LapDonThuoc(danhSachDonThuoc.LayTaiViTri(luaChon - 1))
+    phieuKham.Nhap(nhap, benhNhan, bacSi)
+    if PhongKham.TimPhieuKham(phieuKham.getMaPhieuKham()) is not None:
+        print("Ma phieu kham da ton tai!")
+        return
+    LapDonThuoc(phieuKham)
     if PhongKham.LapPhieuKham(phieuKham):
-        print("Lap phieu kham thanh cong!")
+        if DuLieu.GhiDataPhieuKham():
+            print("Lap phieu kham thanh cong!")
     else:
         print("Lap phieu kham that bai!")
 
+def XemLichSuKham():
+    PhongKham.XemLichSuKham(nhap.NhapChuoi("Nhap ma", "benh nhan"))
 
 def main():
+    try:
+        DuLieu.DocDuLieu()
+    except (OSError, ValueError, IndexError) as ex:
+        print("Khong the doc du lieu: " + str(ex))
+        return
+    chucNang = {
+        1: ThemBenhNhan,
+        2: ThemBacSi,
+        3: ThemDieuDuong,
+        4: TimKiemTheoMa,
+        5: PhongKham.HienThiNguoi,
+        6: HienThiDanhSachTheoLoai,
+        7: CapNhatThongTin,
+        8: ThemThuoc,
+        9: PhongKham.HienThiThuoc,
+        10: LapPhieuKham,
+        11: XemLichSuKham,
+    }
     while True:
         HienThiMenu()
-        choice = input.NhapSoNguyen("Nhap lua chon: ")
-        match choice:
-            case 0:
-                return
-            case 1:
-                ThemBenhNhan()
-            case 2:
-                PhongKham.HienThiBenhNhan()
-            case 3:
-                TimBenhNhan()
-            case 4:
-                CapNhatBenhNhan()
-            case 5:
-                ThemBacSi()
-            case 6:
-                PhongKham.HienThiBacSi()
-            case 7:
-                TimBacSi()
-            case 8:
-                if PhongKham.DatLichHen():
-                    print("Dat lich thanh cong!")
-                else:
-                    print("Dat lich that bai!")
-            case 9:
-                PhongKham.HienThiLichHen()
-            case 10:
-                HuyLichHen()
-            case 11:
-                HoanThanhLichHen()
-            case 12:
-                ThemThuoc()
-            case 13:
-                PhongKham.HienThiThuoc()
-            case 14:
-                LapDonThuoc()
-            case 15:
-                danhSachDonThuoc.HienThi()
-            case 16:
-                LapPhieuKham()
-            case 17:
-                PhongKham.getDsPhieuKham().HienThi()
-            case 18:
-                PhongKham.XemLichSuKham(input.NhapChuoi("Nhap ma", "benh nhan"))
-            case 19:
-                print("Tong doanh thu: ", PhongKham.ThongKeDoanhThu(), " VND", sep="")
-            case 20:
-                ThemDieuDuong()
-            case 21:
-                PhongKham.HienThiDieuDuong()
-            case 22:
-                TimDieuDuong()
-            case 23:
-                CapNhatCaTruc()
-            case 24:
-                PhongKham.HienThiNguoi()
-            case _:
-                print("Vui long nhap lai!")
+        choice = nhap.NhapSoNguyen("Nhap lua chon: ")
+        if choice == 0:
+            return
+        xuLy = chucNang.get(choice)
+        if xuLy is None:
+            print("Vui long nhap lai!")
+        else:
+            xuLy()
         print()
-
 
 if __name__ == "__main__":
     main()

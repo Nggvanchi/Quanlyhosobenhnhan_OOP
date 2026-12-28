@@ -1,0 +1,61 @@
+﻿LoaiNguoi;Ma;HoTen;NgaySinh;GioiTinh;SoDienThoai;DiaChi;TienSuBenh;NhomMau;SoBHYT;ChuyenKhoa;Khoa;CaTruc;SoNamKinhNghiem;PhiKham
+BacSi;BS001;Nguyễn Mai Phương;07/04/1981;Nữ;0000000037;Thành phố Hồ Chí Minh;;;;Tổng quát;;;16;180000
+BacSi;BS002;Trần Quốc Vinh;16/09/1979;Nam;0000000038;Thành phố Hồ Chí Minh;;;;Tim mạch;;;19;240000
+BacSi;BS003;Lê Hồng Nhung;22/01/1987;Nữ;0000000039;Thành phố Hồ Chí Minh;;;;Tai Mũi Họng;;;11;195000
+BacSi;BS004;Phạm Đức Thành;30/07/1985;Nam;0000000040;Thành phố Hồ Chí Minh;;;;Cơ xương khớp;;;13;230000
+BacSi;BS005;Võ Anh Thư;11/03/1990;Nữ;0000000041;Thành phố Hồ Chí Minh;;;;Hô hấp;;;9;185000
+BacSi;BS006;Đặng Thị Khoa;13/12/1983;Nam;0000000042;Thành phố Hồ Chí Minh;;;;Mắt;;;15;205000
+BacSi;BS007;Bùi Minh Nguyệt;20/05/1989;Nữ;0000000043;Thành phố Hồ Chí Minh;;;;Da liễu;;;10;210000
+BacSi;BS008;Huỳnh Quang Minh;17/02/1984;Nam;0000000044;Thành phố Hồ Chí Minh;;;;Tổng quát;;;14;235000
+BacSi;BS009;Đỗ Thanh Tâm;09/11/1988;Nữ;0000000045;Thành phố Hồ Chí Minh;;;;Răng hàm mặt;;;8;175000
+BacSi;BS010;Hồ Hoàng Giang;26/08/1978;Nam;0000000046;Thành phố Hồ Chí Minh;;;;Tiêu hóa;;;21;250000
+BacSi;BS011;Ngô Ánh Tuyết;04/06/1991;Nữ;0000000047;Thành phố Hồ Chí Minh;;;;Thần kinh;;;7;165000
+BacSi;BS012;Dương Khải Nguyên;15/10/1982;Nam;0000000048;Thành phố Hồ Chí Minh;;;;Tổng quát;;;18;225000
+BenhNhan;BN001;Nguyễn Trúc Lam;29/02/2000;Nữ;0000000001;Thành phố Hồ Chí Minh;Viêm mũi dị ứng theo mùa;O+;BHYT0001;;;;;
+BenhNhan;BN002;Trần Minh Khang;12/05/1986;Nam;0000000002;Thành phố Hồ Chí Minh;Thường xuyên đau vùng thắt lưng;A+;BHYT0002;;;;;
+BenhNhan;BN003;Lê Ngọc Hân;03/09/1994;Nữ;0000000003;Thành phố Hồ Chí Minh;Dị ứng hải sản;B+;BHYT0003;;;;;
+BenhNhan;BN004;Phạm Gia Bảo;21/11/2017;Nam;0000000004;Thành phố Hồ Chí Minh;Hay viêm họng khi thời tiết thay đổi;AB+;BHYT0004;;;;;
+BenhNhan;BN005;Võ Quỳnh Nhi;17/01/2003;Nữ;0000000005;Thành phố Hồ Chí Minh;Đã điều trị thiếu sắt;A-;BHYT0005;;;;;
+BenhNhan;BN006;Đặng Hải Nam;08/06/1971;Nam;0000000006;Thành phố Hồ Chí Minh;Theo dõi huyết áp định kỳ;O+;BHYT0006;;;;;
+BenhNhan;BN007;Bùi Mỹ Linh;26/03/1964;Nữ;0000000007;Thành phố Hồ Chí Minh;Thoái hóa khớp gối;B-;BHYT0007;;;;;
+BenhNhan;BN008;Huỳnh Hoàng Duy;14/12/1991;Nam;0000000008;Thành phố Hồ Chí Minh;Cận thị hai mắt;AB-;BHYT0008;;;;;
+BenhNhan;BN009;Đỗ Thảo Uyên;19/07/1988;Nữ;0000000009;Thành phố Hồ Chí Minh;Viêm da khi tiếp xúc chất gây kích ứng;O-;BHYT0009;;;;;
+BenhNhan;BN010;Hồ Quốc Phong;04/02/1955;Nam;0000000010;Thành phố Hồ Chí Minh;Theo dõi đường huyết định kỳ;A+;BHYT0010;;;;;
+BenhNhan;BN011;Ngô Hà My;23/10/2006;Nữ;0000000011;Thành phố Hồ Chí Minh;Đã điều trị sâu răng;B+;BHYT0011;;;;;
+BenhNhan;BN012;Dương Đức Huy;06/04/2012;Nam;0000000012;Thành phố Hồ Chí Minh;Tiền sử hen;O+;BHYT0012;;;;;
+BenhNhan;BN013;Mai Bích Ngọc;11/08/1978;Nữ;0000000013;Thành phố Hồ Chí Minh;Đau nửa đầu từng đợt;AB+;BHYT0013;;;;;
+BenhNhan;BN014;Võ Thành An;27/05/2001;Nam;0000000014;Thành phố Hồ Chí Minh;Từng bong gân cổ chân phải;A-;BHYT0014;;;;;
+BenhNhan;BN015;Tạ Minh Châu;02/12/1997;Nữ;0000000015;Thành phố Hồ Chí Minh;Đã mổ ruột thừa;O+;BHYT0015;;;;;
+BenhNhan;BN016;Lê Hữu Tín;15/03/1980;Nam;0000000016;Thành phố Hồ Chí Minh;Tiền sử trào ngược dạ dày;B+;BHYT0016;;;;;
+BenhNhan;BN017;Phan Hồng Vân;01/06/1959;Nữ;0000000017;Thành phố Hồ Chí Minh;Tiền sử loãng xương;A+;BHYT0017;;;;;
+BenhNhan;BN018;Trương Gia Hưng;22/09/2019;Nam;0000000018;Thành phố Hồ Chí Minh;Chưa có bệnh mạn tính được ghi nhận;O-;BHYT0018;;;;;
+BenhNhan;BN019;Đinh Khánh Ly;13/07/1990;Nữ;0000000019;Thành phố Hồ Chí Minh;Đã điều trị viêm kết mạc;AB-;BHYT0019;;;;;
+BenhNhan;BN020;Lâm Nhật Quang;28/02/1973;Nam;0000000020;Thành phố Hồ Chí Minh;Tiền sử sỏi thận;B+;BHYT0020;;;;;
+BenhNhan;BN021;Cao Tú Anh;05/11/2009;Nữ;0000000021;Thành phố Hồ Chí Minh;Dị ứng bụi nhà;O+;BHYT0021;;;;;
+BenhNhan;BN022;Tô Anh Tuấn;10/01/1968;Nam;0000000022;Thành phố Hồ Chí Minh;Theo dõi mỡ máu định kỳ;A-;BHYT0022;;;;;
+BenhNhan;BN023;Châu Yến Nhi;18/04/1984;Nữ;0000000023;Thành phố Hồ Chí Minh;Từng bị viêm xoang;B-;BHYT0023;;;;;
+BenhNhan;BN024;Vương Minh Triết;24/08/1999;Nam;0000000024;Thành phố Hồ Chí Minh;Đã tháo nẹp sau khi gãy cổ tay;AB+;BHYT0024;;;;;
+BenhNhan;BN025;Kiều Thu Hà;09/12/1960;Nữ;0000000025;Thành phố Hồ Chí Minh;Đã mổ đục thủy tinh thể;O+;BHYT0025;;;;;
+BenhNhan;BN026;Hà Bảo Long;07/03/2015;Nam;0000000026;Thành phố Hồ Chí Minh;Từng nhập viện do mất nước;A+;BHYT0026;;;;;
+BenhNhan;BN027;Lương Tường Vi;16/10/2004;Nữ;0000000027;Thành phố Hồ Chí Minh;Đang điều chỉnh tật khúc xạ;AB+;BHYT0027;;;;;
+BenhNhan;BN028;Tiêu Tuấn Kiệt;03/05/1993;Nam;0000000028;Thành phố Hồ Chí Minh;Thường đau cổ vai gáy;B+;BHYT0028;;;;;
+BenhNhan;BN029;Ninh Cẩm Tú;20/09/1976;Nữ;0000000029;Thành phố Hồ Chí Minh;Đã điều trị viêm lợi;O-;BHYT0029;;;;;
+BenhNhan;BN030;Quách Vĩnh Khoa;30/06/1952;Nam;0000000030;Thành phố Hồ Chí Minh;Theo dõi bệnh tim mạch định kỳ;A+;BHYT0030;;;;;
+BenhNhan;BN031;Lại Thanh Trúc;12/04/2008;Nữ;0000000031;Thành phố Hồ Chí Minh;Tiền sử chàm ở tay;B+;BHYT0031;;;;;
+BenhNhan;BN032;Tăng Phúc Lộc;29/01/1982;Nam;0000000032;Thành phố Hồ Chí Minh;Từng bị viêm tai giữa;AB-;BHYT0032;;;;;
+BenhNhan;BN033;Sơn Diễm Quỳnh;25/12/1966;Nữ;0000000033;Thành phố Hồ Chí Minh;Hay đau khớp bàn tay;O+;BHYT0033;;;;;
+BenhNhan;BN034;Lưu Đăng Khôi;14/08/2010;Nam;0000000034;Thành phố Hồ Chí Minh;Đã hồi phục sau chấn thương cổ tay;A+;BHYT0034;;;;;
+BenhNhan;BN035;Triệu Ngân Hà;02/02/1996;Nữ;0000000035;Thành phố Hồ Chí Minh;Dị ứng băng dính y tế;B-;BHYT0035;;;;;
+BenhNhan;BN036;Mạc Bảo Sơn;31/07/1970;Nam;0000000036;Thành phố Hồ Chí Minh;Đã điều trị viêm loét dạ dày;O+;BHYT0036;;;;;
+DieuDuong;DD001;Trần Diệu Hương;04/08/1999;Nữ;0000000049;Thành phố Hồ Chí Minh;;;;;Tổng quát;Ca Sáng;3;
+DieuDuong;DD002;Nguyễn Quốc Thịnh;13/01/1997;Nam;0000000050;Thành phố Hồ Chí Minh;;;;;Tim mạch;Ca Chiều;5;
+DieuDuong;DD003;Lê Thu Bảo Yến;26/06/2003;Nữ;0000000051;Thành phố Hồ Chí Minh;;;;;Tai Mũi Họng;Ca Sáng;0;
+DieuDuong;DD004;Phạm Hải Đăng;02/10/1996;Nam;0000000052;Thành phố Hồ Chí Minh;;;;;Cơ xương khớp;Ca Đêm;6;
+DieuDuong;DD005;Võ Mai Chi;17/05/1998;Nữ;0000000053;Thành phố Hồ Chí Minh;;;;;Hô hấp;Ca Sáng;4;
+DieuDuong;DD006;Đặng Thanh Lam;09/03/1995;Nữ;0000000054;Thành phố Hồ Chí Minh;;;;;Mắt;Ca Chiều;7;
+DieuDuong;DD007;Bùi Nhật Hào;20/12/2000;Nam;0000000055;Thành phố Hồ Chí Minh;;;;;Da liễu;Ca Chiều;2;
+DieuDuong;DD008;Huỳnh Cẩm Vân;30/04/1994;Nữ;0000000056;Thành phố Hồ Chí Minh;;;;;Tổng quát;Ca Đêm;8;
+DieuDuong;DD009;Đỗ Tú Nghi;28/07/2001;Nữ;0000000057;Thành phố Hồ Chí Minh;;;;;Răng hàm mặt;Ca Sáng;1;
+DieuDuong;DD010;Hồ Phước Thiện;12/11/1993;Nam;0000000058;Thành phố Hồ Chí Minh;;;;;Tiêu hóa;Ca Chiều;9;
+DieuDuong;DD011;Ngô Bảo Trân;06/02/2002;Nữ;0000000059;Thành phố Hồ Chí Minh;;;;;Thần kinh;Ca Đêm;1;
+DieuDuong;DD012;Dương Hữu Phát;19/09/1992;Nam;0000000060;Thành phố Hồ Chí Minh;;;;;Tổng quát;Ca Sáng;10;

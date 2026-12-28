@@ -1,5 +1,7 @@
-public class PhieuKham implements IHienThi
-{
+import java.util.Scanner;
+import java.util.Objects;
+
+public class PhieuKham implements IHienThi {
     private String sMaPhieuKham = "";
     private BenhNhan cBenhNhan = new BenhNhan();
     private BacSi cBacSi = new BacSi();
@@ -9,83 +11,84 @@ public class PhieuKham implements IHienThi
     private String sKetLuan = "";
     private DonThuoc cDonThuoc = new DonThuoc();
     private double dChiPhi = 0;
-    public String getMaPhieuKham()
-    {
+
+    public String getMaPhieuKham() {
         return this.sMaPhieuKham;
     }
-    public void setMaPhieuKham(String value)
-    {
+
+    public void setMaPhieuKham(String value) {
         this.sMaPhieuKham = value;
     }
-    public BenhNhan getBenhNhan()
-    {
+
+    public BenhNhan getBenhNhan() {
         return this.cBenhNhan;
     }
-    public void setBenhNhan(BenhNhan value)
-    {
+
+    public void setBenhNhan(BenhNhan value) {
         this.cBenhNhan = value;
     }
-    public BacSi getBacSi()
-    {
+
+    public BacSi getBacSi() {
         return this.cBacSi;
     }
-    public void setBacSi(BacSi value)
-    {
+
+    public void setBacSi(BacSi value) {
         this.cBacSi = value;
     }
-    public String getNgayKham()
-    {
+
+    public String getNgayKham() {
         return this.sNgayKham;
     }
-    public void setNgayKham(String value)
-    {
+
+    public void setNgayKham(String value) {
         this.sNgayKham = value;
     }
-    public String getTrieuChung()
-    {
+
+    public String getTrieuChung() {
         return this.sTrieuChung;
     }
-    public void setTrieuChung(String value)
-    {
+
+    public void setTrieuChung(String value) {
         this.sTrieuChung = value;
     }
-    public String getChuanDoan()
-    {
+
+    public String getChuanDoan() {
         return this.sChuanDoan;
     }
-    public void setChuanDoan(String value)
-    {
+
+    public void setChuanDoan(String value) {
         this.sChuanDoan = value;
     }
-    public String getKetLuan()
-    {
+
+    public String getKetLuan() {
         return this.sKetLuan;
     }
-    public void setKetLuan(String value)
-    {
+
+    public void setKetLuan(String value) {
         this.sKetLuan = value;
     }
-    public DonThuoc getDonThuoc()
-    {
+
+    public DonThuoc getDonThuoc() {
         return this.cDonThuoc;
     }
-    public void setDonThuoc(DonThuoc value)
-    {
+
+    public void setDonThuoc(DonThuoc value) {
         this.cDonThuoc = value;
     }
-    public double getChiPhi()
-    {
+
+    public double getChiPhi() {
         return this.dChiPhi;
     }
-    public void setChiPhi(double value)
-    {
+
+    public void setChiPhi(double value) {
         this.dChiPhi = value;
     }
 
-    public PhieuKham(){}
+    public PhieuKham() {
+    }
+
     public PhieuKham(String maPhieuKham, BenhNhan benhNhan, BacSi bacSi, String ngayKham,
-                     String trieuChung, String chuanDoan, String ketLuan, double chiPhi)
-    {
+            String trieuChung, String chuanDoan, String ketLuan, double chiPhi) {
         this.setMaPhieuKham(maPhieuKham);
         this.setBenhNhan(benhNhan);
         this.setBacSi(bacSi);
@@ -95,10 +98,10 @@ public class PhieuKham implements IHienThi
         this.setKetLuan(ketLuan);
         this.setChiPhi(chiPhi);
     }
-    public void Nhap(Input input)
-    {
-        this.getBenhNhan().Nhap();
-        this.getBacSi().Nhap();
+
+    public void Nhap(Input input, BenhNhan benhNhan, BacSi bacSi) {
+        this.setBenhNhan(benhNhan);
+        this.setBacSi(bacSi);
         this.setMaPhieuKham(input.NhapChuoi("Nhap ma", "phieu kham"));
         this.setNgayKham(input.NhapNgay("Nhap ngay kham"));
         this.setTrieuChung(input.NhapChuoi("Nhap", "trieu chung"));
@@ -106,20 +109,20 @@ public class PhieuKham implements IHienThi
         this.setKetLuan(input.NhapChuoi("Nhap", "ket luan"));
         this.setChiPhi(input.NhapSoThucDuong("Nhap chi phi kham chua benh: "));
     }
-    public void LapDonThuoc(DonThuoc donThuoc)
-    {
+
+    public void LapDonThuoc(DonThuoc donThuoc) {
         this.setDonThuoc(donThuoc);
     }
-    public double TinhChiPhi()
-    {
-        double result = 0;
+
+    public double TinhChiPhi() {
+        double ketQua = 0;
         if (getDonThuoc() != null)
-            result = getDonThuoc().TinhTongTien();
-        return this.getChiPhi() + result;
+            ketQua = getDonThuoc().TinhTongTien();
+        return this.getChiPhi() + ketQua;
     }
+
     @Override
-    public void HienThi()
-    {
+    public void HienThi() {
         System.out.println("PHIEU KHAM");
         System.out.println("Ma phieu kham: " + this.getMaPhieuKham());
         System.out.println("Ngay kham: " + this.getNgayKham());
@@ -135,7 +138,7 @@ public class PhieuKham implements IHienThi
         System.out.println("Chuan doan: " + this.getChuanDoan());
         System.out.println("Ket luan: " + this.getKetLuan());
         System.out.println("Chi phi kham: " + this.getChiPhi() + "VND");
-        if (getDonThuoc() != null)
+        if (getDonThuoc() != null && getDonThuoc().getDanhSach().SoLuong() > 0)
             getDonThuoc().HienThi();
         else
             System.out.println("Khong co don thuoc!");

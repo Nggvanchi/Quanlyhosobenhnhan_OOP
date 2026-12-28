@@ -2,21 +2,18 @@
 #include "IHienThi.h"
 #include "Input.h"
 #include <iostream>
-#include <memory>
 #include <stdexcept>
 #include <string>
 
 using namespace std;
 
-class Thuoc : public IHienThi
-{
+class Thuoc : public IHienThi {
 private:
     string sMaThuoc = "";
     string sTenThuoc = "";
     string sDonViTinh = "";
     double dDonGia = 0;
     string sCongDung = "";
-
 public:
     string getMaThuoc();
     void setMaThuoc(string value);
@@ -29,7 +26,8 @@ public:
     string getCongDung();
     void setCongDung(string value);
     Thuoc();
-    Thuoc(string maThuoc, string tenThuoc, string donViTinh, int donGia, string congDung);
-    void Nhap(Input input);
+    Thuoc(string maThuoc, string tenThuoc, string donViTinh, double donGia, string congDung);
+    ~Thuoc() override;
+    void Nhap(Input& input);
     void HienThi() override;
 };

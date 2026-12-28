@@ -1,56 +1,68 @@
-public class BenhNhan extends Nguoi
-{
+import java.util.Scanner;
+
+public class BenhNhan extends Nguoi {
     private String sTienSuBenh = "";
     private String sNhomMau = "";
     private String sSoBHYT = "";
-    public String getTienSuBenh()
-    {
+
+    public String getTienSuBenh() {
         return this.sTienSuBenh;
     }
-    public void setTienSuBenh(String value)
-    {
+
+    public void setTienSuBenh(String value) {
         this.sTienSuBenh = value;
     }
-    public String getNhomMau()
-    {
+
+    public String getNhomMau() {
         return this.sNhomMau;
     }
-    public void setNhomMau(String value)
-    {
+
+    public void setNhomMau(String value) {
         this.sNhomMau = value;
     }
-    public String getSoBHYT()
-    {
+
+    public String getSoBHYT() {
         return this.sSoBHYT;
     }
-    public void setSoBHYT(String value)
-    {
+
+    public void setSoBHYT(String value) {
         this.sSoBHYT = value;
     }
-    public BenhNhan(){}
-    public BenhNhan(String ma, String hoTen, String ngaySinh, String gioiTinh, String soDienThoai, String diaChi,
-                    String tienSuBenh, String nhomMau, String soBHYT)
-    {
+
+    public BenhNhan() {
+    }
+
+    public BenhNhan(String ma, String hoTen, String ngaySinh, String gioiTinh, String soDienThoai, 
+                    String diaChi, String tienSuBenh, String nhomMau, String soBHYT) {
         super(ma, hoTen, ngaySinh, gioiTinh, soDienThoai, diaChi);
         this.setTienSuBenh(tienSuBenh);
         this.setNhomMau(nhomMau);
         this.setSoBHYT(soBHYT);
     }
+
     @Override
-    public void Nhap()
-    {
+    public void Nhap() {
         this.NhapThongTin();
         Input input = new Input();
         this.setTienSuBenh(input.NhapChuoi("Nhap", "tien su benh"));
         this.setNhomMau(input.NhapChuoi("Nhap", "nhom mau"));
         this.setSoBHYT(input.NhapChuoi("Nhap", "so BHYT"));
     }
+
     @Override
-    public void HienThi()
-    {
+    public void HienThiDong() {
+        this.HienThiThongTinDong("Benh nhan");
+        System.out.println("Tien su benh: " + this.getTienSuBenh() + 
+                           "; Nhom mau: " + this.getNhomMau() + 
+                           "; So BHYT: " + this.getSoBHYT());
+    }
+
+    @Override
+    public void HienThi() {
+        System.out.println("===== BENH NHAN =====");
         this.HienThiThongTin();
-        System.out.println("Tiền sử bệnh: " + this.getTienSuBenh());
-        System.out.println("Nhóm máu: " + this.getNhomMau());
-        System.out.println("Số BHYT: " + this.getSoBHYT());
+        System.out.println("Tien su benh: " + this.getTienSuBenh());
+        System.out.println("Nhom mau: " + this.getNhomMau());
+        System.out.println("So BHYT: " + this.getSoBHYT());
     }
 }

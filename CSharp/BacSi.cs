@@ -37,14 +37,20 @@ namespace QuanLyHoSoBenhNhan
             Input input = new Input();
             this.ChuyenKhoa = input.NhapChuoi("Nhap", "chuyen khoa");
             this.SoNamKinhNghiem = input.NhapSoNguyenDuong("Nhap so nam kinh nghiem: ");
-            this.PhiKham = input.NhapSoNguyenDuong("Nhap phi kham (VND): ");
+            this.PhiKham = input.NhapSoThucDuong("Nhap phi kham (VND): ");
+        }
+        public override void HienThiDong()
+        {
+            this.HienThiThongTinDong("Bac si");
+            Console.WriteLine($"Chuyen khoa: {ChuyenKhoa}; So nam kinh nghiem: {SoNamKinhNghiem}; Phi kham: {PhiKham} VND");
         }
         public override void HienThi()
         {
+            Console.WriteLine("===== BAC SI =====");
             this.HienThiThongTin();
-            Console.WriteLine("Chuyên khoa: " + this.ChuyenKhoa);
-            Console.WriteLine("Số năm kinh nghiệm: " + this.SoNamKinhNghiem);
-            Console.WriteLine("Phí khám: " + this.PhiKham + " VND");
+            Console.WriteLine("Chuyen khoa: " + this.ChuyenKhoa);
+            Console.WriteLine("So nam kinh nghiem: " + this.SoNamKinhNghiem);
+            Console.WriteLine("Phi kham: " + this.PhiKham + " VND");
         }
     }
 }

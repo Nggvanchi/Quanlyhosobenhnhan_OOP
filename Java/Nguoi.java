@@ -1,62 +1,65 @@
-public abstract class Nguoi implements IHienThi
-{
+import java.util.Scanner;
+
+public abstract class Nguoi implements IHienThi {
     protected String sMa = "";
     protected String sHoTen = "";
     protected String sNgaySinh = "";
     protected String sGioiTinh = "";
     protected String sSoDienThoai = "";
     protected String sDiaChi = "";
-    public String getMa()
-    {
+
+    public String getMa() {
         return this.sMa;
     }
-    public void setMa(String value)
-    {
+
+    public void setMa(String value) {
         this.sMa = value;
     }
-    public String getHoTen()
-    {
+
+    public String getHoTen() {
         return this.sHoTen;
     }
-    public void setHoTen(String value)
-    {
+
+    public void setHoTen(String value) {
         this.sHoTen = value;
     }
-    public String getNgaySinh()
-    {
+
+    public String getNgaySinh() {
         return this.sNgaySinh;
     }
-    public void setNgaySinh(String value)
-    {
+
+    public void setNgaySinh(String value) {
         this.sNgaySinh = value;
     }
-    public String getGioiTinh()
-    {
+
+    public String getGioiTinh() {
         return this.sGioiTinh;
     }
-    public void setGioiTinh(String value)
-    {
+
+    public void setGioiTinh(String value) {
         this.sGioiTinh = value;
     }
-    public String getSoDienThoai()
-    {
+
+    public String getSoDienThoai() {
         return this.sSoDienThoai;
     }
-    public void setSoDienThoai(String value)
-    {
+
+    public void setSoDienThoai(String value) {
         this.sSoDienThoai = value;
     }
-    public String getDiaChi()
-    {
+
+    public String getDiaChi() {
         return this.sDiaChi;
     }
-    public void setDiaChi(String value)
-    {
+
+    public void setDiaChi(String value) {
         this.sDiaChi = value;
     }
-    public Nguoi(){}
-    public Nguoi(String ma, String hoTen, String ngaySinh, String gioiTinh, String soDienThoai, String diaChi)
-    {
+
+    public Nguoi() {
+    }
+
+    public Nguoi(String ma, String hoTen, String ngaySinh, String gioiTinh, String soDienThoai, String diaChi) {
         this.setMa(ma);
         this.setHoTen(hoTen);
         this.setNgaySinh(ngaySinh);
@@ -64,8 +67,8 @@ public abstract class Nguoi implements IHienThi
         this.setSoDienThoai(soDienThoai);
         this.setDiaChi(diaChi);
     }
-    protected void NhapThongTin()
-    {
+
+    protected void NhapThongTin() {
         Input input = new Input();
         this.setMa(input.NhapChuoi("Nhap", "ma"));
         this.setHoTen(input.NhapChuoi("Nhap", "ho ten"));
@@ -74,16 +77,30 @@ public abstract class Nguoi implements IHienThi
         this.setSoDienThoai(input.NhapChuoi("Nhap", "so dien thoai"));
         this.setDiaChi(input.NhapChuoi("Nhap", "dia chi"));
     }
-    protected void HienThiThongTin()
-    {
-        System.out.println("Mã: " + this.getMa());
-        System.out.println("Họ tên: " + this.getHoTen());
-        System.out.println("Ngày sinh: " + this.getNgaySinh());
-        System.out.println("Giới tính: " + this.getGioiTinh());
-        System.out.println("Số điện thoại: " + this.getSoDienThoai());
-        System.out.println("Địa chỉ: " + this.getDiaChi());
+
+    protected void HienThiThongTin() {
+        System.out.println("Ma: " + this.getMa());
+        System.out.println("Ho ten: " + this.getHoTen());
+        System.out.println("Ngay sinh: " + this.getNgaySinh());
+        System.out.println("Gioi tinh: " + this.getGioiTinh());
+        System.out.println("So dien thoai: " + this.getSoDienThoai());
+        System.out.println("Dia chi: " + this.getDiaChi());
     }
+
+    protected void HienThiThongTinDong(String loaiNguoi) {
+        System.out.printf("%-7s | %-11s | %-20s | %-10s | %-9s | %-12s | %-35s | ",
+                        this.getMa(),
+                        loaiNguoi,
+                        this.getHoTen(),
+                        this.getNgaySinh(),
+                        this.getGioiTinh(),
+                        this.getSoDienThoai(),
+                        this.getDiaChi());
+                }
+
+    public abstract void HienThiDong();
+
     public abstract void Nhap();
+
     public abstract void HienThi();
 }
-/

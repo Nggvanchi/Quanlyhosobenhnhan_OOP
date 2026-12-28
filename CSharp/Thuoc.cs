@@ -36,7 +36,7 @@ namespace QuanLyHoSoBenhNhan
             set { this.sCongDung = value; }
         }
         public Thuoc(){}
-        public Thuoc(string maThuoc, string tenThuoc, string donViTinh, int donGia, string congDung)
+        public Thuoc(string maThuoc, string tenThuoc, string donViTinh, double donGia, string congDung)
         {
             this.MaThuoc = maThuoc;
             this.TenThuoc = tenThuoc;
@@ -54,6 +54,7 @@ namespace QuanLyHoSoBenhNhan
         }
         public void HienThi()
         {
+            Console.WriteLine("===== THUOC =====");
             Console.WriteLine("Ma thuoc: " + this.MaThuoc);
             Console.WriteLine("Ten thuoc: " + this.TenThuoc);
             Console.WriteLine("Don vi tinh: " + this.DonViTinh);

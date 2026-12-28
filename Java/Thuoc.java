@@ -46,7 +46,7 @@ public class Thuoc implements IHienThi
         this.sCongDung = value;
     }
     public Thuoc(){}
-    public Thuoc(String maThuoc, String tenThuoc, String donViTinh, int donGia, String congDung)
+    public Thuoc(String maThuoc, String tenThuoc, String donViTinh, double donGia, String congDung)
     {
         this.setMaThuoc(maThuoc);
         this.setTenThuoc(tenThuoc);
@@ -65,6 +65,7 @@ public class Thuoc implements IHienThi
     @Override
     public void HienThi()
     {
+        System.out.println("===== THUOC =====");;
         System.out.println("Ma thuoc: " + this.getMaThuoc());
         System.out.println("Ten thuoc: " + this.getTenThuoc());
         System.out.println("Don vi tinh: " + this.getDonViTinh());

@@ -1,46 +1,43 @@
-# Phiên bản C#
+# Quản lý hồ sơ bệnh nhân — C#
 
-Ứng dụng Console quản lý hồ sơ bệnh nhân. **Đang phát triển**, chưa xác nhận build và kiểm thử runtime.
+Phiên bản Console của đồ án OOP trên .NET 10. Các chức năng và dữ liệu được mô tả tại [README chung](../README.md).
 
-## Yêu cầu và cách chạy
+## 1. Yêu cầu
 
-Cài .NET SDK 10, vì `CSharp.csproj` sử dụng `net10.0`.
+- .NET SDK 10 (`net10.0` trong `CSharp.csproj`).
+- Terminal hoặc IDE hỗ trợ C#.
+- Không cần NuGet package bên ngoài.
 
-Từ thư mục gốc repository:
+## 2. Cách chạy
 
-```bash
-dotnet build CSharp/CSharp.csproj
-dotnet run --project CSharp/CSharp.csproj
+Từ thư mục gốc của dự án:
+
+```powershell
+cd CSharp
+dotnet --version
+dotnet build
+dotnet run
 ```
 
-## Menu
+Nếu đã ở thư mục `CSharp`, bỏ qua lệnh `cd CSharp`. Phải chạy tại nơi có đủ ba tệp CSV. Không đưa thư mục sinh tự động `bin/` và `obj/` lên GitHub.
 
-| Lựa chọn | Chức năng |
+## 3. Đặc điểm triển khai
+
+- `Program.cs`: điểm khởi động và menu.
+- Namespace: `QuanLyHoSoBenhNhan`.
+- `Nguoi` là lớp trừu tượng; các lớp con kế thừa và ghi đè phương thức.
+- Property `get/set` dùng để truy cập thuộc tính; `DanhSach<T>` sử dụng `List<T>`.
+- `PhongKham` và `DuLieu` là static class.
+- `DonThuoc` nạp chồng toán tử `*` để thêm chi tiết thuốc.
+
+## 4. Đọc và ghi dữ liệu
+
+| Tệp | Hàm ghi |
 | --- | --- |
-| 1–4 | Thêm, hiển thị, tìm và cập nhật bệnh nhân |
-| 5–7 | Thêm, hiển thị và tìm bác sĩ |
-| 8–11 | Đặt, hiển thị, hủy và hoàn thành lịch hẹn |
-| 12–13 | Thêm và hiển thị thuốc |
-| 14–15 | Lập và hiển thị đơn thuốc |
-| 16–17 | Lập và hiển thị phiếu khám |
-| 18–19 | Xem lịch sử khám và thống kê doanh thu |
-| 0 | Thoát |
+| `data_nguoi.csv` | `DuLieu.GhiDataNguoi()` |
+| `data_thuoc.csv` | `DuLieu.GhiDataThuoc()` |
+| `data_phieu_kham.csv` | `DuLieu.GhiDataPhieuKham()` |
 
-## Trình tự chạy thử
+Đọc bằng `File.ReadAllLines()`, ghi trực tiếp bằng `File.WriteAllLines()` với `UTF8Encoding(true)`. Thiết lập vùng của máy chạy cần sử dụng dấu chấm cho phần thập phân vì các hàm `double.Parse()` và `ToString()` dùng thiết lập vùng hiện tại.
 
-1. Thêm bệnh nhân và bác sĩ với mã khác nhau; nhập ngày theo `dd/MM/yyyy`.
-2. Đặt lịch hẹn theo mã bệnh nhân và bác sĩ đã thêm.
-3. Thêm thuốc, sau đó lập đơn thuốc bằng mã thuốc đã tồn tại.
-4. Lập phiếu khám. Phương thức `PhieuKham.Nhap(Input)` hiện vẫn yêu cầu nhập lại thông tin bệnh nhân và bác sĩ; nhập đúng mã đã có để `PhongKham.LapPhieuKham()` liên kết lại. Nếu có đơn thuốc trong danh sách, chọn đơn theo số thứ tự hoặc 0 để bỏ qua.
-5. Xem lịch sử khám, doanh thu, thử hủy/hoàn thành lịch và thoát.
-
-## Hiện trạng kỹ thuật
-
-- `PhongKham` là lớp tĩnh; `Program` gọi trực tiếp các thành viên qua tên lớp, không tạo đối tượng; danh sách đơn thuốc riêng ở `Program` do `PhongKham` chưa có API quản lý đơn thuốc công khai.
-- `DanhSach<T>` không có `where T`; `LayTaiViTri()` lấy phần tử, `HienThi()` kiểm tra interface trước khi gọi.
-- `DonThuoc` nạp chồng toán tử `*`, không phải `+`.
-- Ngày lưu dưới dạng chuỗi; tiền chưa thống nhất giữa `decimal` và `double`.
-- `Input` còn trường hợp nhập sai ngày có thể phát sinh ngoại lệ; `LayTaiViTri()` có thể lỗi nếu danh sách rỗng.
-- Phiếu khám chưa có đơn được gán vẫn có đối tượng `DonThuoc` rỗng theo constructor hiện tại. Chưa có quy tắc kiểm soát việc dùng lại một đơn thuốc.
-- Chưa có file `data.txt` .
-
+Thử mục 5, 8, 10 và 11; thoát rồi chạy lại để kiểm tra dữ liệu lưu. Bản nguồn này đã được rà soát tĩnh nhưng chưa build/chạy trong môi trường .NET SDK 10.
