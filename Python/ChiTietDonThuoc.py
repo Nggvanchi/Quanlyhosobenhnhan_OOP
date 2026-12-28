@@ -1,19 +1,15 @@
 from IHienThi import IHienThi
-from Input import Input
 from Thuoc import Thuoc
 
 class ChiTietDonThuoc(IHienThi):
-    def __init__(self, thuoc=..., soLuong=0, lieuDung="", cachDung=""):
-        if thuoc is ...:
+    def __init__(self, thuoc = None, soLuong = 0, lieuDung = "", cachDung = "", donGia = 0):
+        if thuoc is None:
             thuoc = Thuoc()
         self.setThuoc(thuoc)
         self.setSoLuong(soLuong)
         self.setLieuDung(lieuDung)
         self.setCachDung(cachDung)
-        if self.getThuoc() is not None:
-            self.setDonGia(thuoc.getDonGia())
-        else:
-            self.setDonGia(0)
+        self.setDonGia(donGia)
 
     def getThuoc(self):
         return self._cThuoc
@@ -50,7 +46,7 @@ class ChiTietDonThuoc(IHienThi):
         self.setSoLuong(input.NhapSoNguyenDuong("Nhap so luong: "))
         self.setLieuDung(input.NhapChuoi("Nhap", "lieu dung"))
         self.setCachDung(input.NhapChuoi("Nhap", "cach dung"))
-        self.setDonGia(self.getThuoc().getDonGia())
+        self.setDonGia(thuoc.getDonGia())
 
     def TinhThanhTien(self):
         return self.getSoLuong() * self.getDonGia()
@@ -59,10 +55,10 @@ class ChiTietDonThuoc(IHienThi):
         if self.getThuoc() is None:
             print("Thuoc khong hop le!")
         else:
-            print("Ma thuoc: ", self.getThuoc().getMaThuoc(), sep="")
-            print("Ten thuoc: ", self.getThuoc().getTenThuoc(), sep="")
-            print("So luong: ", self.getSoLuong(), sep="")
-            print("Lieu dung: ", self.getLieuDung(), sep="")
-            print("Cach dung: ", self.getCachDung(), sep="")
-            print("Don gia: ", self.getDonGia(), "VND", sep="")
-            print("Thanh tien: ", self.TinhThanhTien(), "VND", sep="")
+            print("Ma thuoc:", self.getThuoc().getMaThuoc())
+            print("Ten thuoc:", self.getThuoc().getTenThuoc())
+            print("So luong:", self.getSoLuong())
+            print("Lieu dung:", self.getLieuDung())
+            print("Cach dung:", self.getCachDung())
+            print("Don gia:", self.getDonGia(), "VND")
+            print("Thanh tien:", self.TinhThanhTien(), "VND")
