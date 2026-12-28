@@ -2,58 +2,49 @@
 
 using namespace std;
 
-string BenhNhan::getTienSuBenh()
-{
+string BenhNhan::getTienSuBenh(){
     return this->sTienSuBenh;
 }
-
-void BenhNhan::setTienSuBenh(string value)
-{
+void BenhNhan::setTienSuBenh(string value){
     this->sTienSuBenh = value;
 }
-
-string BenhNhan::getNhomMau()
-{
+string BenhNhan::getNhomMau(){
     return this->sNhomMau;
 }
-
-void BenhNhan::setNhomMau(string value)
-{
+void BenhNhan::setNhomMau(string value){
     this->sNhomMau = value;
 }
-
-string BenhNhan::getSoBHYT()
-{
+string BenhNhan::getSoBHYT(){
     return this->sSoBHYT;
 }
-
-void BenhNhan::setSoBHYT(string value)
-{
+void BenhNhan::setSoBHYT(string value){
     this->sSoBHYT = value;
 }
-
-BenhNhan::BenhNhan() = default;
-
-BenhNhan::BenhNhan(string ma, string hoTen, string ngaySinh, string gioiTinh, string soDienThoai, string diaChi, string tienSuBenh, string nhomMau, string soBHYT) : Nguoi(ma, hoTen, ngaySinh, gioiTinh, soDienThoai, diaChi)
-{
+BenhNhan::BenhNhan() {}
+BenhNhan::BenhNhan(string ma, string hoTen, string ngaySinh, string gioiTinh, string soDienThoai, string diaChi, string tienSuBenh, 
+                   string nhomMau, string soBHYT) : Nguoi(ma, hoTen, ngaySinh, gioiTinh, soDienThoai, diaChi){
     this->setTienSuBenh(tienSuBenh);
     this->setNhomMau(nhomMau);
     this->setSoBHYT(soBHYT);
 }
-
-void BenhNhan::Nhap()
-{
+BenhNhan::~BenhNhan(){}
+void BenhNhan::Nhap(){
     this->NhapThongTin();
-    Input input = Input();
+    Input input;
     this->setTienSuBenh(input.NhapChuoi("Nhap", "tien su benh"));
     this->setNhomMau(input.NhapChuoi("Nhap", "nhom mau"));
     this->setSoBHYT(input.NhapChuoi("Nhap", "so BHYT"));
 }
-
-void BenhNhan::HienThi()
-{
+void BenhNhan::HienThiDong(){
+    this->HienThiThongTinDong("Benh nhan");
+    cout << "Tien su benh: " << this->getTienSuBenh()
+         << "; Nhom mau: " << this->getNhomMau()
+         << "; So BHYT: " << this->getSoBHYT() << endl;
+}
+void BenhNhan::HienThi(){
+    cout << "===== BENH NHAN =====" << endl;
     this->HienThiThongTin();
-    cout << "Tiền sử bệnh: " << this->getTienSuBenh() << endl;
-    cout << "Nhóm máu: " << this->getNhomMau() << endl;
-    cout << "Số BHYT: " << this->getSoBHYT() << endl;
+    cout << "Tien su benh: " << this->getTienSuBenh() << endl;
+    cout << "Nhom mau: " << this->getNhomMau() << endl;
+    cout << "So BHYT: " << this->getSoBHYT() << endl;
 }

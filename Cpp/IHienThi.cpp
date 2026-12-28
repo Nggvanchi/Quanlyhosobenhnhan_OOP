@@ -1,3 +1,3 @@
 #include "IHienThi.h"
 
-IHienThi::~IHienThi() = default;
+IHienThi::~IHienThi() {}
