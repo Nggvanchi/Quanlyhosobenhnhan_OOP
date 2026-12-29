@@ -99,15 +99,15 @@ public class PhieuKham implements IHienThi {
         this.setChiPhi(chiPhi);
     }
 
-    public void Nhap(Input input, BenhNhan benhNhan, BacSi bacSi) {
+    public void Nhap(BenhNhan benhNhan, BacSi bacSi) {
         this.setBenhNhan(benhNhan);
         this.setBacSi(bacSi);
-        this.setMaPhieuKham(input.NhapChuoi("Nhap ma", "phieu kham"));
-        this.setNgayKham(input.NhapNgay("Nhap ngay kham"));
-        this.setTrieuChung(input.NhapChuoi("Nhap", "trieu chung"));
-        this.setChuanDoan(input.NhapChuoi("Nhap", "chuan doan"));
-        this.setKetLuan(input.NhapChuoi("Nhap", "ket luan"));
-        this.setChiPhi(input.NhapSoThucDuong("Nhap chi phi kham chua benh: "));
+        this.setMaPhieuKham(Input.NhapChuoi("Nhap ma", "phieu kham"));
+        this.setNgayKham(Input.NhapNgay("Nhap ngay kham"));
+        this.setTrieuChung(Input.NhapChuoi("Nhap", "trieu chung"));
+        this.setChuanDoan(Input.NhapChuoi("Nhap", "chuan doan"));
+        this.setKetLuan(Input.NhapChuoi("Nhap", "ket luan"));
+        this.setChiPhi(Input.NhapSoThucDuong("Nhap chi phi kham chua benh: "));
     }
 
     public void LapDonThuoc(DonThuoc donThuoc) {

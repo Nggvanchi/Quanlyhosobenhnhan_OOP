@@ -43,10 +43,9 @@ public class BenhNhan extends Nguoi {
     @Override
     public void Nhap() {
         this.NhapThongTin();
-        Input input = new Input();
-        this.setTienSuBenh(input.NhapChuoi("Nhap", "tien su benh"));
-        this.setNhomMau(input.NhapChuoi("Nhap", "nhom mau"));
-        this.setSoBHYT(input.NhapChuoi("Nhap", "so BHYT"));
+        this.setTienSuBenh(Input.NhapChuoi("Nhap", "tien su benh"));
+        this.setNhomMau(Input.NhapChuoi("Nhap", "nhom mau"));
+        this.setSoBHYT(Input.NhapChuoi("Nhap", "so BHYT"));
     }
 
     @Override

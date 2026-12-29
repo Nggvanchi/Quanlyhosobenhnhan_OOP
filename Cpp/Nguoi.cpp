@@ -49,13 +49,12 @@ Nguoi::Nguoi(string ma, string hoTen, string ngaySinh, string gioiTinh, string s
 }
 Nguoi::~Nguoi() {}
 void Nguoi::NhapThongTin(){
-    Input input;
-    this->setMa(input.NhapChuoi("Nhap", "ma"));
-    this->setHoTen(input.NhapChuoi("Nhap", "ho ten"));
-    this->setNgaySinh(input.NhapNgay("Nhap ngay sinh"));
-    this->setGioiTinh(input.NhapChuoi("Nhap", "gioi tinh"));
-    this->setSoDienThoai(input.NhapChuoi("Nhap", "so dien thoai"));
-    this->setDiaChi(input.NhapChuoi("Nhap", "dia chi"));
+    this->setMa(Input::NhapChuoi("Nhap", "ma"));
+    this->setHoTen(Input::NhapChuoi("Nhap", "ho ten"));
+    this->setNgaySinh(Input::NhapNgay("Nhap ngay sinh"));
+    this->setGioiTinh(Input::NhapChuoi("Nhap", "gioi tinh"));
+    this->setSoDienThoai(Input::NhapChuoi("Nhap", "so dien thoai"));
+    this->setDiaChi(Input::NhapChuoi("Nhap", "dia chi"));
 }
 void Nguoi::HienThiThongTin(){
     cout << "Ma: " << this->getMa() << endl;
@@ -65,15 +64,13 @@ void Nguoi::HienThiThongTin(){
     cout << "So dien thoai: " << this->getSoDienThoai() << endl;
     cout << "Dia chi: " << this->getDiaChi() << endl;
 }
-static string CanCot(string giaTri, int doRong){
+string Nguoi::CanCot(string giaTri, int doRong){
     int soKyTu = 0;
-    for (int i = 0; i < (int)giaTri.length(); i++){
-        unsigned char kyTu = giaTri[i];
+    for (unsigned char kyTu : giaTri)
         if (kyTu < 128 || kyTu >= 192)
             soKyTu++;
-    }
-    for (int i = soKyTu; i < doRong; i++)
-        giaTri += ' ';
+    if (soKyTu < doRong)
+        giaTri.append(doRong - soKyTu, ' ');
     return giaTri;
 }
 void Nguoi::HienThiThongTinDong(string loaiNguoi){

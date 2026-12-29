@@ -41,12 +41,12 @@ Thuoc::Thuoc(string maThuoc, string tenThuoc, string donViTinh, double donGia, s
     this->setCongDung(congDung);
 }
 Thuoc::~Thuoc(){}
-void Thuoc::Nhap(Input& input){
-    this->setMaThuoc(input.NhapChuoi("Nhap ma", "thuoc"));
-    this->setTenThuoc(input.NhapChuoi("Nhap ten", "thuoc"));
-    this->setDonViTinh(input.NhapChuoi("Nhap don vi tinh", ""));
-    this->setDonGia(input.NhapSoThucDuong("Nhap don gia: "));
-    this->setCongDung(input.NhapChuoi("Nhap cong dung cua thuoc", this->getTenThuoc()));
+void Thuoc::Nhap(){
+    this->setMaThuoc(Input::NhapChuoi("Nhap ma", "thuoc"));
+    this->setTenThuoc(Input::NhapChuoi("Nhap ten", "thuoc"));
+    this->setDonViTinh(Input::NhapChuoi("Nhap don vi tinh", ""));
+    this->setDonGia(Input::NhapSoThucDuong("Nhap don gia: "));
+    this->setCongDung(Input::NhapChuoi("Nhap cong dung cua thuoc", this->getTenThuoc()));
 }
 void Thuoc::HienThi(){
     cout << "===== THUOC =====" << endl;

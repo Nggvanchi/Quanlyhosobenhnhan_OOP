@@ -45,7 +45,7 @@ public:
     PhieuKham(const PhieuKham& other) = delete;
     PhieuKham& operator=(const PhieuKham& other) = delete;
     PhieuKham(string maPhieuKham, BenhNhan* benhNhan, BacSi* bacSi, string ngayKham, string trieuChung, string chuanDoan, string ketLuan, double chiPhi);
-    void Nhap(Input& input, BenhNhan* benhNhan, BacSi* bacSi);
+    void Nhap(BenhNhan* benhNhan, BacSi* bacSi);
     void LapDonThuoc(DonThuoc* donThuoc);
     double TinhChiPhi();
     void HienThi() override;

@@ -16,10 +16,14 @@ const DanhSach<PhieuKham>& PhongKham::getDsPhieuKham(){
     return dsPhieuKham;
 }
 void PhongKham::HienThiTieuDeNguoi(){
-    cout << left << setw(5) << "Ma" << " | " << setw(8) << "Loai" << " | "
-         << setw(17) << "Ho ten" << " | " << setw(10) << "Ngay sinh" << " | "
-         << setw(9) << "Gioi tinh" << " | " << setw(12) << "SDT" << " | "
-         << setw(35) << "Dia chi" << " | Thong tin rieng" << endl;
+    cout << Nguoi::CanCot("Ma", 5) << " | "
+         << Nguoi::CanCot("Loai", 8) << " | "
+         << Nguoi::CanCot("Ho ten", 17) << " | "
+         << Nguoi::CanCot("Ngay sinh", 10) << " | "
+         << Nguoi::CanCot("Gioi tinh", 9) << " | "
+         << Nguoi::CanCot("SDT", 12) << " | "
+         << Nguoi::CanCot("Dia chi", 35) << " | "
+         << "Thong tin rieng" << endl;
 }
 bool PhongKham::CapNhatPhiKham(string ma, double phiKham){
     BacSi* bacSi = TimBacSi(ma);
@@ -62,21 +66,18 @@ void PhongKham::HienThiBenhNhan(){
     for (int i = 0; i < getDsNguoi().SoLuong(); i++){
         Nguoi* nguoi = getDsNguoi().LayTaiViTri(i);
         if (dynamic_cast<BenhNhan*>(nguoi) != nullptr){
-            if (!timThay)
-                HienThiTieuDeNguoi();
+            if (!timThay) HienThiTieuDeNguoi();
             nguoi->HienThiDong();
             timThay = true;
         }
     }
-    if (!timThay)
-        cout << "Danh sach rong!" << endl;
+    if (!timThay) cout << "Danh sach rong!" << endl;
 }
 BacSi* PhongKham::TimBacSi(string ma){
     for (int i = 0; i < getDsNguoi().SoLuong(); i++){
         Nguoi* nguoi = getDsNguoi().LayTaiViTri(i);
         BacSi* bacSi = dynamic_cast<BacSi*>(nguoi);
-        if (bacSi != nullptr && bacSi->getMa() == ma)
-            return bacSi;
+        if (bacSi != nullptr && bacSi->getMa() == ma) return bacSi;
     }
     return nullptr;
 }
@@ -91,14 +92,12 @@ void PhongKham::HienThiBacSi(){
     for (int i = 0; i < getDsNguoi().SoLuong(); i++){
         Nguoi* nguoi = getDsNguoi().LayTaiViTri(i);
         if (dynamic_cast<BacSi*>(nguoi) != nullptr){
-            if (!timThay)
-                HienThiTieuDeNguoi();
+            if (!timThay) HienThiTieuDeNguoi();
             nguoi->HienThiDong();
             timThay = true;
         }
     }
-    if (!timThay)
-        cout << "Danh sach rong!" << endl;
+    if (!timThay) cout << "Danh sach rong!" << endl;
 }
 DieuDuong* PhongKham::TimDieuDuong(string ma){
     for (int i = 0; i < getDsNguoi().SoLuong(); i++){
@@ -127,14 +126,12 @@ void PhongKham::HienThiDieuDuong(){
     for (int i = 0; i < getDsNguoi().SoLuong(); i++){
         Nguoi* nguoi = getDsNguoi().LayTaiViTri(i);
         if (dynamic_cast<DieuDuong*>(nguoi) != nullptr){
-            if (!timThay)
-                HienThiTieuDeNguoi();
+            if (!timThay) HienThiTieuDeNguoi();
             nguoi->HienThiDong();
             timThay = true;
         }
     }
-    if (!timThay)
-        cout << "Danh sach rong!" << endl;
+    if (!timThay) cout << "Danh sach rong!" << endl;
 }
 void PhongKham::HienThiNguoi(){
     if (getDsNguoi().SoLuong() == 0){
@@ -148,8 +145,7 @@ void PhongKham::HienThiNguoi(){
 Thuoc* PhongKham::TimThuoc(string ma){
     for (int i = 0; i < getDsThuoc().SoLuong(); i++){
         Thuoc* thuoc = getDsThuoc().LayTaiViTri(i);
-        if ((thuoc->getMaThuoc() == ma))
-            return thuoc;
+        if ((thuoc->getMaThuoc() == ma)) return thuoc;
     }
     return nullptr;
 }
@@ -165,14 +161,13 @@ void PhongKham::HienThiThuoc(){
 PhieuKham* PhongKham::TimPhieuKham(string ma){
     for (int i = 0; i < getDsPhieuKham().SoLuong(); i++){
         PhieuKham* phieuKham = getDsPhieuKham().LayTaiViTri(i);
-        if ((phieuKham->getMaPhieuKham() == ma))
-            return phieuKham;
+        if ((phieuKham->getMaPhieuKham() == ma)) return phieuKham;
     }
     return nullptr;
 }
 bool PhongKham::LapPhieuKham(PhieuKham* phieuKham){
-    if (phieuKham == nullptr || TimPhieuKham(phieuKham->getMaPhieuKham()) != nullptr || phieuKham->getBenhNhan() == nullptr ||
-                     phieuKham->getBacSi() == nullptr || phieuKham->getChiPhi() < 0)
+    if (phieuKham == nullptr || TimPhieuKham(phieuKham->getMaPhieuKham()) != nullptr || 
+        phieuKham->getBenhNhan() == nullptr || phieuKham->getBacSi() == nullptr || phieuKham->getChiPhi() < 0)
         return false;
     BenhNhan* benhNhan = TimBenhNhan(phieuKham->getBenhNhan()->getMa());
     BacSi* bacSi = TimBacSi(phieuKham->getBacSi()->getMa());

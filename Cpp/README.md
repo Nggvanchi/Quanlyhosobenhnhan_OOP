@@ -1,14 +1,14 @@
 # Quản lý hồ sơ bệnh nhân — C++
 
-Phiên bản C++ của đồ án OOP, sử dụng con trỏ thường, tham chiếu và `vector`. Xem [README chung](../README.md) để biết chức năng và cấu trúc CSV.
+Phiên bản C++ Console của đồ án OOP, sử dụng con trỏ thường, tham chiếu và vector. Xem [README chung](../README.md).
 
-## 1. Yêu cầu
+## 1. Môi trường
 
-GCC hoặc MinGW-w64 hỗ trợ C++17; không cần thư viện ngoài.
+GCC hoặc MinGW-w64 hỗ trợ C++17. Không cần thư viện ngoài.
 
 ## 2. Cách chạy
 
-**Windows (PowerShell), từ thư mục gốc dự án:**
+**Windows — PowerShell, từ thư mục gốc repository:**
 
 ```powershell
 cd Cpp
@@ -18,7 +18,7 @@ g++ -std=c++17 -Wall -Wextra (Get-ChildItem -Name *.cpp) -o build/QuanLy.exe
 .\build\QuanLy.exe
 ```
 
-**Linux/macOS, với trình biên dịch g++ hỗ trợ C++17:**
+**Linux/macOS:**
 
 ```bash
 cd Cpp
@@ -27,19 +27,20 @@ g++ -std=c++17 -Wall -Wextra *.cpp -o build/quanly
 ./build/quanly
 ```
 
-Nếu đã ở thư mục `Cpp`, bỏ qua lệnh `cd Cpp`. Chạy chương trình từ thư mục này để đọc đúng CSV, dù tệp thực thi nằm trong `build/`. Không commit thư mục build.
+Chạy tại thư mục `Cpp` để tìm đúng CSV. Không commit thư mục `build/`.
 
 ## 3. Đặc điểm triển khai
 
-- `Program.cpp` chứa `main()`; các lớp tách khai báo `.h` và định nghĩa `.cpp`.
-- `DanhSach<T>` lưu `vector<T*>` và sở hữu các đối tượng đã thêm. Hàm hủy giải phóng đối tượng do danh sách sở hữu. Không sao chép danh sách sở hữu con trỏ.
-- `PhongKham` quản lý ba danh sách tĩnh. Getter trả về tham chiếu const để tránh sao chép.
-- `PhieuKham` mượn con trỏ bệnh nhân/bác sĩ và sở hữu đơn thuốc; chi tiết đơn thuốc chỉ mượn con trỏ thuốc, lưu đơn giá riêng. Không xóa đối tượng được mượn trong hàm hủy.
-- `DonThuoc` sử dụng nạp chồng toán tử `*`. `dynamic_cast` dùng để xác định kiểu đối tượng con.
-- `DuLieu` dùng `ifstream`, `ofstream` và `vector` để đọc/ghi CSV; `TaoDong()` nối cột, `SoThanhChuoi()` giữ độ chính xác số thực.
+- `Program.cpp` chứa hàm `main()`; các lớp được tách phần khai báo `.h` và định nghĩa `.cpp`.
+- `Nguoi` và `IHienThi` có phương thức thuần ảo; lớp con ghi đè phương thức. `dynamic_cast` kiểm tra kiểu đối tượng con một cách an toàn.
+- `DanhSach<T>` dùng `vector<T*>`, sở hữu và giải phóng các phần tử đã thêm. Không sao chép danh sách sở hữu con trỏ.
+- `PhongKham` quản lý ba danh sách tĩnh; getter trả về tham chiếu const để không sao chép danh sách.
+- `PhieuKham` mượn con trỏ bệnh nhân và bác sĩ, sở hữu đơn thuốc; `ChiTietDonThuoc` mượn con trỏ thuốc và giữ đơn giá riêng. Hàm hủy chỉ xóa đối tượng được sở hữu.
+- Các phương thức của `Input`, `DuLieu` và `PhongKham` được khai báo tĩnh. Có thể gọi trực tiếp bằng `Input::NhapChuoi()`, `DuLieu::DocDuLieu()`.
+- `DonThuoc` nạp chồng toán tử `*` để thêm chi tiết; `Nguoi::CanCot()` hỗ trợ căn cột khi in chuỗi UTF-8.
 
-## 4. Dữ liệu và kiểm thử
+## 4. Dữ liệu
 
-Ba file `data_nguoi.csv`, `data_thuoc.csv`, `data_phieu_kham.csv` nằm cạnh mã nguồn. Ghi trực tiếp UTF-8 có BOM, dòng CRLF; khi nhập đọc phải giữ các cột rỗng cuối dòng.
+`DuLieu` dùng `ifstream` và `ofstream` để đọc/ghi CSV, `TaoDong()` nối cột, `SoThanhChuoi()` giữ độ chính xác số thực. File được ghi trực tiếp UTF-8 có BOM, mỗi dòng kết thúc bằng CRLF. Khi đọc, giữ các cột rỗng cuối dòng.
 
-Đã biên dịch bằng GCC C++17 với `-Wall -Wextra -Wpedantic` không có cảnh báo và chạy thử các luồng chính gồm thêm bệnh nhân, chặn mã trùng, cập nhật phí khám, thêm thuốc, lập phiếu có đơn thuốc và đọc dữ liệu sau khi chạy lại.
+Bộ kiểm tra chức năng chung nằm tại [README gốc](../README.md#6-kiểm-thử).

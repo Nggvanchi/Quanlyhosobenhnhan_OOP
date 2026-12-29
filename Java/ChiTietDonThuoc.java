@@ -58,11 +58,11 @@ public class ChiTietDonThuoc implements IHienThi {
         this.setDonGia(donGia);
     }
 
-    public void Nhap(Input input, Thuoc thuoc) {
+    public void Nhap(Thuoc thuoc) {
         this.setThuoc(thuoc);
-        this.setSoLuong(input.NhapSoNguyenDuong("Nhap so luong: "));
-        this.setLieuDung(input.NhapChuoi("Nhap", "lieu dung"));
-        this.setCachDung(input.NhapChuoi("Nhap", "cach dung"));
+        this.setSoLuong(Input.NhapSoNguyenDuong("Nhap so luong: "));
+        this.setLieuDung(Input.NhapChuoi("Nhap", "lieu dung"));
+        this.setCachDung(Input.NhapChuoi("Nhap", "cach dung"));
         this.setDonGia(this.getThuoc().getDonGia());
     }
 

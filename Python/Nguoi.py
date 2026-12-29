@@ -48,13 +48,12 @@ class Nguoi(IHienThi, ABC):
         self._sDiaChi = value
 
     def NhapThongTin(self):
-        input = Input()
-        self.setMa(input.NhapChuoi("Nhap", "ma"))
-        self.setHoTen(input.NhapChuoi("Nhap", "ho ten"))
-        self.setNgaySinh(input.NhapNgay("Nhap ngay sinh"))
-        self.setGioiTinh(input.NhapChuoi("Nhap", "gioi tinh"))
-        self.setSoDienThoai(input.NhapChuoi("Nhap", "so dien thoai"))
-        self.setDiaChi(input.NhapChuoi("Nhap", "dia chi"))
+        self.setMa(Input.NhapChuoi("Nhap", "ma"))
+        self.setHoTen(Input.NhapChuoi("Nhap", "ho ten"))
+        self.setNgaySinh(Input.NhapNgay("Nhap ngay sinh"))
+        self.setGioiTinh(Input.NhapChuoi("Nhap", "gioi tinh"))
+        self.setSoDienThoai(Input.NhapChuoi("Nhap", "so dien thoai"))
+        self.setDiaChi(Input.NhapChuoi("Nhap", "dia chi"))
 
     def HienThiThongTin(self):
         print("Ma: " + self.getMa())
@@ -66,9 +65,9 @@ class Nguoi(IHienThi, ABC):
 
     def HienThiThongTinDong(self, loaiNguoi):
         print(
-            f"{self.getMa():<7} | "
-            f"{loaiNguoi:<11} | "
-            f"{self.getHoTen():<20} | "
+            f"{self.getMa():<5} | "
+            f"{loaiNguoi:<8} | "
+            f"{self.getHoTen():<17} | "
             f"{self.getNgaySinh():<10} | "
             f"{self.getGioiTinh():<9} | "
             f"{self.getSoDienThoai():<12} | "

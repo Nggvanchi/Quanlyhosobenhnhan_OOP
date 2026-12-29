@@ -75,15 +75,15 @@ class PhieuKham(IHienThi):
     def setChiPhi(self, value):
         self._dChiPhi = value
 
-    def Nhap(self, input, benhNhan, bacSi):
+    def Nhap(self, benhNhan, bacSi):
         self.setBenhNhan(benhNhan)
         self.setBacSi(bacSi)
-        self.setMaPhieuKham(input.NhapChuoi("Nhap ma", "phieu kham"))
-        self.setNgayKham(input.NhapNgay("Nhap ngay kham"))
-        self.setTrieuChung(input.NhapChuoi("Nhap", "trieu chung"))
-        self.setChuanDoan(input.NhapChuoi("Nhap", "chuan doan"))
-        self.setKetLuan(input.NhapChuoi("Nhap", "ket luan"))
-        self.setChiPhi(input.NhapSoThucDuong("Nhap chi phi kham chua benh: "))
+        self.setMaPhieuKham(Input.NhapChuoi("Nhap ma", "phieu kham"))
+        self.setNgayKham(Input.NhapNgay("Nhap ngay kham"))
+        self.setTrieuChung(Input.NhapChuoi("Nhap", "trieu chung"))
+        self.setChuanDoan(Input.NhapChuoi("Nhap", "chuan doan"))
+        self.setKetLuan(Input.NhapChuoi("Nhap", "ket luan"))
+        self.setChiPhi(Input.NhapSoThucDuong("Nhap chi phi kham chua benh: "))
 
     def LapDonThuoc(self, donThuoc):
         self.setDonThuoc(donThuoc)

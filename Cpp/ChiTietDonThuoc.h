@@ -30,7 +30,7 @@ public:
     ChiTietDonThuoc();
     ChiTietDonThuoc(Thuoc* thuoc, int soLuong, string lieuDung, string cachDung, double donGia);
     ~ChiTietDonThuoc() override;
-    void Nhap(Input& input, Thuoc* thuoc);
+    void Nhap(Thuoc* thuoc);
     double TinhThanhTien();
     void HienThi() override;
 };

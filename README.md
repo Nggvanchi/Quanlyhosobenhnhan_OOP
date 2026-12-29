@@ -2,23 +2,23 @@
 
 Đồ án môn Lập trình hướng đối tượng (OOP) — Trường Đại học Công nghệ Kỹ thuật Thành phố Hồ Chí Minh.
 
-Ứng dụng Console hỗ trợ quản lý người, thuốc, phiếu khám và đơn thuốc trong phòng khám. Đồ án được triển khai bằng bốn ngôn ngữ với cùng mô hình lớp và cấu trúc CSV.
+Ứng dụng Console mô phỏng hoạt động quản lý bệnh nhân, bác sĩ, điều dưỡng, danh mục thuốc, phiếu khám và đơn thuốc trong phòng khám. Đồ án được triển khai bằng C#, C++, Java và Python với mô hình lớp, chức năng và cấu trúc dữ liệu chung.
 
 ## Thành viên
 
 - Nguyễn Văn Chí
 - Trần Ngọc Bền
 
-## 1. Cấu trúc dự án và cách chạy
+## 1. Cấu trúc dự án
 
-| Phiên bản | Môi trường | Hướng dẫn |
-| --- | --- | --- |
-| C# | .NET SDK 10 | [CSharp/README.md](CSharp/README.md) |
-| C++ | GCC/MinGW-w64, C++17 | [Cpp/README.md](Cpp/README.md) |
-| Java | JDK 21 | [Java/README.md](Java/README.md) |
-| Python | Python 3.12 | [Python/README.md](Python/README.md) |
+| Thư mục | Ngôn ngữ | Môi trường đề xuất | Hướng dẫn |
+| --- | --- | --- | --- |
+| `CSharp/` | C# | .NET SDK 10 | [README C#](CSharp/README.md) |
+| `Cpp/` | C++ | GCC/MinGW-w64, C++17 | [README C++](Cpp/README.md) |
+| `Java/` | Java | JDK 21 | [README Java](Java/README.md) |
+| `Python/` | Python | Python 3.12 | [README Python](Python/README.md) |
 
-Mỗi thư mục chứa mã nguồn và ba tệp CSV riêng. Mở terminal tại thư mục của ngôn ngữ cần chạy để chương trình tìm đúng dữ liệu. Không cần cài thư viện bên ngoài.
+Mỗi phiên bản có mã nguồn và ba tệp CSV riêng. Mở terminal tại thư mục của ngôn ngữ cần chạy. Không cần cài thư viện bên ngoài.
 
 ## 2. Chức năng
 
@@ -29,77 +29,80 @@ Mỗi thư mục chứa mã nguồn và ba tệp CSV riêng. Mở terminal tại
 | 3 | Thêm điều dưỡng |
 | 4 | Tìm kiếm người theo mã |
 | 5 | Hiển thị tất cả người |
-| 6 | Hiển thị danh sách theo loại |
-| 7 | Cập nhật thông tin bệnh nhân, phí khám hoặc ca trực |
+| 6 | Hiển thị danh sách theo loại: bệnh nhân, bác sĩ hoặc điều dưỡng |
+| 7 | Cập nhật thông tin bệnh nhân, phí khám bác sĩ hoặc ca trực điều dưỡng |
 | 8 | Thêm thuốc |
 | 9 | Hiển thị danh mục thuốc |
 | 10 | Lập phiếu khám và đơn thuốc |
 | 11 | Xem lịch sử khám theo mã bệnh nhân |
-| 0 | Thoát |
+| 0 | Thoát chương trình |
 
 ## 3. Mô hình lớp
 
 | Lớp | Trách nhiệm |
 | --- | --- |
-| `Nguoi` | Lớp trừu tượng chứa thông tin chung của người |
+| `Nguoi` | Lớp trừu tượng quản lý thông tin chung |
 | `BenhNhan` | Tiền sử bệnh, nhóm máu, số BHYT |
-| `BacSi` | Chuyên khoa, kinh nghiệm, phí khám |
-| `DieuDuong` | Khoa, ca trực, kinh nghiệm |
+| `BacSi` | Chuyên khoa, số năm kinh nghiệm, phí khám |
+| `DieuDuong` | Khoa, ca trực, số năm kinh nghiệm |
 | `Thuoc` | Mã, tên, đơn vị tính, đơn giá, công dụng |
 | `ChiTietDonThuoc` | Thuốc, số lượng, liều dùng, cách dùng và đơn giá lúc kê |
-| `DonThuoc` | Danh sách chi tiết thuốc và tổng tiền thuốc |
+| `DonThuoc` | Danh sách chi tiết thuốc, tổng tiền thuốc |
 | `PhieuKham` | Bệnh nhân, bác sĩ, ngày khám, triệu chứng, chẩn đoán, kết luận, chi phí và đơn thuốc |
-| `DanhSach` | Danh sách tổng quát: thêm, xóa, tìm kiếm, lấy phần tử, hiển thị |
-| `PhongKham` | Quản lý danh sách người, thuốc, phiếu khám và xử lý nghiệp vụ |
+| `DanhSach` | Danh sách tổng quát; thêm, xóa, tìm kiếm, truy cập và hiển thị phần tử |
+| `PhongKham` | Quản lý ba danh sách và xử lý nghiệp vụ của phòng khám |
 | `IHienThi` | Quy định phương thức hiển thị |
-| `Input` | Nhập và kiểm tra dữ liệu |
-| `DuLieu` | Đọc và ghi dữ liệu CSV |
-| `Program` | Khởi động, hiển thị menu và điều phối các chức năng |
+| `Input` | Các phương thức tĩnh nhập và kiểm tra dữ liệu |
+| `DuLieu` | Các phương thức tĩnh đọc và ghi CSV |
+| `Program` | Khởi động, hiển thị menu và điều phối chức năng |
 
-**Các kỹ thuật OOP:** đóng gói thông qua getter/setter hoặc property; kế thừa giữa `Nguoi` và ba lớp con; trừu tượng, đa hình qua `Nguoi` và `IHienThi`; Generic/Template cho `DanhSach`; thành viên tĩnh trong `PhongKham` và `DuLieu`. C#, C++ và Python nạp chồng toán tử `*` để thêm chi tiết đơn thuốc, còn Java gọi `ThemThuoc()`.
+### Kỹ thuật lập trình hướng đối tượng
+
+- Đóng gói: thuộc tính được truy cập qua property hoặc getter/setter.
+- Kế thừa: `BenhNhan`, `BacSi` và `DieuDuong` kế thừa `Nguoi`.
+- Trừu tượng và đa hình: lớp trừu tượng `Nguoi`, giao diện hoặc lớp trừu tượng `IHienThi`, ghi đè phương thức hiển thị.
+- Danh sách tổng quát: Generic trong C#, Java và Python; Template trong C++.
+- Thành viên tĩnh: `Input`, `DuLieu` và `PhongKham`.
+- Nạp chồng toán tử: C#, C++ và Python dùng toán tử `*` để thêm chi tiết vào đơn thuốc; Java dùng `ThemThuoc()`.
+- Quản lý vòng đời đối tượng: C++ dùng hàm hủy và giải phóng con trỏ sở hữu; C#, Java và Python dùng cơ chế quản lý bộ nhớ của ngôn ngữ.
 
 ## 4. Dữ liệu CSV
 
-Dữ liệu mẫu ban đầu giống nhau ở cả bốn phiên bản.
+Bộ dữ liệu mẫu ban đầu giống nhau giữa bốn phiên bản.
 
-| Tệp | Nội dung | Số bản ghi |
-| --- | --- | ---: |
-| `data_nguoi.csv` | 36 bệnh nhân, 12 bác sĩ, 12 điều dưỡng | 60 |
-| `data_thuoc.csv` | Danh mục thuốc | 12 |
-| `data_phieu_kham.csv` | 20 phiếu khám và 25 chi tiết đơn thuốc | 45 |
+| Tệp | Số cột | Nội dung ban đầu | Số bản ghi |
+| --- | ---: | --- | ---: |
+| `data_nguoi.csv` | 15 | 36 bệnh nhân, 12 bác sĩ, 12 điều dưỡng | 60 |
+| `data_thuoc.csv` | 5 | Danh mục thuốc | 12 |
+| `data_phieu_kham.csv` | 14 | 20 phiếu khám, 25 chi tiết thuốc | 45 |
 
-- Phân cách cột bằng dấu chấm phẩy (`;`), có dòng tiêu đề.
-- Dòng `PHIEU_KHAM` phải đứng trước các dòng `CHI_TIET` tương ứng; các mã tham chiếu phải tồn tại. Mỗi bản ghi giữ đủ số cột, kể cả cột rỗng.
-- Chi tiết đơn thuốc lưu đơn giá tại thời điểm lập đơn, không lấy lại đơn giá hiện tại khi đọc CSV.
-- C#, C++ và Python ghi UTF-8 có BOM; Java ghi UTF-8 không BOM. Cả bốn bản có thể đọc bộ dữ liệu mẫu được cung cấp.
-- File của mỗi ngôn ngữ độc lập, không tự đồng bộ. Chương trình ghi đè trực tiếp file dữ liệu sau khi thao tác thành công; lỗi ghi có thể làm dữ liệu lưu trên đĩa không đầy đủ.
+- Tệp sử dụng UTF-8, dấu chấm phẩy (`;`) phân cách cột và dòng đầu là tiêu đề.
+- Giữ đủ số cột, kể cả ô trống; không thêm dấu chấm phẩy hoặc xuống dòng vào một giá trị.
+- Trong `data_phieu_kham.csv`, dòng `PHIEU_KHAM` phải xuất hiện trước các dòng `CHI_TIET` tương ứng. Mã bệnh nhân, bác sĩ, thuốc và phiếu khám được tham chiếu phải tồn tại.
+- Chi tiết đơn thuốc lưu đơn giá tại thời điểm kê, độc lập với đơn giá trong danh mục thuốc.
+- Nhập số thập phân bằng dấu chấm; nếu chạy C# cần sử dụng thiết lập vùng tương ứng.
+- Mỗi ngôn ngữ có bộ CSV độc lập. Sau khi thao tác thành công, chương trình ghi đè tệp liên quan từ danh sách hiện tại; không tự đồng bộ giữa các thư mục. Hãy sao lưu trước khi thử nghiệm.
 
 ## 5. Luồng hoạt động
 
-1. `Program` gọi `DuLieu.DocDuLieu()` (C++: `DuLieu::DocDuLieu()`) để đọc người, thuốc rồi phiếu khám và chi tiết đơn thuốc.
-2. Người dùng chọn chức năng; `Input` kiểm tra dữ liệu, `PhongKham` xử lý nghiệp vụ.
-3. Khi lập phiếu khám, chương trình tìm bệnh nhân và bác sĩ theo mã rồi truyền hai đối tượng vào `PhieuKham.Nhap(input, benhNhan, bacSi)`.
-4. Chi phí tổng cộng bằng chi phí khám cộng tổng tiền thuốc. Thành tiền mỗi chi tiết bằng số lượng nhân đơn giá đã lưu.
-5. Sau thao tác thành công, chương trình gọi `GhiDataNguoi()`, `GhiDataThuoc()` hoặc `GhiDataPhieuKham()` tương ứng.
+1. `Program` gọi `DuLieu.DocDuLieu()` (C++ dùng `::`) để đọc người, thuốc và phiếu khám.
+2. Các lớp nghiệp vụ gọi trực tiếp phương thức tĩnh của `Input` để nhập và kiểm tra dữ liệu.
+3. `PhongKham` tìm kiếm, kiểm tra và cập nhật các danh sách trong bộ nhớ.
+4. Khi lập phiếu khám, hệ thống tìm bệnh nhân và bác sĩ rồi truyền hai đối tượng vào `PhieuKham.Nhap(benhNhan, bacSi)`. Nếu có kê thuốc, chương trình lập `DonThuoc` và thêm các `ChiTietDonThuoc` bằng mã thuốc đã tồn tại.
+5. Thành tiền một chi tiết = số lượng × đơn giá. Tổng chi phí = chi phí khám + tổng tiền thuốc.
+6. `DuLieu` ghi lại CSV tương ứng sau khi nghiệp vụ thành công. Thông tin đã lưu sẽ được đọc khi mở chương trình lần tiếp theo.
 
 ## 6. Kiểm thử
 
-Thực hiện trên **bản sao** dữ liệu để tránh làm thay đổi bộ CSV ban đầu.
+Nên thử trên bản sao của ba tệp dữ liệu.
 
-- [ ] Chọn 5 và 6 để xem danh sách chung và theo loại; chọn 4 để tìm mã `BN001`.
-- [ ] Thêm người mới và thử thêm lại cùng mã để kiểm tra từ chối mã trùng.
-- [ ] Chọn 7 để thử cập nhật thông tin.
-- [ ] Thêm thuốc bằng mục 8, sau đó kiểm tra bằng mục 9.
-- [ ] Lập phiếu khám bằng mục 10; trường hợp không kê thuốc nhập số dòng thuốc bằng 0.
-- [ ] Thử lập đơn có thuốc, kiểm tra đơn giá, số lượng và tổng chi phí.
-- [ ] Chọn 11 để xem lịch sử khám, thoát rồi chạy lại để kiểm tra dữ liệu đã lưu.
-
-### Kết quả rà soát bản nguồn hiện tại
-
-C++17, Java 21 và Python 3.12 đã qua kiểm tra khởi động, danh sách, tìm kiếm/lịch sử, thêm bệnh nhân (bao gồm từ chối mã trùng), cập nhật phí khám nguyên, thêm thuốc, lập phiếu có đơn thuốc và đọc lại sau khi thoát. Java có cảnh báo phân tích tĩnh `this-escape` ở constructor gọi setter; không chặn biên dịch. C# được rà soát tĩnh, cần kiểm tra build và chạy trên máy có .NET SDK 10.
-
-Java và Python hiện chỉ nhận số nguyên tại mục cập nhật phí khám mặc dù thuộc tính phí khám là số thực. Bộ kiểm tra ngày của các bản hiện chưa loại trừ năm 0000. Với C# cần thiết lập vùng dùng dấu chấm thập phân khi đọc/ghi số thực.
+- Xem danh sách chung, danh sách theo loại và tìm kiếm theo mã.
+- Thêm người, thêm thuốc; thử thêm trùng mã trong cùng loại.
+- Cập nhật thông tin bệnh nhân, phí khám (kể cả số thập phân), ca trực điều dưỡng.
+- Lập phiếu có thuốc và không có thuốc; đối chiếu tổng chi phí.
+- Kiểm tra ngày sai, số không hợp lệ và mã tham chiếu không tồn tại.
+- Thoát, mở lại và kiểm tra dữ liệu đã lưu.
 
 ## 7. Phạm vi
 
-Đây là đồ án học tập sử dụng Console và CSV, không phải hệ thống y tế triển khai thực tế. Chỉ sử dụng dữ liệu giả lập; kiểm tra lại dữ liệu trước khi đưa mã nguồn lên repository công khai.
+Đây là đồ án học tập sử dụng Console và CSV, không phải phần mềm y tế triển khai thực tế. Chỉ sử dụng dữ liệu giả lập và không đưa hồ sơ bệnh nhân thật lên repository.

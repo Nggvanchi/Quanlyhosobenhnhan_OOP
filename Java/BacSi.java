@@ -42,10 +42,9 @@ public class BacSi extends Nguoi {
     @Override
     public void Nhap() {
         this.NhapThongTin();
-        Input input = new Input();
-        this.setChuyenKhoa(input.NhapChuoi("Nhap", "chuyen khoa"));
-        this.setSoNamKinhNghiem(input.NhapSoNguyenDuong("Nhap so nam kinh nghiem: "));
-        this.setPhiKham(input.NhapSoThucDuong("Nhap phi kham (VND): "));
+        this.setChuyenKhoa(Input.NhapChuoi("Nhap", "chuyen khoa"));
+        this.setSoNamKinhNghiem(Input.NhapSoNguyenDuong("Nhap so nam kinh nghiem: "));
+        this.setPhiKham(Input.NhapSoThucDuong("Nhap phi kham (VND): "));
     }
 
     @Override

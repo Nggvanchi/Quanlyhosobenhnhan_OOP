@@ -7,14 +7,13 @@ using namespace std;
 
 class Input {
 private:
-    string DocDong();
+    static string DocDong();
 public:
     static char DELIMITER;
-    ~Input();
-    string NhapChuoi(string thongBao, string doiTuong);
-    int NhapSoNguyen(string thongBao);
-    int NhapSoNguyenDuong(string thongBao);
-    double NhapSoThuc(string thongBao);
-    double NhapSoThucDuong(string thongBao);
-    string NhapNgay(string thongBao);
+    static string NhapChuoi(string thongBao, string doiTuong);
+    static int NhapSoNguyen(string thongBao);
+    static int NhapSoNguyenDuong(string thongBao);
+    static double NhapSoThuc(string thongBao);
+    static double NhapSoThucDuong(string thongBao);
+    static string NhapNgay(string thongBao);
 };

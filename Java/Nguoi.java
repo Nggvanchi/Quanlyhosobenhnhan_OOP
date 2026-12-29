@@ -69,13 +69,12 @@ public abstract class Nguoi implements IHienThi {
     }
 
     protected void NhapThongTin() {
-        Input input = new Input();
-        this.setMa(input.NhapChuoi("Nhap", "ma"));
-        this.setHoTen(input.NhapChuoi("Nhap", "ho ten"));
-        this.setNgaySinh(input.NhapNgay("Nhap ngay sinh"));
-        this.setGioiTinh(input.NhapChuoi("Nhap", "gioi tinh"));
-        this.setSoDienThoai(input.NhapChuoi("Nhap", "so dien thoai"));
-        this.setDiaChi(input.NhapChuoi("Nhap", "dia chi"));
+        this.setMa(Input.NhapChuoi("Nhap", "ma"));
+        this.setHoTen(Input.NhapChuoi("Nhap", "ho ten"));
+        this.setNgaySinh(Input.NhapNgay("Nhap ngay sinh"));
+        this.setGioiTinh(Input.NhapChuoi("Nhap", "gioi tinh"));
+        this.setSoDienThoai(Input.NhapChuoi("Nhap", "so dien thoai"));
+        this.setDiaChi(Input.NhapChuoi("Nhap", "dia chi"));
     }
 
     protected void HienThiThongTin() {
@@ -88,15 +87,9 @@ public abstract class Nguoi implements IHienThi {
     }
 
     protected void HienThiThongTinDong(String loaiNguoi) {
-        System.out.printf("%-7s | %-11s | %-20s | %-10s | %-9s | %-12s | %-35s | ",
-                        this.getMa(),
-                        loaiNguoi,
-                        this.getHoTen(),
-                        this.getNgaySinh(),
-                        this.getGioiTinh(),
-                        this.getSoDienThoai(),
-                        this.getDiaChi());
-                }
+        System.out.printf("%-5s | %-8s | %-17s | %-10s | %-9s | %-12s | %-35s | ", this.getMa(), loaiNguoi, 
+                          this.getHoTen(), this.getNgaySinh(), this.getGioiTinh(), this.getSoDienThoai(), this.getDiaChi());
+    }
 
     public abstract void HienThiDong();
 

@@ -1,14 +1,15 @@
 #include "Input.h"
+#include <cstdlib>
 
 using namespace std;
 
 char Input::DELIMITER = '/';
-
-Input::~Input(){}
 string Input::DocDong(){
     string s;
-    if (!getline(cin, s))
-        throw runtime_error("Khong con du lieu nhap.");
+    if (!getline(cin, s)){
+        cout << "Khong con du lieu nhap." << endl;
+        exit(0);
+    }
     return s;
 }
 string Input::NhapChuoi(string thongBao, string doiTuong){
@@ -75,8 +76,7 @@ string Input::NhapNgay(string thongBao){
         }
         for (int i = 0; i < (int)s.length(); i++){
             if (i != 2 && i != 5)
-                if (s[i] < '0' || s[i] > '9')
-                    ok = false;
+                if (s[i] < '0' || s[i] > '9') ok = false;
         }
         if (!ok){
             cout << "Vui long nhap lai!" << endl;
@@ -87,7 +87,7 @@ string Input::NhapNgay(string thongBao){
         int year = stoi(s.substr(6, 4));
         int days[] = {0, 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
         if (year % 400 == 0 || (year % 4 == 0 && year % 100 != 0)) days[2] = 29;
-        if (month < 1 || month > 12) ok = false;
+        if (year < 1 || month < 1 || month > 12) ok = false;
         else if (day < 1 || day > days[month]) ok = false;
         if (ok) return s;
         cout << "Vui long nhap lai!" << endl;

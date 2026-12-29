@@ -54,13 +54,13 @@ public class Thuoc implements IHienThi
         this.setDonGia(donGia);
         this.setCongDung(congDung);
     }
-    public void Nhap(Input input)
+    public void Nhap()
     {
-        this.setMaThuoc(input.NhapChuoi("Nhap ma", "thuoc"));
-        this.setTenThuoc(input.NhapChuoi("Nhap ten", "thuoc"));
-        this.setDonViTinh(input.NhapChuoi("Nhap don vi tinh", ""));
-        this.setDonGia(input.NhapSoThucDuong("Nhap don gia: "));
-        this.setCongDung(input.NhapChuoi("Nhap cong dung cua thuoc", this.getTenThuoc()));
+        this.setMaThuoc(Input.NhapChuoi("Nhap ma", "thuoc"));
+        this.setTenThuoc(Input.NhapChuoi("Nhap ten", "thuoc"));
+        this.setDonViTinh(Input.NhapChuoi("Nhap don vi tinh", ""));
+        this.setDonGia(Input.NhapSoThucDuong("Nhap don gia: "));
+        this.setCongDung(Input.NhapChuoi("Nhap cong dung cua thuoc", this.getTenThuoc()));
     }
     @Override
     public void HienThi()

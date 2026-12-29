@@ -29,10 +29,9 @@ class BacSi(Nguoi):
 
     def Nhap(self):
         self.NhapThongTin()
-        input = Input()
-        self.setChuyenKhoa(input.NhapChuoi("Nhap", "chuyen khoa"))
-        self.setSoNamKinhNghiem(input.NhapSoNguyenDuong("Nhap so nam kinh nghiem: "))
-        self.setPhiKham(input.NhapSoThucDuong("Nhap phi kham (VND): "))
+        self.setChuyenKhoa(Input.NhapChuoi("Nhap", "chuyen khoa"))
+        self.setSoNamKinhNghiem(Input.NhapSoNguyenDuong("Nhap so nam kinh nghiem: "))
+        self.setPhiKham(Input.NhapSoThucDuong("Nhap phi kham (VND): "))
 
     def HienThiDong(self):
         self.HienThiThongTinDong("Bac si")

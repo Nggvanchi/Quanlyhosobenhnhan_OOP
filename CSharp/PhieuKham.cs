@@ -72,16 +72,16 @@ namespace QuanLyHoSoBenhNhan
             this.KetLuan = ketLuan;
             this.ChiPhi = chiPhi;
         }
-        public void Nhap(Input input, BenhNhan benhNhan, BacSi bacSi)
+        public void Nhap(BenhNhan benhNhan, BacSi bacSi)
         {
             this.BenhNhan = benhNhan;
             this.BacSi = bacSi;
-            this.MaPhieuKham = input.NhapChuoi("Nhap ma", "phieu kham");
-            this.NgayKham = input.NhapNgay("Nhap ngay kham");
-            this.TrieuChung = input.NhapChuoi("Nhap", "trieu chung");
-            this.ChuanDoan = input.NhapChuoi("Nhap", "chuan doan");
-            this.KetLuan = input.NhapChuoi("Nhap", "ket luan");
-            this.ChiPhi = input.NhapSoThucDuong("Nhap chi phi kham chua benh: ");
+            this.MaPhieuKham = Input.NhapChuoi("Nhap ma", "phieu kham");
+            this.NgayKham = Input.NhapNgay("Nhap ngay kham");
+            this.TrieuChung = Input.NhapChuoi("Nhap", "trieu chung");
+            this.ChuanDoan = Input.NhapChuoi("Nhap", "chuan doan");
+            this.KetLuan = Input.NhapChuoi("Nhap", "ket luan");
+            this.ChiPhi = Input.NhapSoThucDuong("Nhap chi phi kham chua benh: ");
         }
         public void LapDonThuoc(DonThuoc donThuoc)
         {

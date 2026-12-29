@@ -1,12 +1,10 @@
 using System;
 using System.Text;
-using QuanLyHoSoBenhNhan;
 
-namespace QuanLySanPham
+namespace QuanLyHoSoBenhNhan
 {
     class Program
     {
-        static Input input = new Input();
         static void Main(string[] args)
         {
             try
@@ -21,7 +19,7 @@ namespace QuanLySanPham
             while(true)
             {
                 HienThiMenu();
-                int luachon = input.NhapSoNguyen("Nhap lua chon: ");
+                int luachon = Input.NhapSoNguyen("Nhap lua chon: ");
                 switch(luachon)
                 {
                     case 0: return;
@@ -35,7 +33,7 @@ namespace QuanLySanPham
                     case 8: ThemThuoc(); break;
                     case 9: PhongKham.HienThiThuoc(); break;
                     case 10: LapPhieuKham(); break;
-                    case 11: PhongKham.XemLichSuKham(input.NhapChuoi("Nhap ma", "benh nhan")); break;
+                    case 11: PhongKham.XemLichSuKham(Input.NhapChuoi("Nhap ma", "benh nhan")); break;
                     default: Console.WriteLine("Vui long nhap lai!"); break;
                 }
                 Console.WriteLine();
@@ -59,7 +57,7 @@ namespace QuanLySanPham
         }
         static void TimKiemTheoMa()
         {
-            string ma = input.NhapChuoi("Nhap ma", "can tim");
+            string ma = Input.NhapChuoi("Nhap ma", "can tim");
             bool timThay = false;
             for (int i = 0; i < PhongKham.DsNguoi.SoLuong(); i++)
             {
@@ -81,7 +79,7 @@ namespace QuanLySanPham
                 Console.WriteLine("2. Danh sach bac si");
                 Console.WriteLine("3. Danh sach dieu duong");
                 Console.WriteLine("0. Quay lai");
-                int luachon = input.NhapSoNguyen("Nhap lua chon: ");
+                int luachon = Input.NhapSoNguyen("Nhap lua chon: ");
                 switch (luachon)
                 {
                     case 0: return;
@@ -101,7 +99,7 @@ namespace QuanLySanPham
                 Console.WriteLine("2. Cap nhat phi kham bac si");
                 Console.WriteLine("3. Cap nhat ca truc dieu duong");
                 Console.WriteLine("0. Quay lai");
-                int choice = input.NhapSoNguyen("Nhap lua chon: ");
+                int choice = Input.NhapSoNguyen("Nhap lua chon: ");
                 switch (choice)
                 {
                     case 0: return;
@@ -124,7 +122,7 @@ namespace QuanLySanPham
         }
         static void CapNhatBenhNhan()
         {
-            string maBN = input.NhapChuoi("Nhap ma", "benh nhan can cap nhat");
+            string maBN = Input.NhapChuoi("Nhap ma", "benh nhan can cap nhat");
             BenhNhan thongTinMoi = new BenhNhan();
             thongTinMoi.Nhap();
             if (PhongKham.CapNhatBenhNhan(maBN, thongTinMoi))
@@ -145,13 +143,13 @@ namespace QuanLySanPham
         }
         static void CapNhatPhiKham()
         {
-            string maBS = input.NhapChuoi("Nhap ma", "bac si");
+            string maBS = Input.NhapChuoi("Nhap ma", "bac si");
             if (PhongKham.TimBacSi(maBS) == null)
             {
                 Console.WriteLine("Khong tim thay bac si!");
                 return;
             }
-            double phiKham = input.NhapSoThucDuong("Nhap phi kham moi (VND): ");
+            double phiKham = Input.NhapSoThucDuong("Nhap phi kham moi (VND): ");
             if (PhongKham.CapNhatPhiKham(maBS, phiKham))
             {
                 if (DuLieu.GhiDataNguoi()) Console.WriteLine("Cap nhat phi kham thanh cong!");
@@ -170,8 +168,8 @@ namespace QuanLySanPham
         }
         static void CapNhatCaTruc()
         {
-            string maDD = input.NhapChuoi("Nhap ma", "dieu duong");
-            string caTruc = input.NhapChuoi("Nhap", "ca truc moi");
+            string maDD = Input.NhapChuoi("Nhap ma", "dieu duong");
+            string caTruc = Input.NhapChuoi("Nhap", "ca truc moi");
             if (PhongKham.CapNhatCaTruc(maDD, caTruc))
             {
                 if (DuLieu.GhiDataNguoi()) Console.WriteLine("Cap nhat ca truc thanh cong!");
@@ -181,7 +179,7 @@ namespace QuanLySanPham
         static void ThemThuoc()
         {
             Thuoc thuoc = new Thuoc();
-            thuoc.Nhap(input);
+            thuoc.Nhap();
             if (PhongKham.ThemThuoc(thuoc))
             {
                 if (DuLieu.GhiDataThuoc()) Console.WriteLine("Them thuoc thanh cong!");
@@ -195,35 +193,35 @@ namespace QuanLySanPham
                 Console.WriteLine("Danh muc thuoc rong. Phieu kham se khong co don thuoc.");
                 return;
             }
-            int soLuong = input.NhapSoNguyen("Nhap so dong thuoc (0 neu khong ke): ");
+            int soLuong = Input.NhapSoNguyen("Nhap so dong thuoc (0 neu khong ke): ");
             if (soLuong == 0) return;
             DonThuoc donThuoc = new DonThuoc(phieuKham.MaPhieuKham, phieuKham.NgayKham);
             for (int i = 0; i < soLuong; i++)
             {
-                string maThuoc = input.NhapChuoi("Nhap ma", "thuoc");
+                string maThuoc = Input.NhapChuoi("Nhap ma", "thuoc");
                 Thuoc thuoc = PhongKham.TimThuoc(maThuoc);
                 while (thuoc == null)
                 {
                     Console.WriteLine("Khong tim thay thuoc! Vui long nhap lai.");
-                    maThuoc = input.NhapChuoi("Nhap ma", "thuoc");
+                    maThuoc = Input.NhapChuoi("Nhap ma", "thuoc");
                     thuoc = PhongKham.TimThuoc(maThuoc);
                 }
                 ChiTietDonThuoc chiTiet = new ChiTietDonThuoc();
-                chiTiet.Nhap(input, thuoc);
+                chiTiet.Nhap(thuoc);
                 donThuoc = (donThuoc * chiTiet)!;
             }
             phieuKham.LapDonThuoc(donThuoc);
         }
         static void LapPhieuKham()
         {
-            string maBenhNhan = input.NhapChuoi("Nhap ma", "benh nhan");
+            string maBenhNhan = Input.NhapChuoi("Nhap ma", "benh nhan");
             BenhNhan benhNhan = PhongKham.TimBenhNhan(maBenhNhan);
             if (benhNhan == null)
             {
                 Console.WriteLine("Khong tim thay benh nhan!");
                 return;
             }
-            string maBacSi = input.NhapChuoi("Nhap ma", "bac si");
+            string maBacSi = Input.NhapChuoi("Nhap ma", "bac si");
             BacSi bacSi = PhongKham.TimBacSi(maBacSi);
             if (bacSi == null)
             {
@@ -231,7 +229,7 @@ namespace QuanLySanPham
                 return;
             }
             PhieuKham phieuKham = new PhieuKham();
-            phieuKham.Nhap(input, benhNhan, bacSi);
+            phieuKham.Nhap(benhNhan, bacSi);
             if (PhongKham.TimPhieuKham(phieuKham.MaPhieuKham) != null)
             {
                 Console.WriteLine("Ma phieu kham da ton tai!");
