@@ -44,12 +44,12 @@ namespace QuanLyHoSoBenhNhan
             this.DonGia = donGia;
         }
         ~ChiTietDonThuoc(){}
-        public void Nhap(Input input, Thuoc thuoc)
+        public void Nhap(Thuoc thuoc)
         {
             this.Thuoc = thuoc;
-            this.SoLuong = input.NhapSoNguyenDuong("Nhap so luong: ");
-            this.LieuDung = input.NhapChuoi("Nhap", "lieu dung");
-            this.CachDung = input.NhapChuoi("Nhap", "cach dung");
+            this.SoLuong = Input.NhapSoNguyenDuong("Nhap so luong: ");
+            this.LieuDung = Input.NhapChuoi("Nhap", "lieu dung");
+            this.CachDung = Input.NhapChuoi("Nhap", "cach dung");
             this.DonGia = thuoc.DonGia;
         }
         public double TinhThanhTien()

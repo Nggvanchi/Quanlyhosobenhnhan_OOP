@@ -3,10 +3,10 @@ using System.Globalization;
 
 namespace QuanLyHoSoBenhNhan
 {
-    public class Input
+    public static class Input
     {
         public const char DELIMITER = '/';
-        public string NhapChuoi(string thongBao, string doiTuong)
+        public static string NhapChuoi(string thongBao, string doiTuong)
         {
             while (true)
             {
@@ -16,7 +16,7 @@ namespace QuanLyHoSoBenhNhan
                 Console.WriteLine("Nhap noi dung khac rong va khong chua dau cham phay (;).");
             }
         }
-        public int NhapSoNguyen(string thongBao)
+        public static int NhapSoNguyen(string thongBao)
         {
             while(true)
             {
@@ -30,7 +30,7 @@ namespace QuanLyHoSoBenhNhan
                 Console.WriteLine("Vui long nhap lai!");
             }
         }
-        public int NhapSoNguyenDuong(string thongBao)
+        public static int NhapSoNguyenDuong(string thongBao)
         {
             while (true)
             {
@@ -39,7 +39,7 @@ namespace QuanLyHoSoBenhNhan
                 Console.WriteLine("Vui long nhap lai!");
             }
         }
-        public double NhapSoThuc(string thongBao)
+        public static double NhapSoThuc(string thongBao)
         {
             while (true)
             {
@@ -58,7 +58,7 @@ namespace QuanLyHoSoBenhNhan
                 Console.WriteLine("Vui long nhap lai!");
             }
         }
-        public double NhapSoThucDuong(string thongBao)
+        public static double NhapSoThucDuong(string thongBao)
         {
             while (true)
             {
@@ -67,7 +67,7 @@ namespace QuanLyHoSoBenhNhan
                 Console.WriteLine("Vui long nhap lai!");
             }
         }
-        public string NhapNgay(string thongBao)
+        public static string NhapNgay(string thongBao)
         {
             while (true)
             {
@@ -81,8 +81,7 @@ namespace QuanLyHoSoBenhNhan
                 for (int i = 0; i < s.Length; i++)
                 {
                     if (i != 2 && i != 5)
-                        if (s[i] < '0' || s[i] > '9')
-                            ok = false;
+                        if (s[i] < '0' || s[i] > '9') ok = false;
                 }
                 if (!ok)
                 {
@@ -95,7 +94,7 @@ namespace QuanLyHoSoBenhNhan
                 int year = int.Parse(parts[2]);
                 int[] days = {0, 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
                 if (year % 400 == 0 || (year % 4 == 0 && year % 100 != 0)) days[2] = 29;
-                if (month < 1 || month > 12) ok = false;
+                if (year < 1 || month < 1 || month > 12) ok = false;
                 else if (day < 1 || day > days[month]) ok = false;
                 if (ok) return s;
                 Console.WriteLine("Vui long nhap lai!");

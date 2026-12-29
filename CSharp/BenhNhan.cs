@@ -34,10 +34,9 @@ namespace QuanLyHoSoBenhNhan
         public override void Nhap()
         {
             this.NhapThongTin();
-            Input input = new Input();
-            this.TienSuBenh = input.NhapChuoi("Nhap", "tien su benh");
-            this.NhomMau = input.NhapChuoi("Nhap", "nhom mau");
-            this.SoBHYT = input.NhapChuoi("Nhap", "so BHYT");
+            this.TienSuBenh = Input.NhapChuoi("Nhap", "tien su benh");
+            this.NhomMau = Input.NhapChuoi("Nhap", "nhom mau");
+            this.SoBHYT = Input.NhapChuoi("Nhap", "so BHYT");
         }
         public override void HienThiDong()
         {

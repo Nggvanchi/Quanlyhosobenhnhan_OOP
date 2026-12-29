@@ -1,16 +1,15 @@
 # Quản lý hồ sơ bệnh nhân — C#
 
-Phiên bản Console của đồ án OOP trên .NET 10. Các chức năng và dữ liệu được mô tả tại [README chung](../README.md).
+Phiên bản C# Console của đồ án OOP. Xem [README chung](../README.md) để biết chức năng, mô hình lớp và dữ liệu.
 
-## 1. Yêu cầu
+## 1. Môi trường
 
-- .NET SDK 10 (`net10.0` trong `CSharp.csproj`).
-- Terminal hoặc IDE hỗ trợ C#.
+- .NET SDK 10 (dự án `CSharp.csproj` nhắm tới `net10.0`).
 - Không cần NuGet package bên ngoài.
 
 ## 2. Cách chạy
 
-Từ thư mục gốc của dự án:
+Từ thư mục gốc repository:
 
 ```powershell
 cd CSharp
@@ -19,25 +18,22 @@ dotnet build
 dotnet run
 ```
 
-Nếu đã ở thư mục `CSharp`, bỏ qua lệnh `cd CSharp`. Phải chạy tại nơi có đủ ba tệp CSV. Không đưa thư mục sinh tự động `bin/` và `obj/` lên GitHub.
+Nếu đã ở thư mục `CSharp`, bỏ qua lệnh `cd CSharp`. Chạy tại thư mục này để đọc đúng ba tệp CSV. Không commit `bin/` và `obj/`.
 
 ## 3. Đặc điểm triển khai
 
-- `Program.cs`: điểm khởi động và menu.
+- `Program.cs`: phương thức `Main()` và menu.
 - Namespace: `QuanLyHoSoBenhNhan`.
-- `Nguoi` là lớp trừu tượng; các lớp con kế thừa và ghi đè phương thức.
-- Property `get/set` dùng để truy cập thuộc tính; `DanhSach<T>` sử dụng `List<T>`.
-- `PhongKham` và `DuLieu` là static class.
-- `DonThuoc` nạp chồng toán tử `*` để thêm chi tiết thuốc.
+- `Nguoi` là lớp trừu tượng, các lớp con ghi đè phương thức nhập/hiển thị; `IHienThi` là interface.
+- Đóng gói bằng property `get/set`; `DanhSach<T>` sử dụng `List<T>`.
+- `Input`, `PhongKham` và `DuLieu` là static class. Gọi trực tiếp `Input.NhapChuoi()`, `Input.NhapNgay()` hoặc các hàm nhập số, không tạo đối tượng Input.
+- Lập phiếu và chi tiết qua `Nhap(benhNhan, bacSi)`, `Nhap(thuoc)`; `DonThuoc` nạp chồng toán tử `*`.
+- Các lớp đối tượng có hàm hủy khai báo bằng `~TenLop()` theo thiết kế đồ án; việc thu hồi bộ nhớ do .NET quản lý.
 
-## 4. Đọc và ghi dữ liệu
+## 4. Dữ liệu
 
-| Tệp | Hàm ghi |
-| --- | --- |
-| `data_nguoi.csv` | `DuLieu.GhiDataNguoi()` |
-| `data_thuoc.csv` | `DuLieu.GhiDataThuoc()` |
-| `data_phieu_kham.csv` | `DuLieu.GhiDataPhieuKham()` |
+Đọc CSV bằng `File.ReadAllLines()`, ghi đè bằng `File.WriteAllLines()` với `UTF8Encoding(true)` (UTF-8 có BOM).
 
-Đọc bằng `File.ReadAllLines()`, ghi trực tiếp bằng `File.WriteAllLines()` với `UTF8Encoding(true)`. Thiết lập vùng của máy chạy cần sử dụng dấu chấm cho phần thập phân vì các hàm `double.Parse()` và `ToString()` dùng thiết lập vùng hiện tại.
+Các hàm `double.Parse()` và `ToString()` phụ thuộc thiết lập vùng nếu không chỉ định định dạng; cần chạy với dấu chấm thập phân để nhất quán với ba phiên bản còn lại. Chạy kiểm tra phí khám có phần thập phân và đối chiếu CSV sau khi lưu.
 
-Thử mục 5, 8, 10 và 11; thoát rồi chạy lại để kiểm tra dữ liệu lưu. Bản nguồn này đã được rà soát tĩnh nhưng chưa build/chạy trong môi trường .NET SDK 10.
+Bộ kiểm tra chức năng chung nằm tại [README gốc](../README.md#6-kiểm-thử).

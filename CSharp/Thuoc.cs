@@ -1,5 +1,4 @@
 ﻿using System;
-using QuanLySanPham;
 
 namespace QuanLyHoSoBenhNhan
 {
@@ -44,13 +43,13 @@ namespace QuanLyHoSoBenhNhan
             this.DonGia = donGia;
             this.CongDung = congDung;
         }
-        public void Nhap(Input input)
+        public void Nhap()
         {
-            this.MaThuoc = input.NhapChuoi("Nhap ma", "thuoc");
-            this.TenThuoc = input.NhapChuoi("Nhap ten", "thuoc");
-            this.DonViTinh = input.NhapChuoi("Nhap don vi tinh", "");
-            this.DonGia = input.NhapSoThucDuong("Nhap don gia: ");
-            this.CongDung = input.NhapChuoi("Nhap cong dung cua thuoc", this.TenThuoc);
+            this.MaThuoc = Input.NhapChuoi("Nhap ma", "thuoc");
+            this.TenThuoc = Input.NhapChuoi("Nhap ten", "thuoc");
+            this.DonViTinh = Input.NhapChuoi("Nhap don vi tinh", "");
+            this.DonGia = Input.NhapSoThucDuong("Nhap don gia: ");
+            this.CongDung = Input.NhapChuoi("Nhap cong dung cua thuoc", this.TenThuoc);
         }
         public void HienThi()
         {

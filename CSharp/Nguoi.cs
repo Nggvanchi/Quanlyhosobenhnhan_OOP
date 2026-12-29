@@ -54,13 +54,12 @@ namespace QuanLyHoSoBenhNhan
         ~Nguoi(){}
         protected void NhapThongTin()
         {
-            Input input = new Input();
-            this.Ma = input.NhapChuoi("Nhap", "ma");
-            this.HoTen = input.NhapChuoi("Nhap", "ho ten");
-            this.NgaySinh = input.NhapNgay("Nhap ngay sinh");
-            this.GioiTinh = input.NhapChuoi("Nhap", "gioi tinh");
-            this.SoDienThoai = input.NhapChuoi("Nhap", "so dien thoai");
-            this.DiaChi = input.NhapChuoi("Nhap", "dia chi");
+            this.Ma = Input.NhapChuoi("Nhap", "ma");
+            this.HoTen = Input.NhapChuoi("Nhap", "ho ten");
+            this.NgaySinh = Input.NhapNgay("Nhap ngay sinh");
+            this.GioiTinh = Input.NhapChuoi("Nhap", "gioi tinh");
+            this.SoDienThoai = Input.NhapChuoi("Nhap", "so dien thoai");
+            this.DiaChi = Input.NhapChuoi("Nhap", "dia chi");
         }
         protected void HienThiThongTin()
         {
