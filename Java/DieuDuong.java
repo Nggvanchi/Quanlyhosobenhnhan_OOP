@@ -1,7 +1,6 @@
 import java.util.Scanner;
 
 public class DieuDuong extends Nguoi {
-    static Input input = new Input();
     private String sKhoa = "";
     private String sCaTruc = "";
     private int iSoNamKinhNghiem = 0;
@@ -45,9 +44,9 @@ public class DieuDuong extends Nguoi {
     @Override
     public void Nhap() {
         this.NhapThongTin();
-        this.setKhoa(input.NhapChuoi("Nhap", "khoa"));
-        this.setCaTruc(input.NhapChuoi("Nhap", "ca truc"));
-        this.setSoNamKinhNghiem(input.NhapSoNguyen("Nhap so nam kinh nghiem: "));
+        this.setKhoa(Input.NhapChuoi("Nhap", "khoa"));
+        this.setCaTruc(Input.NhapChuoi("Nhap", "ca truc"));
+        this.setSoNamKinhNghiem(Input.NhapSoNguyen("Nhap so nam kinh nghiem: "));
     }
 
     @Override

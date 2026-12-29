@@ -1,6 +1,5 @@
 public class Program
 {
-    private static final Input input = new Input();
     public static void main(String[] args)
     {
         try
@@ -16,7 +15,7 @@ public class Program
         while(true)
         {
             HienThiMenu();
-            int choice = input.NhapSoNguyen("Nhap lua chon: ");
+            int choice = Input.NhapSoNguyen("Nhap lua chon: ");
             switch(choice)
             {
                 case 0: return;
@@ -30,7 +29,7 @@ public class Program
                 case 8: ThemThuoc(); break;
                 case 9: PhongKham.HienThiThuoc(); break;
                 case 10: LapPhieuKham(); break;
-                case 11: PhongKham.XemLichSuKham(input.NhapChuoi("Nhap ma", "benh nhan")); break;
+                case 11: PhongKham.XemLichSuKham(Input.NhapChuoi("Nhap ma", "benh nhan")); break;
                 default: System.out.println("Vui long nhap lai!"); break;
             }
             System.out.println();
@@ -54,7 +53,7 @@ public class Program
     }
     static void TimKiemTheoMa()
     {
-        String ma = input.NhapChuoi("Nhap ma", "can tim");
+        String ma = Input.NhapChuoi("Nhap ma", "can tim");
         boolean timThay = false;
         for (int i = 0; i < PhongKham.getDsNguoi().SoLuong(); i++)
         {
@@ -77,7 +76,7 @@ public class Program
             System.out.println("2. Danh sach bac si");
             System.out.println("3. Danh sach dieu duong");
             System.out.println("0. Quay lai");
-            int choice = input.NhapSoNguyen("Nhap lua chon: ");
+            int choice = Input.NhapSoNguyen("Nhap lua chon: ");
             switch (choice)
             {
                 case 0: return;
@@ -97,7 +96,7 @@ public class Program
             System.out.println("2. Cap nhat phi kham bac si");
             System.out.println("3. Cap nhat ca truc dieu duong");
             System.out.println("0. Quay lai");
-            int choice = input.NhapSoNguyen("Nhap lua chon: ");
+            int choice = Input.NhapSoNguyen("Nhap lua chon: ");
             switch (choice)
             {
                 case 0: return;
@@ -121,7 +120,7 @@ public class Program
     }
     static void CapNhatBenhNhan()
     {
-        String maBN = input.NhapChuoi("Nhap ma", "benh nhan can cap nhat");
+        String maBN = Input.NhapChuoi("Nhap ma", "benh nhan can cap nhat");
         BenhNhan thongTinMoi = new BenhNhan();
         thongTinMoi.Nhap();
         if (PhongKham.CapNhatBenhNhan(maBN, thongTinMoi))
@@ -144,13 +143,13 @@ public class Program
     }
     static void CapNhatPhiKham()
     {
-        String maBS = input.NhapChuoi("Nhap ma", "bac si");
+        String maBS = Input.NhapChuoi("Nhap ma", "bac si");
         if (PhongKham.TimBacSi(maBS) == null)
         {
             System.out.println("Khong tim thay bac si!");
             return;
         }
-        double phiKham = input.NhapSoThucDuong("Nhap phi kham moi (VND): ");
+        double phiKham = Input.NhapSoThucDuong("Nhap phi kham moi (VND): ");
         if (PhongKham.CapNhatPhiKham(maBS, phiKham))
         {
             if (DuLieu.GhiDataNguoi())
@@ -171,8 +170,8 @@ public class Program
     }
     static void CapNhatCaTruc()
     {
-        String maDD = input.NhapChuoi("Nhap ma", "dieu duong");
-        String caTruc = input.NhapChuoi("Nhap", "ca truc moi");
+        String maDD = Input.NhapChuoi("Nhap ma", "dieu duong");
+        String caTruc = Input.NhapChuoi("Nhap", "ca truc moi");
         if (PhongKham.CapNhatCaTruc(maDD, caTruc))
         {
             if (DuLieu.GhiDataNguoi())
@@ -183,7 +182,7 @@ public class Program
     static void ThemThuoc()
     {
         Thuoc thuoc = new Thuoc();
-        thuoc.Nhap(input);
+        thuoc.Nhap();
         if (PhongKham.ThemThuoc(thuoc))
         {
             if (DuLieu.GhiDataThuoc())
@@ -198,61 +197,55 @@ public class Program
             System.out.println("Danh muc thuoc rong. Phieu kham se khong co don thuoc.");
             return;
         }
-
-        int soLuong = input.NhapSoNguyen("Nhap so dong thuoc (0 neu khong ke): ");
+        int soLuong = Input.NhapSoNguyen("Nhap so dong thuoc (0 neu khong ke): ");
         if (soLuong == 0)
             return;
-
         DonThuoc donThuoc = new DonThuoc(phieuKham.getMaPhieuKham(), phieuKham.getNgayKham());
         for (int i = 0; i < soLuong; i++)
         {
-            String maThuoc = input.NhapChuoi("Nhap ma", "thuoc");
+            String maThuoc = Input.NhapChuoi("Nhap ma", "thuoc");
             Thuoc thuoc = PhongKham.TimThuoc(maThuoc);
             while (thuoc == null)
             {
                 System.out.println("Khong tim thay thuoc! Vui long nhap lai.");
-                maThuoc = input.NhapChuoi("Nhap ma", "thuoc");
+                maThuoc = Input.NhapChuoi("Nhap ma", "thuoc");
                 thuoc = PhongKham.TimThuoc(maThuoc);
             }
             ChiTietDonThuoc chiTiet = new ChiTietDonThuoc();
-            chiTiet.Nhap(input, thuoc);
+            chiTiet.Nhap(thuoc);
             donThuoc.ThemThuoc(chiTiet);
         }
         phieuKham.LapDonThuoc(donThuoc);
     }
     static void LapPhieuKham()
     {
-        String maBenhNhan = input.NhapChuoi("Nhap ma", "benh nhan");
+        String maBenhNhan = Input.NhapChuoi("Nhap ma", "benh nhan");
         BenhNhan benhNhan = PhongKham.TimBenhNhan(maBenhNhan);
         if (benhNhan == null)
         {
             System.out.println("Khong tim thay benh nhan!");
             return;
         }
-
-        String maBacSi = input.NhapChuoi("Nhap ma", "bac si");
+        String maBacSi = Input.NhapChuoi("Nhap ma", "bac si");
         BacSi bacSi = PhongKham.TimBacSi(maBacSi);
         if (bacSi == null)
         {
             System.out.println("Khong tim thay bac si!");
             return;
         }
-
         PhieuKham phieuKham = new PhieuKham();
-        phieuKham.Nhap(input, benhNhan, bacSi);
+        phieuKham.Nhap(benhNhan, bacSi);
         if (PhongKham.TimPhieuKham(phieuKham.getMaPhieuKham()) != null)
         {
             System.out.println("Ma phieu kham da ton tai!");
             return;
         }
-
         LapDonThuoc(phieuKham);
         if (PhongKham.LapPhieuKham(phieuKham))
         {
             if (DuLieu.GhiDataPhieuKham())
                 System.out.println("Lap phieu kham thanh cong!");
         }
-        else
-            System.out.println("Lap phieu kham that bai!");
+        else System.out.println("Lap phieu kham that bai!");
     }
 }
