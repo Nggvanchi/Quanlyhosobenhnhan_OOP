@@ -15,7 +15,6 @@ protected:
     string sGioiTinh = "";
     string sSoDienThoai = "";
     string sDiaChi = "";
-
 public:
     string getMa();
     void setMa(string value);
@@ -37,6 +36,7 @@ protected:
     void HienThiThongTinDong(string loaiNguoi);
 public:
     ~Nguoi() override;
+    static string CanCot(string giaTri, int doRong);
     virtual void Nhap() = 0;
     virtual void HienThiDong() = 0;
     virtual void HienThi() = 0;

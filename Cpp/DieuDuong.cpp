@@ -31,10 +31,9 @@ DieuDuong::DieuDuong(string ma, string hoTen, string ngaySinh, string gioiTinh,
 DieuDuong::~DieuDuong(){}
 void DieuDuong::Nhap(){
     this->NhapThongTin();
-    Input input;
-    this->setKhoa(input.NhapChuoi("Nhap", "khoa"));
-    this->setCaTruc(input.NhapChuoi("Nhap", "ca truc"));
-    this->setSoNamKinhNghiem(input.NhapSoNguyen("Nhap so nam kinh nghiem: "));
+    this->setKhoa(Input::NhapChuoi("Nhap", "khoa"));
+    this->setCaTruc(Input::NhapChuoi("Nhap", "ca truc"));
+    this->setSoNamKinhNghiem(Input::NhapSoNguyen("Nhap so nam kinh nghiem: "));
 }
 void DieuDuong::HienThiDong(){
     this->HienThiThongTinDong("Dieu duong");

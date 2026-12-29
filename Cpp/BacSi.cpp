@@ -30,10 +30,9 @@ BacSi::BacSi(string ma, string hoTen, string ngaySinh, string gioiTinh, string s
 BacSi::~BacSi(){}
 void BacSi::Nhap(){
     this->NhapThongTin();
-    Input input;
-    this->setChuyenKhoa(input.NhapChuoi("Nhap", "chuyen khoa"));
-    this->setSoNamKinhNghiem(input.NhapSoNguyenDuong("Nhap so nam kinh nghiem: "));
-    this->setPhiKham(input.NhapSoThucDuong("Nhap phi kham (VND): "));
+    this->setChuyenKhoa(Input::NhapChuoi("Nhap", "chuyen khoa"));
+    this->setSoNamKinhNghiem(Input::NhapSoNguyenDuong("Nhap so nam kinh nghiem: "));
+    this->setPhiKham(Input::NhapSoThucDuong("Nhap phi kham (VND): "));
 }
 void BacSi::HienThiDong(){
     this->HienThiThongTinDong("Bac si");

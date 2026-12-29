@@ -28,6 +28,6 @@ public:
     Thuoc();
     Thuoc(string maThuoc, string tenThuoc, string donViTinh, double donGia, string congDung);
     ~Thuoc() override;
-    void Nhap(Input& input);
+    void Nhap();
     void HienThi() override;
 };

@@ -41,11 +41,11 @@ ChiTietDonThuoc::ChiTietDonThuoc(Thuoc* thuoc, int soLuong, string lieuDung, str
     this->setDonGia(donGia);
 }
 ChiTietDonThuoc::~ChiTietDonThuoc(){}
-void ChiTietDonThuoc::Nhap(Input& input, Thuoc* thuoc){
+void ChiTietDonThuoc::Nhap(Thuoc* thuoc){
     this->setThuoc(thuoc);
-    this->setSoLuong(input.NhapSoNguyenDuong("Nhap so luong: "));
-    this->setLieuDung(input.NhapChuoi("Nhap", "lieu dung"));
-    this->setCachDung(input.NhapChuoi("Nhap", "cach dung"));
+    this->setSoLuong(Input::NhapSoNguyenDuong("Nhap so luong: "));
+    this->setLieuDung(Input::NhapChuoi("Nhap", "lieu dung"));
+    this->setCachDung(Input::NhapChuoi("Nhap", "cach dung"));
     this->setDonGia(this->getThuoc()->getDonGia());
 }
 double ChiTietDonThuoc::TinhThanhTien(){
@@ -54,7 +54,7 @@ double ChiTietDonThuoc::TinhThanhTien(){
 void ChiTietDonThuoc::HienThi(){
     if (getThuoc() == nullptr)
         cout << "Thuoc khong hop le!" << endl;
-    else{
+    else {
         cout << "Ma thuoc: " << this->getThuoc()->getMaThuoc() << endl;
         cout << "Ten thuoc: " << this->getThuoc()->getTenThuoc() << endl;
         cout << "So luong: " << this->getSoLuong() << endl;

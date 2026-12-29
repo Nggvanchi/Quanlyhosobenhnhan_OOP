@@ -30,10 +30,9 @@ BenhNhan::BenhNhan(string ma, string hoTen, string ngaySinh, string gioiTinh, st
 BenhNhan::~BenhNhan(){}
 void BenhNhan::Nhap(){
     this->NhapThongTin();
-    Input input;
-    this->setTienSuBenh(input.NhapChuoi("Nhap", "tien su benh"));
-    this->setNhomMau(input.NhapChuoi("Nhap", "nhom mau"));
-    this->setSoBHYT(input.NhapChuoi("Nhap", "so BHYT"));
+    this->setTienSuBenh(Input::NhapChuoi("Nhap", "tien su benh"));
+    this->setNhomMau(Input::NhapChuoi("Nhap", "nhom mau"));
+    this->setSoBHYT(Input::NhapChuoi("Nhap", "so BHYT"));
 }
 void BenhNhan::HienThiDong(){
     this->HienThiThongTinDong("Benh nhan");

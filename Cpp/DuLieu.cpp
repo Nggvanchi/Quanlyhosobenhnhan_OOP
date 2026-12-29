@@ -13,7 +13,6 @@ void DuLieu::DocDuLieu(){
     DocDataThuoc();
     DocDataPhieuKham();
 }
-
 vector<vector<string>> DuLieu::DocFile(string tenFile){
     ifstream file(tenFile);
     if (!file) throw runtime_error("Khong mo duoc file " + tenFile);
@@ -38,7 +37,6 @@ vector<vector<string>> DuLieu::DocFile(string tenFile){
     }
     return ds;
 }
-
 void DuLieu::DocDataNguoi(){
     for (const vector<string>& d : DocFile("data_nguoi.csv")){
         if (d.size() != 15)
@@ -60,7 +58,6 @@ void DuLieu::DocDataNguoi(){
         }
     }
 }
-
 void DuLieu::DocDataThuoc(){
     for (const vector<string>& d : DocFile("data_thuoc.csv")){
         if (d.size() != 5)
@@ -70,7 +67,6 @@ void DuLieu::DocDataThuoc(){
             delete thuoc;
     }
 }
-
 void DuLieu::DocDataPhieuKham(){
     for (const vector<string>& d : DocFile("data_phieu_kham.csv")){
         if (d.size() != 14) throw runtime_error("Sai so cot trong data_phieu_kham.csv");
@@ -95,7 +91,6 @@ void DuLieu::DocDataPhieuKham(){
         }
     }
 }
-
 static string TaoDong(const vector<string>& cot){
     string dong = "";
     for (int i = 0; i < (int)cot.size(); i++){
@@ -104,13 +99,11 @@ static string TaoDong(const vector<string>& cot){
     }
     return dong;
 }
-
 static string SoThanhChuoi(double so){
     ostringstream ketQua;
     ketQua << setprecision(17) << so;
     return ketQua.str();
 }
-
 bool DuLieu::GhiDataNguoi(){
     vector<string> cacDong;
     cacDong.push_back("LoaiNguoi;Ma;HoTen;NgaySinh;GioiTinh;SoDienThoai;DiaChi;TienSuBenh;NhomMau;SoBHYT;ChuyenKhoa;Khoa;CaTruc;SoNamKinhNghiem;PhiKham");
@@ -149,7 +142,6 @@ bool DuLieu::GhiDataNguoi(){
     }
     return GhiFile("data_nguoi.csv", cacDong);
 }
-
 bool DuLieu::GhiDataThuoc(){
     vector<string> cacDong;
     cacDong.push_back("MaThuoc;TenThuoc;DonViTinh;DonGia;CongDung");
@@ -165,7 +157,6 @@ bool DuLieu::GhiDataThuoc(){
     }
     return GhiFile("data_thuoc.csv", cacDong);
 }
-
 bool DuLieu::GhiDataPhieuKham(){
     vector<string> cacDong;
     cacDong.push_back("LoaiDong;MaPhieuKham;MaBenhNhan;MaBacSi;NgayKham;TrieuChung;ChuanDoan;KetLuan;ChiPhi;MaThuoc;SoLuong;LieuDung;CachDung;DonGia");
@@ -203,7 +194,6 @@ bool DuLieu::GhiDataPhieuKham(){
 
     return GhiFile("data_phieu_kham.csv", cacDong);
 }
-
 bool DuLieu::GhiFile(string tenFile, const vector<string>& cacDong){
     ofstream file(tenFile, ios::binary);
     if (file){

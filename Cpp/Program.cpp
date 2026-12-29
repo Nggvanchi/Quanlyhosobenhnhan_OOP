@@ -5,7 +5,6 @@
 
 using namespace std;
 
-static Input input;
 static void HienThiMenu(){
     cout << "======== QUAN LY HO SO BENH NHAN ========" << endl;
     cout << "1. Them benh nhan" << endl;
@@ -22,7 +21,7 @@ static void HienThiMenu(){
     cout << "0. Thoat" << endl;
 }
 static void TimKiemTheoMa(){
-    string ma = input.NhapChuoi("Nhap ma", "can tim");
+    string ma = Input::NhapChuoi("Nhap ma", "can tim");
     bool timThay = false;
     for (int i = 0; i < PhongKham::getDsNguoi().SoLuong(); i++){
         Nguoi* nguoi = PhongKham::getDsNguoi().LayTaiViTri(i);
@@ -41,8 +40,8 @@ static void HienThiDanhSachTheoLoai(){
         cout << "2. Danh sach bac si" << endl;
         cout << "3. Danh sach dieu duong" << endl;
         cout << "0. Quay lai" << endl;
-        int choice = input.NhapSoNguyen("Nhap lua chon: ");
-        switch (choice){
+        int luachon = Input::NhapSoNguyen("Nhap lua chon: ");
+        switch (luachon){
             case 0: return;
             case 1: PhongKham::HienThiBenhNhan(); return;
             case 2: PhongKham::HienThiBacSi(); return;
@@ -64,7 +63,7 @@ static void ThemBenhNhan(){
     }
 }
 static void CapNhatBenhNhan(){
-    string maBN = input.NhapChuoi("Nhap ma", "benh nhan can cap nhat");
+    string maBN = Input::NhapChuoi("Nhap ma", "benh nhan can cap nhat");
     BenhNhan thongTinMoi;
     thongTinMoi.Nhap();
     if (PhongKham::CapNhatBenhNhan(maBN, thongTinMoi)){
@@ -80,19 +79,18 @@ static void ThemBacSi(){
     if (PhongKham::ThemBacSi(bacSi)){
         if (DuLieu::GhiDataNguoi())
             cout << "Them bac si thanh cong!" << endl;
-    }
-    else{
+    } else {
         delete bacSi;
         cout << "Them bac si that bai!" << endl;
     }
 }
 static void CapNhatPhiKham(){
-    string maBS = input.NhapChuoi("Nhap ma", "bac si");
+    string maBS = Input::NhapChuoi("Nhap ma", "bac si");
     if (PhongKham::TimBacSi(maBS) == nullptr){
         cout << "Khong tim thay bac si!" << endl;
         return;
     }
-    double phiKham = input.NhapSoThucDuong("Nhap phi kham moi (VND): ");
+    double phiKham = Input::NhapSoThucDuong("Nhap phi kham moi (VND): ");
     if (PhongKham::CapNhatPhiKham(maBS, phiKham)){
         if (DuLieu::GhiDataNguoi())
             cout << "Cap nhat phi kham thanh cong!" << endl;
@@ -106,15 +104,14 @@ static void ThemDieuDuong(){
     if (PhongKham::ThemDieuDuong(dieuDuong)){
         if (DuLieu::GhiDataNguoi())
             cout << "Them dieu duong thanh cong!" << endl;
-    }
-    else{
+    } else {
         delete dieuDuong;
         cout << "Them dieu duong that bai!" << endl;
     }
 }
 static void CapNhatCaTruc(){
-    string maDD = input.NhapChuoi("Nhap ma", "dieu duong");
-    string caTruc = input.NhapChuoi("Nhap", "ca truc moi");
+    string maDD = Input::NhapChuoi("Nhap ma", "dieu duong");
+    string caTruc = Input::NhapChuoi("Nhap", "ca truc moi");
     if (PhongKham::CapNhatCaTruc(maDD, caTruc)){
         if (DuLieu::GhiDataNguoi())
             cout << "Cap nhat ca truc thanh cong!" << endl;
@@ -123,13 +120,12 @@ static void CapNhatCaTruc(){
 }
 static void ThemThuoc(){
     Thuoc thongTin;
-    thongTin.Nhap(input);
+    thongTin.Nhap();
     Thuoc* thuoc = new Thuoc(thongTin);
     if (PhongKham::ThemThuoc(thuoc)){
         if (DuLieu::GhiDataThuoc())
             cout << "Them thuoc thanh cong!" << endl;
-    }
-    else{
+    } else {
         delete thuoc;
         cout << "Them thuoc that bai!" << endl;
     }
@@ -139,42 +135,40 @@ static void LapDonThuoc(PhieuKham& phieuKham){
         cout << "Danh muc thuoc rong. Phieu kham se khong co don thuoc." << endl;
         return;
     }
-    int soLuong = input.NhapSoNguyen("Nhap so dong thuoc (0 neu khong ke): ");
-    if (soLuong == 0)
-        return;
+    int soLuong = Input::NhapSoNguyen("Nhap so dong thuoc (0 neu khong ke): ");
+    if (soLuong == 0) return;
     DonThuoc* donThuoc = new DonThuoc(phieuKham.getMaPhieuKham(), phieuKham.getNgayKham());
     phieuKham.LapDonThuoc(donThuoc);
     for (int i = 0; i < soLuong; i++){
-        string maThuoc = input.NhapChuoi("Nhap ma", "thuoc");
+        string maThuoc = Input::NhapChuoi("Nhap ma", "thuoc");
         Thuoc* thuoc = PhongKham::TimThuoc(maThuoc);
         while (thuoc == nullptr){
             cout << "Khong tim thay thuoc! Vui long nhap lai." << endl;
-            maThuoc = input.NhapChuoi("Nhap ma", "thuoc");
+            maThuoc = Input::NhapChuoi("Nhap ma", "thuoc");
             thuoc = PhongKham::TimThuoc(maThuoc);
         }
         ChiTietDonThuoc thongTin;
-        thongTin.Nhap(input, thuoc);
+        thongTin.Nhap(thuoc);
         ChiTietDonThuoc* chiTiet = new ChiTietDonThuoc(thongTin);
         (*donThuoc) * chiTiet;
     }
 }
 static void LapPhieuKham(){
-    string maBenhNhan = input.NhapChuoi("Nhap ma", "benh nhan");
+    string maBenhNhan = Input::NhapChuoi("Nhap ma", "benh nhan");
     BenhNhan* benhNhan = PhongKham::TimBenhNhan(maBenhNhan);
     if (benhNhan == nullptr){
         cout << "Khong tim thay benh nhan!" << endl;
         return;
     }
-    string maBacSi = input.NhapChuoi("Nhap ma", "bac si");
+    string maBacSi = Input::NhapChuoi("Nhap ma", "bac si");
     BacSi* bacSi = PhongKham::TimBacSi(maBacSi);
     if (bacSi == nullptr){
         cout << "Khong tim thay bac si!" << endl;
         return;
     }
-
     PhieuKham* phieuKham = new PhieuKham();
-    try{
-        phieuKham->Nhap(input, benhNhan, bacSi);
+    try {
+        phieuKham->Nhap(benhNhan, bacSi);
         if (PhongKham::TimPhieuKham(phieuKham->getMaPhieuKham()) != nullptr){
             cout << "Ma phieu kham da ton tai!" << endl;
             delete phieuKham;
@@ -184,7 +178,6 @@ static void LapPhieuKham(){
     }
     catch (const exception&)
     {
-        // Huy phieu va don thuoc dang nhap neu bi gian doan.
         delete phieuKham;
         throw;
     }
@@ -204,8 +197,8 @@ static void CapNhatThongTin(){
         cout << "2. Cap nhat phi kham bac si" << endl;
         cout << "3. Cap nhat ca truc dieu duong" << endl;
         cout << "0. Quay lai" << endl;
-        int choice = input.NhapSoNguyen("Nhap lua chon: ");
-        switch (choice){
+        int luachon = Input::NhapSoNguyen("Nhap lua chon: ");
+        switch (luachon){
             case 0: return;
             case 1: CapNhatBenhNhan(); return;
             case 2: CapNhatPhiKham(); return;
@@ -226,8 +219,8 @@ int main(){
     try{
         while(true){
             HienThiMenu();
-            int choice = input.NhapSoNguyen("Nhap lua chon: ");
-            switch(choice){
+            int luachon = Input::NhapSoNguyen("Nhap lua chon: ");
+            switch(luachon){
                 case 0: return 0;
                 case 1: ThemBenhNhan(); break;
                 case 2: ThemBacSi(); break;
@@ -239,7 +232,7 @@ int main(){
                 case 8: ThemThuoc(); break;
                 case 9: PhongKham::HienThiThuoc(); break;
                 case 10: LapPhieuKham(); break;
-                case 11: PhongKham::XemLichSuKham(input.NhapChuoi("Nhap ma", "benh nhan")); break;
+                case 11: PhongKham::XemLichSuKham(Input::NhapChuoi("Nhap ma", "benh nhan")); break;
                 default: cout << "Vui long nhap lai!" << endl; break;
             }
             cout << endl;
