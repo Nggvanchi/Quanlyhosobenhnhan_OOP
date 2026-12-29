@@ -39,12 +39,12 @@ class Thuoc(IHienThi):
     def setCongDung(self, value):
         self._sCongDung = value
 
-    def Nhap(self, input):
-        self.setMaThuoc(input.NhapChuoi("Nhap ma", "thuoc"))
-        self.setTenThuoc(input.NhapChuoi("Nhap ten", "thuoc"))
-        self.setDonViTinh(input.NhapChuoi("Nhap don vi tinh", ""))
-        self.setDonGia(input.NhapSoThucDuong("Nhap don gia: "))
-        self.setCongDung(input.NhapChuoi("Nhap cong dung cua thuoc", self.getTenThuoc()))
+    def Nhap(self):
+        self.setMaThuoc(Input.NhapChuoi("Nhap ma", "thuoc"))
+        self.setTenThuoc(Input.NhapChuoi("Nhap ten", "thuoc"))
+        self.setDonViTinh(Input.NhapChuoi("Nhap don vi tinh", ""))
+        self.setDonGia(Input.NhapSoThucDuong("Nhap don gia: "))
+        self.setCongDung(Input.NhapChuoi("Nhap cong dung cua thuoc", self.getTenThuoc()))
 
     def HienThi(self):
         print("===== THUOC =====")

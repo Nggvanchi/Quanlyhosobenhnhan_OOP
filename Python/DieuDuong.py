@@ -29,10 +29,9 @@ class DieuDuong(Nguoi):
 
     def Nhap(self):
         self.NhapThongTin()
-        input = Input()
-        self.setKhoa(input.NhapChuoi("Nhap", "khoa"))
-        self.setCaTruc(input.NhapChuoi("Nhap", "ca truc"))
-        self.setSoNamKinhNghiem(input.NhapSoNguyen("Nhap so nam kinh nghiem: "))
+        self.setKhoa(Input.NhapChuoi("Nhap", "khoa"))
+        self.setCaTruc(Input.NhapChuoi("Nhap", "ca truc"))
+        self.setSoNamKinhNghiem(Input.NhapSoNguyen("Nhap so nam kinh nghiem: "))
 
     def HienThiDong(self):
         self.HienThiThongTinDong("Dieu duong")

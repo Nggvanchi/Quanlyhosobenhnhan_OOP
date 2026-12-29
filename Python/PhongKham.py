@@ -22,7 +22,7 @@ class PhongKham:
     
     @staticmethod
     def HienThiTieuDeNguoi():
-        print("{:<7} | {:<11} | {:<20} | {:<10} | {:<9} | {:<12} | {:<35} | {}".format(
+        print("{:<5} | {:<8} | {:<17} | {:<10} | {:<9} | {:<12} | {:<35} | {}".format(
             "Ma", "Loai", "Ho ten", "Ngay sinh", "Gioi tinh", "SDT", "Dia chi", "Thong tin rieng"
         ))
 

@@ -29,10 +29,9 @@ class BenhNhan(Nguoi):
 
     def Nhap(self):
         self.NhapThongTin()
-        input = Input()
-        self.setTienSuBenh(input.NhapChuoi("Nhap", "tien su benh"))
-        self.setNhomMau(input.NhapChuoi("Nhap", "nhom mau"))
-        self.setSoBHYT(input.NhapChuoi("Nhap", "so BHYT"))
+        self.setTienSuBenh(Input.NhapChuoi("Nhap", "tien su benh"))
+        self.setNhomMau(Input.NhapChuoi("Nhap", "nhom mau"))
+        self.setSoBHYT(Input.NhapChuoi("Nhap", "so BHYT"))
 
     def HienThiDong(self):
         self.HienThiThongTinDong("Benh nhan")
