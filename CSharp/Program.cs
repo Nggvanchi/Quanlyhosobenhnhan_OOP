@@ -114,32 +114,40 @@ namespace QuanLyHoSoBenhNhan
         {
             BenhNhan benhNhan = new BenhNhan();
             benhNhan.Nhap();
-            if (PhongKham.ThemBenhNhan(benhNhan))
+            if (!PhongKham.ThemBenhNhan(benhNhan))
             {
-                if (DuLieu.GhiDataNguoi()) Console.WriteLine("Them benh nhan thanh cong!");
+                Console.WriteLine("Them benh nhan that bai!");
+                return;
             }
-            else Console.WriteLine("Them benh nhan that bai!");
+            if (DuLieu.GhiDataNguoi()) Console.WriteLine("Them benh nhan thanh cong!");
         }
         static void CapNhatBenhNhan()
         {
             string maBN = Input.NhapChuoi("Nhap ma", "benh nhan can cap nhat");
-            BenhNhan thongTinMoi = new BenhNhan();
-            thongTinMoi.Nhap();
-            if (PhongKham.CapNhatBenhNhan(maBN, thongTinMoi))
+            if (PhongKham.TimBenhNhan(maBN) == null)
             {
-                if (DuLieu.GhiDataNguoi()) Console.WriteLine("Cap nhat thanh cong!");
+                Console.WriteLine("Khong tim thay benh nhan!");
+                return;
             }
-            else Console.WriteLine("Cap nhat that bai!");
+            BenhNhan thongTinMoi = new BenhNhan();
+            thongTinMoi.NhapThongTinCapNhat();
+            if (!PhongKham.CapNhatBenhNhan(maBN, thongTinMoi))
+            {
+                Console.WriteLine("Cap nhat that bai!");
+                return;
+            }
+            if (DuLieu.GhiDataNguoi()) Console.WriteLine("Cap nhat thanh cong!");
         }
         static void ThemBacSi()
         {
             BacSi bacSi = new BacSi();
             bacSi.Nhap();
-            if (PhongKham.ThemBacSi(bacSi))
+            if (!PhongKham.ThemBacSi(bacSi))
             {
-                if (DuLieu.GhiDataNguoi()) Console.WriteLine("Them bac si thanh cong!");
+                Console.WriteLine("Them bac si that bai!");
+                return;
             }
-            else Console.WriteLine("Them bac si that bai!");
+            if (DuLieu.GhiDataNguoi()) Console.WriteLine("Them bac si thanh cong!");
         }
         static void CapNhatPhiKham()
         {
@@ -160,11 +168,12 @@ namespace QuanLyHoSoBenhNhan
         {
             DieuDuong dieuDuong = new DieuDuong();
             dieuDuong.Nhap();
-            if (PhongKham.ThemDieuDuong(dieuDuong))
+            if (!PhongKham.ThemDieuDuong(dieuDuong))
             {
-                if (DuLieu.GhiDataNguoi()) Console.WriteLine("Them dieu duong thanh cong!");
+                Console.WriteLine("Them dieu duong that bai!");
+                return;
             }
-            else Console.WriteLine("Them dieu duong that bai!");
+            if (DuLieu.GhiDataNguoi()) Console.WriteLine("Them dieu duong thanh cong!");
         }
         static void CapNhatCaTruc()
         {
@@ -180,11 +189,12 @@ namespace QuanLyHoSoBenhNhan
         {
             Thuoc thuoc = new Thuoc();
             thuoc.Nhap();
-            if (PhongKham.ThemThuoc(thuoc))
+            if (!PhongKham.ThemThuoc(thuoc))
             {
-                if (DuLieu.GhiDataThuoc()) Console.WriteLine("Them thuoc thanh cong!");
+                Console.WriteLine("Them thuoc that bai!");
+                return;
             }
-            else Console.WriteLine("Them thuoc that bai!");
+            if (DuLieu.GhiDataThuoc()) Console.WriteLine("Them thuoc thanh cong!");
         }
         static void LapDonThuoc(PhieuKham phieuKham)
         {
@@ -236,11 +246,12 @@ namespace QuanLyHoSoBenhNhan
                 return;
             }
             LapDonThuoc(phieuKham);
-            if (PhongKham.LapPhieuKham(phieuKham))
+            if (!PhongKham.LapPhieuKham(phieuKham))
             {
-                if (DuLieu.GhiDataPhieuKham()) Console.WriteLine("Lap phieu kham thanh cong!");
+                Console.WriteLine("Lap phieu kham that bai!");
+                return;
             }
-            else Console.WriteLine("Lap phieu kham that bai!");
+            if (DuLieu.GhiDataPhieuKham()) Console.WriteLine("Lap phieu kham thanh cong!");
         }
     }
 }

@@ -55,6 +55,10 @@ namespace QuanLyHoSoBenhNhan
         protected void NhapThongTin()
         {
             this.Ma = Input.NhapChuoi("Nhap", "ma");
+            this.NhapThongTinCaNhan();
+        }
+        protected void NhapThongTinCaNhan()
+        {
             this.HoTen = Input.NhapChuoi("Nhap", "ho ten");
             this.NgaySinh = Input.NhapNgay("Nhap ngay sinh");
             this.GioiTinh = Input.NhapChuoi("Nhap", "gioi tinh");
