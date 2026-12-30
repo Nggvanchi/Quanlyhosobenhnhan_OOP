@@ -49,6 +49,9 @@ class Nguoi(IHienThi, ABC):
 
     def NhapThongTin(self):
         self.setMa(Input.NhapChuoi("Nhap", "ma"))
+        self.NhapThongTinCaNhan()
+
+    def NhapThongTinCaNhan(self):
         self.setHoTen(Input.NhapChuoi("Nhap", "ho ten"))
         self.setNgaySinh(Input.NhapNgay("Nhap ngay sinh"))
         self.setGioiTinh(Input.NhapChuoi("Nhap", "gioi tinh"))
