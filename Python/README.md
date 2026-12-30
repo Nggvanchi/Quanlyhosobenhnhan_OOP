@@ -28,7 +28,7 @@ Chạy tại thư mục `Python` để tìm đúng ba tệp CSV. Không commit `
 
 ## 3. Đặc điểm triển khai
 
-- `Program.py` chứa `main()`, điều phối menu bằng dictionary ánh xạ lựa chọn với hàm xử lý.
+- `Program.py` chứa `main()`, sử dụng vòng lặp `while` và cấu trúc `if/elif/else` để điều phối các chức năng trong menu.
 - `Nguoi` và `IHienThi` sử dụng lớp trừu tượng; các lớp con ghi đè phương thức.
 - Thuộc tính dùng getter/setter; `DanhSach` sử dụng list và `Generic[T]`.
 - `Input`, `PhongKham` và `DuLieu` sử dụng `@staticmethod`. Phương thức tĩnh không có tham số `self`; gọi trực tiếp `Input.NhapChuoi()`.

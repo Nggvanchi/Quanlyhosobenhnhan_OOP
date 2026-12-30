@@ -91,6 +91,10 @@ Bộ dữ liệu mẫu ban đầu giống nhau giữa bốn phiên bản.
 4. Khi lập phiếu khám, hệ thống tìm bệnh nhân và bác sĩ rồi truyền hai đối tượng vào `PhieuKham.Nhap(benhNhan, bacSi)`. Nếu có kê thuốc, chương trình lập `DonThuoc` và thêm các `ChiTietDonThuoc` bằng mã thuốc đã tồn tại.
 5. Thành tiền một chi tiết = số lượng × đơn giá. Tổng chi phí = chi phí khám + tổng tiền thuốc.
 6. `DuLieu` ghi lại CSV tương ứng sau khi nghiệp vụ thành công. Thông tin đã lưu sẽ được đọc khi mở chương trình lần tiếp theo.
+7. Khi cập nhật bệnh nhân, chương trình kiểm tra mã bệnh nhân có tồn tại hay không trước khi nhập thông tin mới.
+8. Phương thức `NhapThongTinCaNhan()` nhập thông tin cá nhân chung.
+9. Phương thức `NhapThongTinCapNhat()` nhập thông tin bệnh nhân mà không yêu cầu nhập lại mã.
+10. Khi đọc dữ liệu phiếu khám, chương trình kiểm tra số cột và sự tồn tại của các mã tham chiếu.
 
 ## 6. Kiểm thử
 
@@ -99,6 +103,9 @@ Nên thử trên bản sao của ba tệp dữ liệu.
 - Xem danh sách chung, danh sách theo loại và tìm kiếm theo mã.
 - Thêm người, thêm thuốc; thử thêm trùng mã trong cùng loại.
 - Cập nhật thông tin bệnh nhân, phí khám (kể cả số thập phân), ca trực điều dưỡng.
+- Cập nhật bệnh nhân mà không cần nhập lại mã bệnh nhân.
+- Kiểm tra trường hợp cập nhật bệnh nhân có mã không tồn tại.
+- Kiểm tra tệp dữ liệu phiếu khám bị thiếu cột hoặc có mã tham chiếu không tồn tại.
 - Lập phiếu có thuốc và không có thuốc; đối chiếu tổng chi phí.
 - Kiểm tra ngày sai, số không hợp lệ và mã tham chiếu không tồn tại.
 - Thoát, mở lại và kiểm tra dữ liệu đã lưu.
