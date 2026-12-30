@@ -58,17 +58,22 @@ public class DuLieu
     {
         for (String[] d : DocFile("data_phieu_kham.csv"))
         {
+            if (d.length != 14) throw new IOException("Sai so cot trong data_phieu_kham.csv");
             if (d[0].equals("PHIEU_KHAM"))
             {
                 BenhNhan benhNhan = PhongKham.TimBenhNhan(d[2]);
+                if (benhNhan == null) throw new IOException("Khong tim thay benh nhan: " + d[2]);
                 BacSi bacSi = PhongKham.TimBacSi(d[3]);
+                if (bacSi == null) throw new IOException("Khong tim thay bac si: " + d[3]);
                 PhieuKham phieuKham = new PhieuKham(d[1], benhNhan, bacSi, d[4], d[5], d[6], d[7], Double.parseDouble(d[8]));
-                PhongKham.LapPhieuKham(phieuKham);
+                if (!PhongKham.LapPhieuKham(phieuKham)) throw new IOException("Phieu kham khong hop le: " + d[1]);
             }
             else if (d[0].equals("CHI_TIET"))
             {
                 PhieuKham phieuKham = PhongKham.TimPhieuKham(d[1]);
+                if (phieuKham == null) throw new IOException("Khong tim thay phieu kham: " + d[1]);
                 Thuoc thuoc = PhongKham.TimThuoc(d[9]);
+                if (thuoc == null) throw new IOException("Khong tim thay thuoc: " + d[9]);
                 if (phieuKham.getDonThuoc() == null || phieuKham.getDonThuoc().getMaDonThuoc().equals(""))
                 {
                     phieuKham.LapDonThuoc(new DonThuoc(d[1], phieuKham.getNgayKham()));

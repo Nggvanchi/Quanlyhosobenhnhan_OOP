@@ -35,6 +35,7 @@ public class Program
             System.out.println();
         }
     }
+
     static void HienThiMenu()
     {
         System.out.println("===== QUAN LY HO SO BENH NHAN =====");
@@ -51,6 +52,7 @@ public class Program
         System.out.println("11. Xem lich su kham");
         System.out.println("0. Thoat");
     }
+
     static void TimKiemTheoMa()
     {
         String ma = Input.NhapChuoi("Nhap ma", "can tim");
@@ -67,6 +69,7 @@ public class Program
         if (!timThay)
             System.out.println("Khong tim thay nguoi co ma nay!");
     }
+
     static void HienThiDanhSachTheoLoai()
     {
         while (true)
@@ -87,6 +90,7 @@ public class Program
             }
         }
     }
+
     static void CapNhatThongTin()
     {
         while (true)
@@ -107,6 +111,7 @@ public class Program
             }
         }
     }
+
     static void ThemBenhNhan()
     {
         BenhNhan benhNhan = new BenhNhan();
@@ -118,18 +123,22 @@ public class Program
         }
         else System.out.println("Them benh nhan that bai!");
     }
-    static void CapNhatBenhNhan()
-    {
+
+    static void CapNhatBenhNhan() {
         String maBN = Input.NhapChuoi("Nhap ma", "benh nhan can cap nhat");
-        BenhNhan thongTinMoi = new BenhNhan();
-        thongTinMoi.Nhap();
-        if (PhongKham.CapNhatBenhNhan(maBN, thongTinMoi))
-        {
-            if (DuLieu.GhiDataNguoi())
-                System.out.println("Cap nhat thanh cong!");
+        if (PhongKham.TimBenhNhan(maBN) == null) {
+            System.out.println("Khong tim thay benh nhan!");
+            return;
         }
-        else System.out.println("Cap nhat that bai!");
+        BenhNhan thongTinMoi = new BenhNhan();
+        thongTinMoi.NhapThongTinCapNhat();
+        if (!PhongKham.CapNhatBenhNhan(maBN, thongTinMoi)) {
+            System.out.println("Cap nhat that bai!");
+            return;
+        }
+        if (DuLieu.GhiDataNguoi()) System.out.println("Cap nhat thanh cong!");
     }
+
     static void ThemBacSi()
     {
         BacSi bacSi = new BacSi();
@@ -141,6 +150,7 @@ public class Program
         }
         else System.out.println("Them bac si that bai!");
     }
+    
     static void CapNhatPhiKham()
     {
         String maBS = Input.NhapChuoi("Nhap ma", "bac si");
@@ -157,6 +167,7 @@ public class Program
         }
         else System.out.println("Cap nhat phi kham that bai!");
     }
+
     static void ThemDieuDuong()
     {
         DieuDuong dieuDuong = new DieuDuong();
@@ -168,6 +179,7 @@ public class Program
         }
         else System.out.println("Them dieu duong that bai!");
     }
+
     static void CapNhatCaTruc()
     {
         String maDD = Input.NhapChuoi("Nhap ma", "dieu duong");
@@ -179,6 +191,7 @@ public class Program
         }
         else System.out.println("Cap nhat ca truc that bai!");
     }
+
     static void ThemThuoc()
     {
         Thuoc thuoc = new Thuoc();
@@ -190,6 +203,7 @@ public class Program
         }
         else System.out.println("Them thuoc that bai!");
     }
+
     static void LapDonThuoc(PhieuKham phieuKham)
     {
         if (PhongKham.getDsThuoc().SoLuong() == 0)
@@ -217,6 +231,7 @@ public class Program
         }
         phieuKham.LapDonThuoc(donThuoc);
     }
+
     static void LapPhieuKham()
     {
         String maBenhNhan = Input.NhapChuoi("Nhap ma", "benh nhan");
