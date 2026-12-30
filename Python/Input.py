@@ -16,9 +16,10 @@ class Input:
             s = input(thongBao)
             if s == "" or len(s) > 9:
                 ok = False
-            for i in range(len(s)):
-                if s[i] < '0' or s[i] > '9':
+            for kyTu in s:
+                if kyTu < '0' or kyTu > '9':
                     ok = False
+                    break
             if ok:
                 return int(s)
             print("Vui long nhap lai!")
@@ -37,11 +38,12 @@ class Input:
             s = input(thongBao)
             ok = True
             count = 0
-            for i in range(len(s)):
-                if s[i] == '.':
+            for kyTu in s:
+                if kyTu == '.':
                     count += 1
-                elif s[i] < '0' or s[i] > '9':
+                elif kyTu < '0' or kyTu > '9':
                     ok = False
+                    break
             if s == "" or count > 1 or s == "." or len(s) > 15:
                 ok = False
             if ok and s[0] != '.' and s[len(s) - 1] != '.':

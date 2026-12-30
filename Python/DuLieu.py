@@ -45,19 +45,32 @@ class DuLieu:
     @staticmethod
     def DocDataPhieuKham():
         for d in DuLieu.DocFile("data_phieu_kham.csv"):
+            if len(d) != 14:
+                raise ValueError("Sai so cot trong data_phieu_kham.csv")
             if d[0] == "PHIEU_KHAM":
                 benhNhan = PhongKham.TimBenhNhan(d[2])
                 bacSi = PhongKham.TimBacSi(d[3])
+                if benhNhan is None:
+                    raise ValueError("Khong tim thay benh nhan: " + d[2])
+                if bacSi is None:
+                    raise ValueError("Khong tim thay bac si: " + d[3])
                 phieuKham = PhieuKham(d[1], benhNhan, bacSi, d[4], d[5], d[6], d[7], float(d[8]))
-                PhongKham.LapPhieuKham(phieuKham)
+                if not PhongKham.LapPhieuKham(phieuKham):
+                    raise ValueError("Phieu kham khong hop le: " + d[1])
             elif d[0] == "CHI_TIET":
                 phieuKham = PhongKham.TimPhieuKham(d[1])
                 thuoc = PhongKham.TimThuoc(d[9])
-                if phieuKham.getDonThuoc() is None or phieuKham.getDonThuoc().getMaDonThuoc() == "":
-                    phieuKham.LapDonThuoc(DonThuoc(d[1], phieuKham.getNgayKham()))
+                if phieuKham is None:
+                    raise ValueError("Khong tim thay phieu kham: " + d[1])
+                if thuoc is None:
+                    raise ValueError("Khong tim thay thuoc: " + d[9])
+                donThuoc = phieuKham.getDonThuoc()
+                if donThuoc is None or donThuoc.getMaDonThuoc() == "":
+                    donThuoc = DonThuoc(d[1], phieuKham.getNgayKham())
+                    phieuKham.LapDonThuoc(donThuoc)
                 chiTiet = ChiTietDonThuoc(thuoc, int(d[10]), d[11], d[12], float(d[13]))
-                phieuKham.getDonThuoc().ThemThuoc(chiTiet)
-
+                donThuoc.ThemThuoc(chiTiet)
+                
     @staticmethod
     def GhiDataNguoi():
         cacDong = []

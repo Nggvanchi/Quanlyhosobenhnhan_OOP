@@ -28,7 +28,11 @@ class BenhNhan(Nguoi):
         self._sSoBHYT = value
 
     def Nhap(self):
-        self.NhapThongTin()
+        self.setMa(Input.NhapChuoi("Nhap", "ma"))
+        self.NhapThongTinCapNhat()
+
+    def NhapThongTinCapNhat(self):
+        self.NhapThongTinCaNhan()
         self.setTienSuBenh(Input.NhapChuoi("Nhap", "tien su benh"))
         self.setNhomMau(Input.NhapChuoi("Nhap", "nhom mau"))
         self.setSoBHYT(Input.NhapChuoi("Nhap", "so BHYT"))

@@ -88,14 +88,17 @@ def ThemBenhNhan():
         print("Them benh nhan that bai!")
 
 def CapNhatBenhNhan():
-    ma = Input.NhapChuoi("Nhap ma", "benh nhan can cap nhat")
+    maBN = Input.NhapChuoi("Nhap ma", "benh nhan can cap nhat")
+    if PhongKham.TimBenhNhan(maBN) is None:
+        print("Khong tim thay benh nhan!")
+        return
     thongTinMoi = BenhNhan()
-    thongTinMoi.Nhap()
-    if PhongKham.CapNhatBenhNhan(ma, thongTinMoi):
-        if DuLieu.GhiDataNguoi():
-            print("Cap nhat thanh cong!")
-    else:
+    thongTinMoi.NhapThongTinCapNhat()
+    if not PhongKham.CapNhatBenhNhan(maBN, thongTinMoi):
         print("Cap nhat that bai!")
+        return
+    if DuLieu.GhiDataNguoi():
+        print("Cap nhat thanh cong!")
 
 def ThemBacSi():
     bacSi = BacSi()
@@ -195,29 +198,35 @@ def main():
     except (OSError, ValueError, IndexError) as ex:
         print("Khong the doc du lieu: " + str(ex))
         return
-    chucNang = {
-        1: ThemBenhNhan,
-        2: ThemBacSi,
-        3: ThemDieuDuong,
-        4: TimKiemTheoMa,
-        5: PhongKham.HienThiNguoi,
-        6: HienThiDanhSachTheoLoai,
-        7: CapNhatThongTin,
-        8: ThemThuoc,
-        9: PhongKham.HienThiThuoc,
-        10: LapPhieuKham,
-        11: XemLichSuKham,
-    }
     while True:
         HienThiMenu()
-        luachon = Input.NhapSoNguyen("Nhap lua chon: ")
-        if luachon == 0:
+        luaChon = Input.NhapSoNguyen("Nhap lua chon: ")
+        if luaChon == 0:
             return
-        xuLy = chucNang.get(luachon)
-        if xuLy is None:
-            print("Vui long nhap lai!")
+        elif luaChon == 1:
+            ThemBenhNhan()
+        elif luaChon == 2:
+            ThemBacSi()
+        elif luaChon == 3:
+            ThemDieuDuong()
+        elif luaChon == 4:
+            TimKiemTheoMa()
+        elif luaChon == 5:
+            PhongKham.HienThiNguoi()
+        elif luaChon == 6:
+            HienThiDanhSachTheoLoai()
+        elif luaChon == 7:
+            CapNhatThongTin()
+        elif luaChon == 8:
+            ThemThuoc()
+        elif luaChon == 9:
+            PhongKham.HienThiThuoc()
+        elif luaChon == 10:
+            LapPhieuKham()
+        elif luaChon == 11:
+            XemLichSuKham()
         else:
-            xuLy()
+            print("Vui long nhap lai!")
         print()
 
 if __name__ == "__main__":

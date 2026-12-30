@@ -64,13 +64,17 @@ static void ThemBenhNhan(){
 }
 static void CapNhatBenhNhan(){
     string maBN = Input::NhapChuoi("Nhap ma", "benh nhan can cap nhat");
-    BenhNhan thongTinMoi;
-    thongTinMoi.Nhap();
-    if (PhongKham::CapNhatBenhNhan(maBN, thongTinMoi)){
-        if (DuLieu::GhiDataNguoi())
-            cout << "Cap nhat thanh cong!" << endl;
+    if (PhongKham::TimBenhNhan(maBN) == nullptr){
+        cout << "Khong tim thay benh nhan!" << endl;
+        return;
     }
-    else cout << "Cap nhat that bai!" << endl;
+    BenhNhan thongTinMoi;
+    thongTinMoi.NhapThongTinCapNhat();
+    if (!PhongKham::CapNhatBenhNhan(maBN, thongTinMoi)){
+        cout << "Cap nhat that bai!" << endl;
+        return;
+    }
+    if (DuLieu::GhiDataNguoi()) cout << "Cap nhat thanh cong!" << endl;
 }
 static void ThemBacSi(){
     BacSi thongTin;

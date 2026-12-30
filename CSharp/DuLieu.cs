@@ -54,17 +54,22 @@ namespace QuanLyHoSoBenhNhan
         {
             foreach (string[] d in DocFile("data_phieu_kham.csv"))
             {
+                if (d.Length != 14) throw new Exception("Sai so cot trong data_phieu_kham.csv");
                 if (d[0] == "PHIEU_KHAM")
                 {
                     BenhNhan benhNhan = PhongKham.TimBenhNhan(d[2]);
+                    if (benhNhan == null) throw new Exception("Khong tim thay benh nhan: " + d[2]);
                     BacSi bacSi = PhongKham.TimBacSi(d[3]);
+                    if (bacSi == null) throw new Exception("Khong tim thay bac si: " + d[3]);
                     PhieuKham phieuKham = new PhieuKham(d[1], benhNhan, bacSi, d[4], d[5], d[6], d[7], double.Parse(d[8]));
-                    PhongKham.LapPhieuKham(phieuKham);
+                    if (!PhongKham.LapPhieuKham(phieuKham)) throw new Exception("Phieu kham khong hop le: " + d[1]);
                 }
                 else if (d[0] == "CHI_TIET")
                 {
                     PhieuKham phieuKham = PhongKham.TimPhieuKham(d[1]);
+                    if (phieuKham == null) throw new Exception("Khong tim thay phieu kham: " + d[1]);
                     Thuoc thuoc = PhongKham.TimThuoc(d[9]);
+                    if (thuoc == null) throw new Exception("Khong tim thay thuoc: " + d[9]);
                     if (phieuKham.DonThuoc == null || phieuKham.DonThuoc.MaDonThuoc == "")
                     {
                         phieuKham.LapDonThuoc(new DonThuoc(d[1], phieuKham.NgayKham));

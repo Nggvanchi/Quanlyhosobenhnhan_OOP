@@ -70,6 +70,10 @@ public abstract class Nguoi implements IHienThi {
 
     protected void NhapThongTin() {
         this.setMa(Input.NhapChuoi("Nhap", "ma"));
+        this.NhapThongTinCaNhan();
+    }
+
+    protected void NhapThongTinCaNhan() {
         this.setHoTen(Input.NhapChuoi("Nhap", "ho ten"));
         this.setNgaySinh(Input.NhapNgay("Nhap ngay sinh"));
         this.setGioiTinh(Input.NhapChuoi("Nhap", "gioi tinh"));

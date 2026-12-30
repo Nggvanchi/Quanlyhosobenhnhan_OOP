@@ -50,6 +50,9 @@ Nguoi::Nguoi(string ma, string hoTen, string ngaySinh, string gioiTinh, string s
 Nguoi::~Nguoi() {}
 void Nguoi::NhapThongTin(){
     this->setMa(Input::NhapChuoi("Nhap", "ma"));
+    this->NhapThongTinCaNhan();
+}
+void Nguoi::NhapThongTinCaNhan(){
     this->setHoTen(Input::NhapChuoi("Nhap", "ho ten"));
     this->setNgaySinh(Input::NhapNgay("Nhap ngay sinh"));
     this->setGioiTinh(Input::NhapChuoi("Nhap", "gioi tinh"));
