@@ -6,10 +6,8 @@ using namespace std;
 char Input::DELIMITER = '/';
 string Input::DocDong(){
     string s;
-    if (!getline(cin, s)){
-        cout << "Khong con du lieu nhap." << endl;
-        exit(0);
-    }
+    if (!getline(cin, s))
+        throw runtime_error("Khong con du lieu nhap.");
     return s;
 }
 string Input::NhapChuoi(string thongBao, string doiTuong){

@@ -25,6 +25,7 @@ public:
              string diaChi, string tienSuBenh, string nhomMau, string soBHYT);
     ~BenhNhan() override;
     void Nhap() override;
+    void NhapThongTinCapNhat();
     void HienThiDong() override;
     void HienThi() override;
 };

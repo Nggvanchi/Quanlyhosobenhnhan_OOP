@@ -32,6 +32,7 @@ public:
     Nguoi(string ma, string hoTen, string ngaySinh, string gioiTinh, string soDienThoai, string diaChi);
 protected:
     void NhapThongTin();
+    void NhapThongTinCaNhan();
     void HienThiThongTin();
     void HienThiThongTinDong(string loaiNguoi);
 public:
