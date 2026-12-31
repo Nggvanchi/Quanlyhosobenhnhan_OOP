@@ -1,15 +1,10 @@
 # Quản lý hồ sơ bệnh nhân — C#
 
-Phiên bản C# Console của đồ án OOP. Xem [README chung](../README.md) để biết chức năng, mô hình lớp và dữ liệu.
+Phiên bản Console sử dụng .NET 10. Xem [README chung](../README.md) để tra menu và bố cục dữ liệu.
 
-## 1. Môi trường
+## Chạy từ thư mục gốc
 
-- .NET SDK 10 (dự án `CSharp.csproj` nhắm tới `net10.0`).
-- Không cần NuGet package bên ngoài.
-
-## 2. Cách chạy
-
-Từ thư mục gốc repository:
+Cài .NET SDK 10 rồi chạy trong PowerShell:
 
 ```powershell
 cd CSharp
@@ -18,22 +13,14 @@ dotnet build
 dotnet run
 ```
 
-Nếu đã ở thư mục `CSharp`, bỏ qua lệnh `cd CSharp`. Chạy tại thư mục này để đọc đúng ba tệp CSV. Không commit `bin/` và `obj/`.
+Chạy với thư mục làm việc là `CSharp` để chương trình tìm đúng các tệp `data_*.csv`. Không cần cài thêm gói NuGet.
 
-## 3. Đặc điểm triển khai
+## Mã nguồn và dữ liệu
 
-- `Program.cs`: phương thức `Main()` và menu.
-- Namespace: `QuanLyHoSoBenhNhan`.
-- `Nguoi` là lớp trừu tượng, các lớp con ghi đè phương thức nhập/hiển thị; `IHienThi` là interface.
-- Đóng gói bằng property `get/set`; `DanhSach<T>` sử dụng `List<T>`.
-- `Input`, `PhongKham` và `DuLieu` là static class. Gọi trực tiếp `Input.NhapChuoi()`, `Input.NhapNgay()` hoặc các hàm nhập số, không tạo đối tượng Input.
-- Lập phiếu và chi tiết qua `Nhap(benhNhan, bacSi)`, `Nhap(thuoc)`; `DonThuoc` nạp chồng toán tử `*`.
-- Các lớp đối tượng có hàm hủy khai báo bằng `~TenLop()` theo thiết kế đồ án; việc thu hồi bộ nhớ do .NET quản lý.
+- `Program.cs` chứa `Main()` và điều phối menu. Các lớp thuộc namespace `QuanLyHoSoBenhNhan`.
+- Các lớp nghiệp vụ dùng property `get/set`. `DanhSach<T>` dùng `List<T>`. `Input`, `PhongKham` và `DuLieu` dùng lớp tĩnh.
+- `ChiTietDonThuoc.DonGia` từ chối số âm. Dữ liệu chẩn đoán truy cập qua property `PhieuKham.ChanDoan`.
+- `DuLieu` đọc CSV bằng `File.ReadAllLines()` và ghi UTF-8 có BOM. Khi ghi phiếu khám, cột chẩn đoán có tiêu đề `ChanDoan`. Dữ liệu được đọc theo thứ tự cột.
+- Cách đọc và ghi số thực phụ thuộc vào thiết lập vùng. Dùng môi trường cấu hình dấu chấm thập phân để nhập và đọc các giá trị như `150000.5`.
 
-## 4. Dữ liệu
-
-Đọc CSV bằng `File.ReadAllLines()`, ghi đè bằng `File.WriteAllLines()` với `UTF8Encoding(true)` (UTF-8 có BOM).
-
-Các hàm `double.Parse()` và `ToString()` phụ thuộc thiết lập vùng nếu không chỉ định định dạng; cần chạy với dấu chấm thập phân để nhất quán với ba phiên bản còn lại. Chạy kiểm tra phí khám có phần thập phân và đối chiếu CSV sau khi lưu.
-
-Bộ kiểm tra chức năng chung nằm tại [README gốc](../README.md#6-kiểm-thử).
+Xem [các bước kiểm thử](../README.md#kiểm-thử-nhanh) sau khi build. Các thư mục sinh tự động `bin/` và `obj/` đã được Git bỏ qua.

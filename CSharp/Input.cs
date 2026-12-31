@@ -12,7 +12,8 @@ namespace QuanLyHoSoBenhNhan
             {
                 Console.Write(thongBao + " " + doiTuong + ": ");
                 string s = Console.ReadLine();
-                if (!string.IsNullOrEmpty(s) && !s.Contains(';')) return s;
+                if (s != null && s != "" && !s.Contains(';'))
+                    return s;
                 Console.WriteLine("Nhap noi dung khac rong va khong chua dau cham phay (;).");
             }
         }

@@ -32,7 +32,13 @@ namespace QuanLyHoSoBenhNhan
         public double DonGia
         {
             get { return this.dDonGia; }
-            set { this.dDonGia = value; }
+            set
+            {
+                if (value < 0)
+                    throw new ArgumentException("Don gia khong duoc am.");
+
+                this.dDonGia = value;
+            }
         }
         public ChiTietDonThuoc(){}
         public ChiTietDonThuoc(Thuoc thuoc, int soLuong, string lieuDung, string cachDung, double donGia)

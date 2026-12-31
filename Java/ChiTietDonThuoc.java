@@ -44,6 +44,8 @@ public class ChiTietDonThuoc implements IHienThi {
     }
 
     public void setDonGia(double value) {
+        if (value < 0)
+            throw new IllegalArgumentException("Don gia khong duoc am.");
         this.dDonGia = value;
     }
 

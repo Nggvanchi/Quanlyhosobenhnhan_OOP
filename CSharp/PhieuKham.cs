@@ -9,7 +9,7 @@ namespace QuanLyHoSoBenhNhan
         private BacSi cBacSi = new BacSi();
         private string sNgayKham = "";
         private string sTrieuChung = "";
-        private string sChuanDoan = "";
+        private string sChanDoan = "";
         private string sKetLuan = "";
         private DonThuoc cDonThuoc = new DonThuoc();
         private double dChiPhi = 0;
@@ -38,10 +38,10 @@ namespace QuanLyHoSoBenhNhan
             get { return this.sTrieuChung; }
             set { this.sTrieuChung = value; }
         }
-        public string ChuanDoan
+        public string ChanDoan
         {
-            get { return this.sChuanDoan; }
-            set { this.sChuanDoan = value; }
+            get { return this.sChanDoan; }
+            set { this.sChanDoan = value; }
         }
         public string KetLuan
         {
@@ -61,14 +61,14 @@ namespace QuanLyHoSoBenhNhan
             
         public PhieuKham(){}
         public PhieuKham(string maPhieuKham, BenhNhan benhNhan, BacSi bacSi, string ngayKham, 
-                         string trieuChung, string chuanDoan, string ketLuan, double chiPhi)
+                         string trieuChung, string chanDoan, string ketLuan, double chiPhi)
         {
             this.MaPhieuKham = maPhieuKham;
             this.BenhNhan = benhNhan;
             this.BacSi = bacSi;
             this.NgayKham = ngayKham;
             this.TrieuChung = trieuChung;
-            this.ChuanDoan = chuanDoan;
+            this.ChanDoan = chanDoan;
             this.KetLuan = ketLuan;
             this.ChiPhi = chiPhi;
         }
@@ -79,7 +79,7 @@ namespace QuanLyHoSoBenhNhan
             this.MaPhieuKham = Input.NhapChuoi("Nhap ma", "phieu kham");
             this.NgayKham = Input.NhapNgay("Nhap ngay kham");
             this.TrieuChung = Input.NhapChuoi("Nhap", "trieu chung");
-            this.ChuanDoan = Input.NhapChuoi("Nhap", "chuan doan");
+            this.ChanDoan = Input.NhapChuoi("Nhap", "chan doan");
             this.KetLuan = Input.NhapChuoi("Nhap", "ket luan");
             this.ChiPhi = Input.NhapSoThucDuong("Nhap chi phi kham chua benh: ");
         }
@@ -108,7 +108,7 @@ namespace QuanLyHoSoBenhNhan
             else
                 Console.WriteLine("Bac si: chua co!");
             Console.WriteLine("Trieu chung: " + this.TrieuChung);
-            Console.WriteLine("Chuan doan: " + this.ChuanDoan);
+            Console.WriteLine("Chan doan: " + this.ChanDoan);
             Console.WriteLine("Ket luan: " + this.KetLuan);
             Console.WriteLine("Chi phi kham: " + this.ChiPhi + "VND");
             if (DonThuoc != null && DonThuoc.DanhSach.SoLuong() > 0)

@@ -1,15 +1,10 @@
 # Quản lý hồ sơ bệnh nhân — Java
 
-Phiên bản Java Console của đồ án OOP. Xem [README chung](../README.md).
+Phiên bản Console sử dụng JDK 21. Xem [README chung](../README.md) để tra menu và bố cục dữ liệu.
 
-## 1. Môi trường
+## Chạy từ thư mục gốc
 
-- JDK 21 (có cả `java` và `javac`).
-- Không cần Maven, Gradle hoặc thư viện ngoài.
-
-## 2. Cách chạy
-
-**Windows — PowerShell, từ thư mục gốc repository:**
+**Windows PowerShell**
 
 ```powershell
 cd Java
@@ -18,7 +13,7 @@ javac -encoding UTF-8 -d out (Get-ChildItem -Name *.java)
 java -cp out Program
 ```
 
-**Linux/macOS:**
+**Linux/macOS**
 
 ```bash
 cd Java
@@ -27,20 +22,13 @@ javac -encoding UTF-8 -d out *.java
 java -cp out Program
 ```
 
-Chạy tại thư mục `Java` để đọc đúng CSV. Không commit file `.class` hoặc thư mục `out/`.
+Chạy với thư mục làm việc là `Java` để chương trình tìm đúng các tệp `data_*.csv`. Chỉ cần JDK.
 
-## 3. Đặc điểm triển khai
+## Mã nguồn và dữ liệu
 
-- `Program.java`: phương thức `main()`, điều phối menu.
-- `Nguoi` là lớp trừu tượng; `IHienThi` là interface. Dùng getter/setter để đóng gói và `instanceof` để kiểm tra kiểu đối tượng.
-- `DanhSach<T>` sử dụng `ArrayList<T>`.
-- `Input` có các phương thức static và một `Scanner` dùng chung. Gọi trực tiếp `Input.NhapChuoi()`, không truyền đối tượng Input vào hàm nhập của lớp nghiệp vụ.
-- `PhongKham` và `DuLieu` dùng các phương thức tĩnh. Java không hỗ trợ khai báo lớp cấp cao nhất bằng `static class` như C#.
-- Java không cho phép tự định nghĩa toán tử `*` cho lớp, do đó thêm chi tiết đơn thuốc bằng `ThemThuoc()`.
-- Java quản lý bộ nhớ bằng garbage collector, không khai báo hàm hủy theo cú pháp C++.
+- `Program.java` chứa `main()`. `Nguoi` là lớp trừu tượng và `IHienThi` là interface.
+- Lớp nghiệp vụ dùng getter/setter. `DanhSach<T>` lưu các phần tử bằng `ArrayList<T>`.
+- Đơn thuốc thêm chi tiết qua `ThemThuoc()`. `ChiTietDonThuoc.setDonGia()` từ chối số âm.
+- `DuLieu` dùng `Files` để đọc ghi CSV UTF-8. `split(";", -1)` giữ các cột rỗng ở cuối dòng.
 
-## 4. Dữ liệu
-
-`DuLieu` đọc CSV bằng `Files.readAllLines()` và ghi đè bằng `Files.write()` với UTF-8. `split(";", -1)` giữ các cột trống cuối dòng. Java ghi UTF-8 không BOM; tiêu đề được bỏ qua khi đọc nên có thể dùng bộ CSV ban đầu có BOM.
-
-Bộ kiểm tra chức năng chung nằm tại [README gốc](../README.md#6-kiểm-thử).
+Xem [các bước kiểm thử](../README.md#kiểm-thử-nhanh) sau khi build. Git bỏ qua thư mục `out/` và các tệp `.class`.
