@@ -12,7 +12,7 @@ private:
 public:
     DanhSach() {}
     DanhSach(const DanhSach<T>& other) = delete;
-    DanhSach<T>& operator=(const DanhSach<T>& other) = delete;
+    DanhSach<T>& operator = (const DanhSach<T>& other) = delete;
     ~DanhSach(){
         for (int i = 0; i < SoLuong(); i++)
             delete danhSach[i];

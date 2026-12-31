@@ -29,7 +29,10 @@ void ChiTietDonThuoc::setCachDung(string value){
 double ChiTietDonThuoc::getDonGia(){
     return this->dDonGia;
 }
-void ChiTietDonThuoc::setDonGia(double value){
+void ChiTietDonThuoc::setDonGia(double value)
+{
+    if (value < 0)
+        throw invalid_argument("Don gia khong duoc am.");
     this->dDonGia = value;
 }
 ChiTietDonThuoc::ChiTietDonThuoc() {}

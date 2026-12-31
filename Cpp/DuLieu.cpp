@@ -195,14 +195,18 @@ bool DuLieu::GhiDataPhieuKham(){
     return GhiFile("data_phieu_kham.csv", cacDong);
 }
 bool DuLieu::GhiFile(string tenFile, const vector<string>& cacDong){
-    ofstream file(tenFile, ios::binary);
-    if (file){
-        file << "\xEF\xBB\xBF";
-        for (int i = 0; i < (int)cacDong.size(); i++)
-            file << cacDong[i] << "\r\n";
-        file.close();
-        if (file) return true;
+    ofstream file(tenFile);
+    if (!file){
+        cout << "Khong mo duoc file " << tenFile << endl;
+        return false;
     }
-    cout << "Khong ghi duoc file " << tenFile << endl;
-    return false;
+    for (const string& dong : cacDong){
+        file << dong << '\n';
+    }
+    file.close();
+    if (!file){
+        cout << "Khong ghi duoc file " << tenFile << endl;
+        return false;
+    }
+    return true;
 }
