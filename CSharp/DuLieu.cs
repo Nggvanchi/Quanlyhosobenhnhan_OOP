@@ -133,7 +133,7 @@ namespace QuanLyHoSoBenhNhan
         public static bool GhiDataPhieuKham()
         {
             List<string> cacDong = new List<string>();
-            cacDong.Add("LoaiDong;MaPhieuKham;MaBenhNhan;MaBacSi;NgayKham;TrieuChung;ChuanDoan;KetLuan;ChiPhi;MaThuoc;SoLuong;LieuDung;CachDung;DonGia");
+            cacDong.Add("LoaiDong;MaPhieuKham;MaBenhNhan;MaBacSi;NgayKham;TrieuChung;ChanDoan;KetLuan;ChiPhi;MaThuoc;SoLuong;LieuDung;CachDung;DonGia");
             for (int i = 0; i < PhongKham.DsPhieuKham.SoLuong(); i++)
             {
                 PhieuKham phieuKham = PhongKham.DsPhieuKham.LayTaiViTri(i);
@@ -144,7 +144,7 @@ namespace QuanLyHoSoBenhNhan
                     phieuKham.BacSi.Ma,
                     phieuKham.NgayKham,
                     phieuKham.TrieuChung,
-                    phieuKham.ChuanDoan,
+                    phieuKham.ChanDoan,
                     phieuKham.KetLuan,
                     phieuKham.ChiPhi.ToString(),
                     "", "", "", "", ""));
