@@ -40,6 +40,8 @@ class ChiTietDonThuoc(IHienThi):
         return self._dDonGia
 
     def setDonGia(self, value):
+        if value < 0:
+            raise ValueError("Don gia khong duoc am.")
         self._dDonGia = value
 
     def Nhap(self, thuoc):

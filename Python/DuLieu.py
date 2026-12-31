@@ -49,9 +49,9 @@ class DuLieu:
                 raise ValueError("Sai so cot trong data_phieu_kham.csv")
             if d[0] == "PHIEU_KHAM":
                 benhNhan = PhongKham.TimBenhNhan(d[2])
-                bacSi = PhongKham.TimBacSi(d[3])
                 if benhNhan is None:
                     raise ValueError("Khong tim thay benh nhan: " + d[2])
+                bacSi = PhongKham.TimBacSi(d[3])
                 if bacSi is None:
                     raise ValueError("Khong tim thay bac si: " + d[3])
                 phieuKham = PhieuKham(d[1], benhNhan, bacSi, d[4], d[5], d[6], d[7], float(d[8]))
@@ -59,9 +59,9 @@ class DuLieu:
                     raise ValueError("Phieu kham khong hop le: " + d[1])
             elif d[0] == "CHI_TIET":
                 phieuKham = PhongKham.TimPhieuKham(d[1])
-                thuoc = PhongKham.TimThuoc(d[9])
                 if phieuKham is None:
                     raise ValueError("Khong tim thay phieu kham: " + d[1])
+                thuoc = PhongKham.TimThuoc(d[9])
                 if thuoc is None:
                     raise ValueError("Khong tim thay thuoc: " + d[9])
                 donThuoc = phieuKham.getDonThuoc()
